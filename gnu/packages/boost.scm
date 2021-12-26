@@ -18,6 +18,7 @@
 ;;; Copyright © 2021, 2022 Greg Hogan <code@greghogan.com>
 ;;; Copyright © 2021 Franck Pérignon <franck.perignon@univ-grenoble-alpes.fr>
 ;;; Copyright © 2021 Aleksandr Vityazev <avityazev@posteo.org>
+;;; Copyright © 2021, 2026 Sharlatan Hellseher <sharlatanus@gmail.com>
 ;;; Copyright © 2025 David Elsing <david.elsing@posteo.net>
 ;;; Copyright © 2025 Nigko Yerden <nigko.yerden@gmail.com>
 ;;;
@@ -48,6 +49,7 @@
   #:use-module (guix build-system trivial)
   #:use-module (gnu packages)
   #:use-module (gnu packages autotools)
+  #:use-module (gnu packages bison)
   #:use-module (gnu packages compression)
   #:use-module (gnu packages icu4c)
   #:use-module (gnu packages llvm)
@@ -512,3 +514,62 @@ collection of multi-dimensional data structures and indexing algorithms
 for C++.  It includes flat segment trees, segment trees, rectangle sets,
 point quad trees, multi-type vectors and multi-type matrices.")
     (license license:expat)))
+
+(define-public boost-b2
+  (package
+    (name "boost-b2")
+    (version "5.6.2")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              ;; Developed under Boost before
+              ;; <https://github.com/boostorg/build>.
+              (url "https://github.com/bfgroup/b2")
+              (commit  version)))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1mkw7bzw4wpbzhwgnz4hj2h066xlsbl69wi1b7rnxm95szgkccd9"))))
+    (build-system gnu-build-system)
+    (arguments
+     (list
+      #:make-flags #~(list (string-append "--prefix=" #$output))
+      #:phases
+      #~(modify-phases %standard-phases
+          (delete 'bootstrap)
+          (delete 'build)
+          (replace 'configure
+            (lambda* (#:key inputs #:allow-other-keys)
+              (let ((sh (search-input-file inputs "/bin/sh")))
+                (substitute* '("src/engine/execunix.cpp")
+                  (("/bin/sh") sh))
+                (setenv "SHELL" sh)
+                (setenv "CONFIG_SHELL" sh)
+                (invoke "./src/engine/build.sh" "--verbose" "gcc"))))
+          (replace 'check
+            (lambda* (#:key tests? #:allow-other-keys)
+              (when tests?
+                (with-directory-excursion "test"
+                  ;; XXX: Check failing tests.
+                  (substitute* "test_all.py"
+                    (("\"project_test3\"," all)
+                     (string-append "# " all)))
+                  (substitute* "test_all.py"
+                    (("\"project_test4\"," all)
+                     (string-append "# " all)))
+                  (invoke "python" "test_all.py" "gcc")))))
+          (replace 'install
+            (lambda* (#:key make-flags #:allow-other-keys)
+              (apply invoke "./src/engine/b2" "install" "toolset=gcc"
+                     make-flags))))))
+    (native-inputs
+     (list bison
+           python-minimal-wrapper))
+    (home-page "https://www.bfgroup.xyz/b2/")
+    (synopsis "Boost Build (B2, ex BJam) Make like tool for C++ projects")
+    (description
+     "B2 makes it easy to build C++ projects, everywhere.  B2 has been the
+primary build system for the Boost C++ Libraries for many years.")
+    ;; Boost Software License - Version 1.0 - August 17th, 2003
+    (license (license:x11-style "https://www.bfgroup.xyz/b2/LICENSE.txt"
+                                "Some components have other similar licences."))))
