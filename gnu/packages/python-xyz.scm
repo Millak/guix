@@ -158,6 +158,7 @@
 ;;; Copyright © 2024 Timothee Mathieu <timothee.mathieu@inria.fr>
 ;;; Copyright © 2024 Ian Eure <ian@retrospec.tv>
 ;;; Copyright © 2024 Adriel Dumas--Jondeau <leirda@disroot.org>
+;;; Copyright © 2024 Benjamin Slade <slade@lambda-y.net>
 ;;; Copyright © 2024 Navid Afkhami <navid.afkhami@mdc-berlin.de>
 ;;; Copyright © 2024 TakeV <takev@disroot.org>
 ;;; Copyright © 2024, 2025 David Elsing <david.elsing@posteo.net>
@@ -42953,6 +42954,38 @@ notebooks.")
 while executing some piece of code, including C code running within a Python
 process.")
     (license license:expat)))
+
+(define-public python-x-wr-timezone
+  (package
+    (name "python-x-wr-timezone")
+    (version "2.0.1")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/niccokunzmann/x-wr-timezone")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0k8n56sm5vfvp27mmz909lkcvfan30zf8z8c8qpxsz8qkpfmwnif"))))
+    (build-system pyproject-build-system)
+    (native-inputs
+     (list python-pytest
+           python-pytest-click
+           python-pytz
+           python-restructuredtext-lint
+           python-setuptools))
+    (propagated-inputs
+     (list python-click python-icalendar python-tzdata))
+    (home-page "https://github.com/niccokunzmann/x-wr-timezone")
+    (synopsis
+     "Handling of non-standard X-WR-TIMEZONE icalendar property in Python")
+    (description
+     "This package provides a command-line interface (CLI) program and Python
+module which makes @code{ICS/iCalendar} files using @code{X-WR-TIMEZONE}
+compatible with the @url{https://www.rfc-editor.org/rfc/rfc5545.txt, RFC 5545}
+standard.")
+    (license license:lgpl3+)))
 
 (define-public python-xattr
   (package
