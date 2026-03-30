@@ -2424,6 +2424,40 @@ wrapper above tools such as Pyflakes, pydocstyle, pycodestyle and McCabe,
 among others.")
     (license license:lgpl3+)))
 
+(define-public python-pylint-pytest
+  (package
+    (name "python-pylint-pytest")
+    (version "2.0.0a1")                 ;pre-release needed for pytest 9
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/pylint-dev/pylint-pytest")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0xixi4yrvajn8vfkjr483xfpa8vnip2j8s9wkaz7sg87qf8k3i1w"))))
+    (build-system pyproject-build-system)
+    (arguments
+     (list
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'unpack 'fix-pytest-config
+            (lambda _
+              (substitute* "pyproject.toml"
+                (("addopts = .*") ""))))   ;drop covarage
+          (add-before 'check 'set-env
+            (lambda _
+              (setenv "HOME" "/tmp"))))))
+    (native-inputs (list python-setuptools))
+    (propagated-inputs (list python-pylint python-pytest))
+    (home-page "https://github.com/pylint-dev/pylint-pytest")
+    (synopsis "Pytest plugin pylint")
+    (description
+     "Pylint plugin suppressing some pytest-related false positives and adding
+some pytest-specific warnings.")
+    (license license:expat)))
+
 (define-public python-pylint-venv
   (package
     (name "python-pylint-venv")
