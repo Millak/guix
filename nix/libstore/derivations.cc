@@ -263,10 +263,24 @@ Hash hashDerivationModulo(StoreAPI & store, Derivation drv)
 
 DrvPathWithOutputs parseDrvPathWithOutputs(const string & s)
 {
-    size_t n = s.find("!");
-    return n == s.npos
-        ? DrvPathWithOutputs(s, std::set<string>())
-        : DrvPathWithOutputs(string(s, 0, n), tokenizeString<std::set<string> >(string(s, n + 1), ","));
+    size_t n = s.find("!", settings.nixStore.size() + 1);
+    std::set<string> outputs;
+    if (n != s.npos) {
+        outputs = tokenizeString<std::set<string> >(string(s, n + 1), ",");
+        for (const string & output : outputs)
+            /* output names have roughly the same restrictions as store names */
+            checkStoreName(output);
+        string path = string(s, 0, n);
+        assertStorePathStrict(path);
+        if (!isDerivation(path))
+            throw Error(std::format("outputs requested for non-derivation `{}'",
+                                    path));
+        return DrvPathWithOutputs(path, outputs);
+    }
+    else {
+        assertStorePathStrict(s);
+        return DrvPathWithOutputs(s, outputs);
+    }
 }
 
 

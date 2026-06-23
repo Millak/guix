@@ -487,6 +487,10 @@ static void performOp(bool trusted, unsigned int clientVersion,
     }
 
     case wopBuildPaths: {
+        /* Can't use readStorePathsStrict because derivation paths may include
+         * a trailing "!OUTPUT1,OUTPUT2,[...]OUTPUTN", which makes them not
+         * legal store item paths.  Leave full validation until
+         * parseDrvPathWithOutputs. */
         PathSet drvs = readStorePaths<PathSet>(from);
         BuildMode mode = bmNormal;
         if (GET_PROTOCOL_MINOR(clientVersion) >= 15) {
