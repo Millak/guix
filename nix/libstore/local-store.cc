@@ -906,13 +906,14 @@ void LocalStore::querySubstitutablePathInfos(PathSet & paths, SubstitutablePathI
         if (paths.find(path) == paths.end())
             throw Error(std::format("got unexpected path `{}' from substituter", path));
         paths.erase(path);
+        assertStorePathStrict(path);
         SubstitutablePathInfo & info(infos[path]);
         info.deriver = getLineFromSubstituter(run);
-        if (info.deriver != "") assertStorePath(info.deriver);
+        if (info.deriver != "") assertStorePathStrict(info.deriver);
         int nrRefs = getIntLineFromSubstituter<int>(run);
         while (nrRefs--) {
             Path p = getLineFromSubstituter(run);
-            assertStorePath(p);
+            assertStorePathStrict(p);
             info.references.insert(p);
         }
         info.downloadSize = getIntLineFromSubstituter<unsigned long long>(run);
