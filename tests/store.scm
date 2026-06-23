@@ -291,6 +291,16 @@
            (remove-permanent-root p)
            (->bool (member p (dead-paths %store)))))))
 
+(test-assert "delete-paths passed an invalid store item"
+  ;; Since the error causes the connection to be closed, open a fresh
+  ;; connection.
+  (with-store store
+    (guard (c ((store-protocol-error? c)
+               (string-contains (store-protocol-error-message c)
+                                "not a valid store path")))
+      (delete-paths store (list (string-append (%store-prefix) "/..")))
+      #f)))
+
 (test-assert "dead path can be explicitly collected"
   (let ((p (add-text-to-store %store "random-text"
                               (random-text) '())))
