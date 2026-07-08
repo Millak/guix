@@ -398,6 +398,15 @@
       (with-derivation-narinfo d
         (substitutable-path-info s (list o))))))
 
+(test-assert "substitutable-paths passed an invalid store item"
+  (with-store store
+    (guard (c ((nix-protocol-error? c)
+               (string-contains (store-protocol-error-message c)
+                                "not a valid store path")))
+      (substitutable-paths store
+                           (list (string-append (%store-prefix)
+                                                "/.links"))))))
+
 (test-equal "substitutable-paths when substitutes are turned off"
   '()
   (with-store s

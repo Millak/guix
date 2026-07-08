@@ -320,7 +320,7 @@ static void performOp(bool trusted, unsigned int clientVersion,
         Path path = readString(from);
         startWork();
         assertStorePath(path);
-        bool result = store->isValidPath(path);
+        bool result = isStorePathStrict(path) && store->isValidPath(path);
         stopWork();
         writeInt(result, to);
         break;
@@ -336,7 +336,7 @@ static void performOp(bool trusted, unsigned int clientVersion,
     }
 
     case wopHasSubstitutes: {
-        Path path = readStorePath(from);
+        Path path = readStorePathStrict(from);
         startWork();
         PathSet res = store->querySubstitutablePaths(PathSet{path});
         stopWork();
@@ -345,7 +345,7 @@ static void performOp(bool trusted, unsigned int clientVersion,
     }
 
     case wopQuerySubstitutablePaths: {
-        PathSet paths = readStorePaths<PathSet>(from);
+        PathSet paths = readStorePathsStrict<PathSet>(from);
         startWork();
         PathSet res = store->querySubstitutablePaths(paths);
         stopWork();
@@ -354,7 +354,7 @@ static void performOp(bool trusted, unsigned int clientVersion,
     }
 
     case wopQueryPathHash: {
-        Path path = readStorePath(from);
+        Path path = readStorePathStrict(from);
         startWork();
         Hash hash = store->queryPathHash(path);
         stopWork();
@@ -369,20 +369,33 @@ static void performOp(bool trusted, unsigned int clientVersion,
         Path path = readStorePath(from);
         startWork();
         PathSet paths;
-        if (op == wopQueryReferences)
-            store->queryReferences(path, paths);
-        else if (op == wopQueryReferrers)
-            store->queryReferrers(path, paths);
-        else if (op == wopQueryValidDerivers)
-            paths = store->queryValidDerivers(path);
-        else paths = store->queryDerivationOutputs(path);
+        switch (op) {
+        case wopQueryReferences:
+        case wopQueryDerivationOutputs:
+            /* Compatibility: these operations throw on encountering an
+             * invalid path. */
+            assertStorePathStrict(path);
+            if (op == wopQueryReferences) store->queryReferences(path, paths);
+            else paths = store->queryDerivationOutputs(path);
+            break;
+
+        case wopQueryReferrers:
+        case wopQueryValidDerivers:
+            /* Compatibility: these operations do not throw on encountering
+             * an invalid path, they return an empty result set. */
+            if (isStorePathStrict(path)) {
+                if (op == wopQueryReferrers) store->queryReferrers(path, paths);
+                else paths = store->queryValidDerivers(path);
+            }
+            break;
+        }
         stopWork();
         writeStrings(paths, to);
         break;
     }
 
     case wopQueryDerivationOutputNames: {
-        Path path = readStorePath(from);
+        Path path = readStorePathStrict(from);
         startWork();
         StringSet names;
         names = store->queryDerivationOutputNames(path);
@@ -392,7 +405,7 @@ static void performOp(bool trusted, unsigned int clientVersion,
     }
 
     case wopQueryDeriver: {
-        Path path = readStorePath(from);
+        Path path = readStorePathStrict(from);
         startWork();
         Path deriver = store->queryDeriver(path);
         stopWork();
@@ -446,7 +459,7 @@ static void performOp(bool trusted, unsigned int clientVersion,
     case wopAddTextToStore: {
         string suffix = readString(from);
         string s = readString(from);
-        PathSet refs = readStorePaths<PathSet>(from);
+        PathSet refs = readStorePathsStrict<PathSet>(from);
         startWork();
         Path path = store->addTextToStore(suffix, s, refs);
         stopWork();
@@ -455,7 +468,7 @@ static void performOp(bool trusted, unsigned int clientVersion,
     }
 
     case wopExportPath: {
-        Path path = readStorePath(from);
+        Path path = readStorePathStrict(from);
         bool sign = readInt(from) == 1;
         startWork();
         TunnelSink sink(to);
@@ -509,7 +522,7 @@ static void performOp(bool trusted, unsigned int clientVersion,
     }
 
     case wopEnsurePath: {
-        Path path = readStorePath(from);
+        Path path = readStorePathStrict(from);
         startWork();
         store->ensurePath(path);
         stopWork();
@@ -518,6 +531,9 @@ static void performOp(bool trusted, unsigned int clientVersion,
     }
 
     case wopAddTempRoot: {
+        /* Can't use readStorePathStrict because helper programs may use this
+         * to add temp roots for store paths that are not legal store item
+         * paths, such as temporary directories. */
         Path path = readStorePath(from);
         startWork();
         store->addTempRoot(path);
@@ -662,6 +678,7 @@ static void performOp(bool trusted, unsigned int clientVersion,
     case wopQuerySubstitutablePathInfo: {
         Path path = absPath(readString(from));
         startWork();
+        assertStorePathStrict(path);
         SubstitutablePathInfos infos;
         store->querySubstitutablePathInfos(PathSet{path}, infos);
         stopWork();
@@ -680,7 +697,7 @@ static void performOp(bool trusted, unsigned int clientVersion,
     }
 
     case wopQuerySubstitutablePathInfos: {
-        PathSet paths = readStorePaths<PathSet>(from);
+        PathSet paths = readStorePathsStrict<PathSet>(from);
         startWork();
         SubstitutablePathInfos infos;
         store->querySubstitutablePathInfos(paths, infos);
@@ -713,6 +730,7 @@ static void performOp(bool trusted, unsigned int clientVersion,
     }
 
     case wopClearFailedPaths: {
+        /* Can't use readStorePaths because "*" is acceptable. */
         PathSet paths = readStrings<PathSet>(from);
         startWork();
         store->clearFailedPaths(paths);
@@ -722,7 +740,7 @@ static void performOp(bool trusted, unsigned int clientVersion,
     }
 
     case wopQueryPathInfo: {
-        Path path = readStorePath(from);
+        Path path = readStorePathStrict(from);
         startWork();
         ValidPathInfo info = store->queryPathInfo(path);
         stopWork();
