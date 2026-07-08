@@ -862,7 +862,7 @@ PathSet LocalStore::querySubstitutablePaths(const PathSet & paths)
 
     string s = "have ";
     for (const auto& j : paths)
-        if (res.find(j) == res.end()) { s += j; s += " "; }
+        { s += j; s += " "; }
     writeLine(run.toAgent.writeSide, s);
     while (true) {
 	/* FIXME: we only read stderr when an error occurs, so
@@ -871,6 +871,9 @@ PathSet LocalStore::querySubstitutablePaths(const PathSet & paths)
 	   output. */
 	Path path = getLineFromSubstituter(run);
 	if (path == "") break;
+        assertStorePathStrict(path);
+        if (paths.find(path) == paths.end() || res.find(path) != res.end())
+            throw Error(std::format("got unexpected path `{}' from substituter", path));
 	res.insert(path);
     }
 
