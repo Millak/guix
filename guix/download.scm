@@ -292,8 +292,6 @@
        "https://mirrors.xtom.au/kde/")
       (openbsd
        "https://ftp.openbsd.org/pub/OpenBSD/"
-       ;; Anycast CDN redirecting to your friendly local mirror.
-       "https://mirrors.evowise.com/pub/OpenBSD/"
        ;; Other HTTPS mirrors from https://www.openbsd.org/ftp.html
        "https://mirror.aarnet.edu.au/pub/OpenBSD/"
        "https://ftp2.eu.openbsd.org/pub/OpenBSD/"

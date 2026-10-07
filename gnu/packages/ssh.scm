@@ -241,7 +241,7 @@ a server that supports the SSH-2 protocol.")
 (define-public openssh
   (package
    (name "openssh")
-   (version "10.5p1")
+   (version "10.6p2")
    (source
     (origin
       (method url-fetch)
@@ -249,7 +249,7 @@ a server that supports the SSH-2 protocol.")
                           "openssh-" version ".tar.gz"))
       (patches (search-patches "openssh-trust-guix-store-directory.patch"))
       (sha256
-       (base32 "04fv329d3jyn7cddink1jfrv444rwpym14f6kjbaz7ga76l2hkfl"))))
+       (base32 "0nwxwa53jj4jz793wxj02dkhkwqngxz19zzr7imz1whc15r4ir4s"))))
    (build-system gnu-build-system)
    (arguments
     (list
