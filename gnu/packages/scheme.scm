@@ -1249,6 +1249,66 @@ time compilation and compiled macros.")
      "Gerbil mode provides font-lock, indentation, navigation, and REPL for
 Gerbil code within Emacs.")))
 
+(define-public otus-lisp
+  (package
+    (name "otus-lisp")
+    (version "2.7")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/yuriy-chumak/ol")
+              (commit version)))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1m9jwxh2vfrm58znxc9dvybk2wn9q9l9y57f4hars4as1xy341gd"))))
+    (build-system gnu-build-system)
+    (arguments
+     (list
+      #:make-flags
+      #~(list (string-append "CC=" #$(cc-for-target))
+              (string-append "PREFIX=" #$output))
+      #:phases
+      #~(modify-phases %standard-phases
+          (delete 'configure)
+          (add-after 'unpack 'inject-libol-gl
+            (lambda* (#:key inputs #:allow-other-keys)
+              (mkdir-p "libraries/lib/gl")
+              (copy-recursively #$(this-package-input "yuriy-chumak-libol-gl-checkout")
+                                "libraries/lib/gl")))
+          (add-after 'unpack 'inject-libol-opengl
+            (lambda* (#:key inputs #:allow-other-keys)
+              (mkdir-p "libraries/OpenGL")
+              (copy-recursively #$(this-package-input "yuriy-chumak-libol-opengl-checkout")
+                                "libraries/OpenGL"))))))
+    (inputs
+     (list
+      (origin
+        (method git-fetch)
+        (file-name "yuriy-chumak-libol-gl-checkout")
+        (uri (git-reference
+               (url "https://github.com/yuriy-chumak/libol-gl")
+               (commit "3745afc8f30782dee3fd7dd822015ea8b5c75c6c")))
+        (sha256
+         (base32 "0ksxf0k5d3dkqd73raa2mhq6av2ar3idh6ni9j42ckkz0903hyxb")))
+      (origin
+        (method git-fetch)
+        (file-name "yuriy-chumak-libol-opengl-checkout")
+        (uri (git-reference
+               (url "https://github.com/yuriy-chumak/libol-opengl")
+               (commit "a4dece536e286c3cd7e48a2413e2f7da244d5289")))
+        (sha256
+         (base32 "101anxa578zy2hvh8yjia304n44g7cxg91ksid030lvy7rwxvkn1")))))
+    (home-page "https://yuriy-chumak.github.io/ol/")
+    (synopsis "Tiny, embeddable Scheme dialect")
+    (description
+     "@acronym{Ol, Otus Lisp} is a purely functional, multi-platform Lisp
+dialect with built-in FFI, regular expressions, and infix math notation
+support.  It implements an extended subset of the R7RS Scheme standard,
+including but not limited to some SRFIs.")
+    (license (list license:expat
+                   license:lgpl2.1+))))
+
 (define-public owl
   (package
     (name "owl")
