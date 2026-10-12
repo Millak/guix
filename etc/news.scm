@@ -46,6 +46,15 @@
 (channel-news
  (version 0)
 
+ (entry (commit "23d191c3824341a7d4d074bebe60f3bf7aa9ccf0")
+        (title
+         (en "Default Bash profile skeleton no longer resets search paths"))
+        (body
+         (en "Previously on Guix System, the default Bash profile skeleton
+@file{/etc/skel/.bash_profile} (@code{%default-bash-profile}, part of
+@code{default-skeletons}) included a command to merge and set search paths via
+@command{guix package --search-paths}.  Now it's removed.")))
+
  (entry (commit "1aa75f08e1cc35c89044f73708e5f42d2fc1172c")
         (title
          (en "@command{guix pull} reworked to speed up its initial steps")
