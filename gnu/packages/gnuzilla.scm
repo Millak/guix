@@ -909,7 +909,7 @@ testing.")
 
 ;;;
 ;;; TEMPORARY old version of icecat-source and dependencies
-;;; for use by mozjs and icedove until they are updated.
+;;; for use by mozjs until they are updated.
 ;;;
 
 (define mozilla-140.17.0-compare-locales
@@ -1103,13 +1103,13 @@ preferences/advanced-scripts.dtd"
                         "--sort=name"
                         icecat-dir)))))))))
 
-(define %icedove-build-id "20260929000000") ;must be of the form YYYYMMDDhhmmss
 ;;; See <https://product-details.mozilla.org/1.0/thunderbird_versions.json>
 ;;; for the source of truth regarding Thunderbird releases.
 ;;; Please keep these version numbers in sync with icecat.
 ;;; Please also update thunderbird-comm-source and thunderbird-comm-l10n to
 ;;; the icedove version.
-(define %icedove-version "140.17.0")
+(define %icedove-version "153.8.0")
+(define %icedove-build-id "20261120000000") ;must be of the form YYYYMMDDhhmmss
 
 ;; Provides the "comm" folder which is inserted into the icecat source.
 ;; Avoids the duplication of Icecat's source tarball.  Pick the changeset that
@@ -1120,13 +1120,12 @@ preferences/advanced-scripts.dtd"
   (origin
     (method hg-fetch)
     (uri (hg-reference
-          (url "https://hg.mozilla.org/releases/comm-esr140")
-          (changeset "b597cbd02b76abf43bc73d58c24e52a26116cc26")))
+          (url "https://hg.mozilla.org/releases/comm-esr153")
+          (changeset "da019ff9a3695066decd0d729757354461f2aee7")))
     (file-name (string-append "thunderbird-" %icedove-version "-checkout"))
     (sha256
      (base32
-      "0g044rdp2y98vrdb0gwbmv9j8cqqn06jmjz235v63kgns08f6slw"))
-    (patches (search-patches "icedove-observer-fix.patch"))))
+      "0jm6lbgqb8d40prhwsaq9fiz7rjnd2qp5c3q0wl663068k571ajw"))))
 
 ;;; To regenerate, see the `format-locales' helper defined above.
 (define %icedove-locales
@@ -1201,10 +1200,10 @@ preferences/advanced-scripts.dtd"
 (define thunderbird-comm-l10n
   ;; The commit to use can be found in the mail/locales/l10n-changesets.json
   ;; file in Thunderbird's source (e.g.:
-  ;; <https://hg-edge.mozilla.org/releases/comm-esr140/file/098a7023447feeb0b722efc9eed25f56ed3e9bc1/mail/locales/l10n-changesets.json>)
+  ;; <https://hg-edge.mozilla.org/releases/comm-esr153/file/9d5971ae648b0d17ab57509dcdcb0a06d3fdbe14/mail/locales/l10n-changesets.json>)
   ;; where the hash in the URL is the changeset from thunderbird-comm-source.
-  (let* ((commit "938c3663efd9771a2bbdcc02d1236142424a50de")
-         (revision "0")
+  (let* ((commit "00a49c69aa155481487f35846e1ea63610be5faa")
+         (revision "2")
          (version (git-version %icedove-version revision commit)))
     (origin
       (method git-fetch)
@@ -1214,7 +1213,7 @@ preferences/advanced-scripts.dtd"
       (file-name (git-file-name "thunderbird-l10n" version))
       (sha256
        (base32
-        "1ncn0rfz0g3ich7h3hc6znvndydsyzj1ml8gd31hpslcnc33ydjx")))))
+        "1r590kmhbvqxxjjwg2n05hvn8p8b3f5wvxbdshahj0p1jck5q9wk")))))
 
 (define icedove-source
   (let ((name (string-append "icedove-" %icedove-version)))
@@ -1237,7 +1236,7 @@ preferences/advanced-scripts.dtd"
                ;; Extract the base Icecat tarball, renaming its top-level
                ;; directory.
                (invoke "tar" "--transform" (string-append "s,[^/]*," #$name ",")
-                       "-xf" #$icecat-140.17.0-source)
+                       "-xf" #$icecat-source)
                (chdir #$name)
 
                ;; Merge the Thunderdbird localization data.
@@ -1332,10 +1331,14 @@ preferences/advanced-scripts.dtd"
                (substitute* '("Cargo.lock"
                               "comm/rust/Cargo.lock"
                               "comm/rust/Cargo.toml"
+                              "comm/rust/ews_xpcom/Cargo.toml"
+                              "comm/rust/ews_xpcom/src/lib.rs"
+                              "comm/rust/ews_xpcom/src/server_version.rs"
                               "gfx/qcms/Cargo.toml"
                               "toolkit/library/rust/shared/Cargo.toml")
                  (("IceCatGraphics") "FirefoxGraphics")
-                 (("firefox-on-glean") "icecat-on-glean"))
+                 (("firefox-on-glean") "icecat-on-glean")
+                 (("firefox_on_glean") "icecat_on_glean"))
 
                ;; Step out of the directory and create the tarball.
                (chdir "..")
@@ -1605,7 +1608,7 @@ ca495991b7852b855"))
            gpgme
            gtk+
            hunspell
-           icu4c-77
+           icu4c-78
            libcanberra
            libevent
            libffi
