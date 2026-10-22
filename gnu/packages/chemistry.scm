@@ -290,7 +290,7 @@ libraries.")
 (define-public avogadro2
   (package
     (name "avogadro2")
-    (version "1.102.1")
+    (version "2.1.0")
     (source
      (origin
        (method git-fetch)
@@ -298,23 +298,10 @@ libraries.")
              (url "https://github.com/OpenChemistry/avogadroapp")
              (commit version)))
        (sha256
-        (base32 "08343y0gbnng1mk18s8ixbl3pzdpsc787zg6sh3gffw91s5hw6cw"))
+        (base32 "1y0gnbz7zp65n9d500aa3dn9847n2vvpk1s4jgrr1gd539i12qp1"))
        (file-name (git-file-name name version))))
     (build-system cmake-build-system)
-    (native-inputs
-      `(("eigen" ,eigen)
-        ("pkg-config" ,pkg-config)
-        ("avogadro-i18n"
-         ,(origin
-            (method git-fetch)
-            (uri
-              (git-reference
-                (url "https://github.com/openchemistry/avogadro-i18n")
-                (commit "f91da38")))
-            (file-name
-            (git-file-name name version))
-            (sha256
-              (base32 "1nymlznpz58a7gwk0g6c1f6ri068n54iq7yd8z6zacia1ihrj1qi"))))))
+    (native-inputs (list eigen pkg-config avogadro-i18n))
     (inputs (list avogadrolibs
                   hdf5
                   jkqtplotter
@@ -327,14 +314,13 @@ libraries.")
     (arguments
      (list
       #:tests? #f
-      ;; RPC is turned off since molequeue doesn't build with Qt 6
       #:configure-flags
-      #~(list "-DQT_VERSION=6" "-DAvogadro_ENABLE_RPC=OFF")
+      #~(list "-DQT_VERSION=6")
       #:phases
       #~(modify-phases %standard-phases
           (add-after 'unpack 'symlink
             (lambda _
-              (symlink (assoc-ref %build-inputs "avogadro-i18n")
+              (symlink (search-input-directory %build-inputs "avogadro-i18n")
                        "../avogadro-i18n")))
           (add-after 'install 'wrap-program
             (lambda _
@@ -343,8 +329,9 @@ libraries.")
                       'suffix
                       (list (string-append #$openbabel "/bin")))
                 (list "QT_PLUGIN_PATH"
-                      'suffix
-                      (list (string-append #$qtsvg "/lib/qt6/plugins")))))))))
+                      '=
+                      (list (string-append #$qtsvg "/lib/qt6/plugins")
+                            (string-append #$qtwayland "/lib/qt6/plugins")))))))))
     (home-page "https://www.openchemistry.org/projects/avogadro2/")
     (synopsis "Advanced molecule editor")
     (description
