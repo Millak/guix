@@ -27,6 +27,7 @@
 (define-module (gnu packages chemistry)
   #:use-module ((guix licenses) #:prefix license:)
   #:use-module (guix build-system cmake)
+  #:use-module (guix build-system copy)
   #:use-module (guix build-system gnu)
   #:use-module (guix build-system pyproject)
   #:use-module (guix download)
@@ -83,6 +84,31 @@
 ;;;
 ;;; Code:
 
+(define-public avogadro-molecules
+  (package
+    (name "avogadro-molecules")
+    (version "2.1.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/openchemistry/molecules")
+             (commit version)))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "00mfx0bwmqazbiklrvaijjd5n4wa5lp3z73291ihm78q0v9dzhl4"))))
+    (build-system copy-build-system)
+    (arguments
+     (list
+      #:install-plan
+      #~(list (list "." "molecules"))))
+    (home-page "https://github.com/openchemistry/molecules")
+    (synopsis "Common molecule fragments for visualization in Avogadro")
+    (description
+     "This package provides common molecule fragments used by Avogadro2
+including a variety of organic functional groups from alcohols to thiols.")
+    (license license:bsd-3)))
+
 (define-public avogadrolibs
   (package
     (name "avogadrolibs")
