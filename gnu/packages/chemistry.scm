@@ -109,6 +109,32 @@
 including a variety of organic functional groups from alcohols to thiols.")
     (license license:bsd-3)))
 
+(define-public avogadro-crystals
+  (package
+    (name "avogadro-crystals")
+    (version "2.1.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/openchemistry/crystals")
+             (commit version)))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "11pqc2ppd1lsizxs11ppaih4w3ck9qmgn92rrc4zrdwfssawa72s"))))
+    (build-system copy-build-system)
+    (arguments
+     (list
+      #:install-plan
+      #~(list (list "." "crystals"))))
+    (home-page "https://github.com/openchemistry/crystals")
+    (synopsis
+     "Crystallographic files for visualization in Avogadro")
+    (description
+     "This package provides crystal structures of over 500 common materials for
+Avogadro2.")
+    (license license:cc0)))
+
 (define-public avogadrolibs
   (package
     (name "avogadrolibs")
