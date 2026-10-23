@@ -135,6 +135,32 @@ including a variety of organic functional groups from alcohols to thiols.")
 Avogadro2.")
     (license license:cc0)))
 
+(define-public avogadro-fragments
+  (package
+    (name "avogadro-fragments")
+    (version "2.1.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/openchemistry/fragments")
+             (commit version)))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0w654qjx55wg35n1y5l9d9agybypcz0a55mk9d9rxy5ih093fpcw"))))
+    (build-system copy-build-system)
+    (arguments
+     (list
+      #:install-plan
+      #~(list (list "." "fragments"))))
+    (home-page "https://github.com/openchemistry/fragments")
+    (synopsis
+     "Molecular fragments and inorganic ligands for rapidly building structures")
+    (description
+     "This package provides molecular fragments and inorganic ligands for
+rapidly building structures in Avogadro2.")
+    (license license:bsd-3)))
+
 (define-public avogadrolibs
   (package
     (name "avogadrolibs")
