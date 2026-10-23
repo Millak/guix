@@ -161,6 +161,31 @@ Avogadro2.")
 rapidly building structures in Avogadro2.")
     (license license:bsd-3)))
 
+(define-public avogadrodata
+  (package
+    (name "avogadrodata")
+    (version "2.1.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/OpenChemistry/avogadrodata")
+             (commit version)))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "186wf4c0n4hclfccncg5cb7igivv8khy1ap8lr47ry90fp7jycpy"))))
+    (build-system copy-build-system)
+    (arguments
+     (list
+      #:install-plan
+      #~(list (list "." "avogadrodata"))))
+    (home-page "https://github.com/OpenChemistry/avogadrodata")
+    (synopsis "Support data used by Avogadro 2")
+    (description "This package provides support data used by Avogadro 2 for
+tests including XML test scripts and file format tests both valid and
+invalid.")
+    (license license:bsd-3)))
+
 (define-public avogadrolibs
   (package
     (name "avogadrolibs")
