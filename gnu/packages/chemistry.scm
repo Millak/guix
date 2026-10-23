@@ -264,6 +264,30 @@ processing useful in computational chemistry, molecular modeling,
 bioinformatics, materials science, and related areas.")
     (license license:bsd-3)))
 
+(define-public avogadro-i18n
+  (package
+    (name "avogadro-i18n")
+    (version "2.1.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/openchemistry/avogadro-i18n")
+             (commit version)))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1072ymkcws43pzgld0b45cv6ifhz76ib6fdivsm9p2hs4dqagkfy"))))
+    (build-system copy-build-system)
+    (arguments
+     (list
+      #:install-plan
+      #~(list (list "." "avogadro-i18n"))))
+    (home-page "https://github.com/openchemistry/avogadro-i18n")
+    (synopsis "Translations for Avogadro app and libraries")
+    (description "This package provides translations for the Avogadro app and
+libraries.")
+    (license license:bsd-3)))
+
 (define-public avogadro2
   (package
     (name "avogadro2")
