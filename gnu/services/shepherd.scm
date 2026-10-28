@@ -77,6 +77,13 @@
             shepherd-action-documentation
             shepherd-action-procedure
 
+            shepherd-setting
+            shepherd-setting?
+            shepherd-setting-name
+            shepherd-setting-type
+            shepherd-setting-default-value
+            shepherd-setting-documentation
+
             shepherd-signal-action
             shepherd-configuration-action
             shepherd-timer
@@ -246,6 +253,8 @@ DEFAULT is given, use it as the service's default value."
                  (default #~(const #f)))
   (actions       shepherd-service-actions              ;list of <shepherd-action>
                  (default '()))
+  (settings      shepherd-service-settings             ;list of <shepherd-setting>
+                 (default '()))
   (auto-start?   shepherd-service-auto-start?          ;Boolean
                  (default #t))
   (modules       shepherd-service-modules              ;list of module names
@@ -257,6 +266,15 @@ DEFAULT is given, use it as the service's default value."
   (name          shepherd-action-name)            ;symbol
   (procedure     shepherd-action-procedure)       ;gexp
   (documentation shepherd-action-documentation))  ;string
+
+(define-record-type* <shepherd-setting>
+  shepherd-setting make-shepherd-setting
+  shepherd-setting?
+  (name          shepherd-setting-name)           ;symbol
+  (type          shepherd-setting-type)           ;gexp
+  (default-value shepherd-setting-default-value)  ;gexp
+  (documentation shepherd-setting-documentation   ;string
+                 (default "")))
 
 (define (shepherd-service-canonical-name service)
   "Return the 'canonical name' of SERVICE."
@@ -349,37 +367,96 @@ stored."
 
 (define (shepherd-service-file/regular service)
   "Return a file defining SERVICE, a service whose 'free-form' field is #f."
+  (define (shepherd-setting-gexp setting)
+    #~(setting '#$(shepherd-setting-name setting)
+               #$(shepherd-setting-type setting)
+               #$(shepherd-setting-default-value setting)
+               #:documentation
+               #$(shepherd-setting-documentation setting)))
+
   (scheme-file (shepherd-service-file-name service)
                (with-imported-modules %default-imported-modules
                  #~(begin
                      (use-modules #$@(shepherd-service-modules service))
 
-                     (service
+                     (define install-settings?
+                       ;; Whether to install service settings.  This requires
+                       ;; Shepherd >= 1.1.
+                       (and #$(pair? (shepherd-service-settings service))
+                            (catch #t
+                              (lambda ()
+                                (module-use! (current-module)
+                                             (resolve-interface
+                                              '(shepherd settings)))
+                                #t)
+                              (const #f))))
+
+                     ;; Provide stubs for 'latent' and 'service-setting-value'
+                     ;; on older versions of the Shepherd.
+
+                     (define-syntax define-stub-if-needed
+                       (lambda (s)
+                         (syntax-case s (@)
+                           ((_ (@ module binding) stub)
+                            (if (and=> (module-variable (resolve-interface
+                                                         (syntax->datum #'module))
+                                                        (syntax->datum #'binding))
+                                       variable-ref)
+                                #t
+                                #'(define binding stub))))))
+
+                     (define-stub-if-needed (@ (shepherd support) latent)
+                       identity)
+
+                     (define-stub-if-needed (@ (shepherd service)
+                                               service-setting-value)
+                       (let ((values
+                              (list #$@(map (lambda (setting)
+                                              #~(cons
+                                                 '#$(shepherd-setting-name
+                                                     setting)
+                                                 #$(shepherd-setting-default-value
+                                                    setting)))
+                                            (shepherd-service-settings
+                                             service)))))
+                         (lambda (name)
+                           ;; Always return the default value.
+                           (assoc-ref values name))))
+
+                     (apply
+                      service
                       '#$(shepherd-service-provision service)
-                       #:documentation '#$(shepherd-service-documentation service)
-                       #:requirement '#$(shepherd-service-requirement service)
+                      #:documentation '#$(shepherd-service-documentation service)
+                      #:requirement '#$(shepherd-service-requirement service)
+                      #:one-shot? '#$(shepherd-service-one-shot? service)
+                      #:respawn? '#$(shepherd-service-respawn? service)
+                      #$@(if (shepherd-service-respawn-limit service)
+                             `(#:respawn-limit
+                               ,(shepherd-service-respawn-limit service))
+                             '())
+                      #$@(if (shepherd-service-respawn-delay service)
+                             `(#:respawn-delay
+                               ,(shepherd-service-respawn-delay service))
+                             '())
+                      #:start #$(shepherd-service-start service)
+                      #:stop #$(shepherd-service-stop service)
+                      #:actions
+                      (append (list
+                               #$@(map (match-lambda
+                                         (($ <shepherd-action> name proc doc)
+                                          #~(action '#$name #$proc #$doc)))
+                                       (shepherd-service-actions service)))
 
-                       ;; The 'one-shot?' slot is new in Shepherd 0.6.0.
-                       ;; Older versions ignore it.
-                       #:one-shot? '#$(shepherd-service-one-shot? service)
+                              (if install-settings?
+                                  setting-actions
+                                  '()))
 
-                       #:respawn? '#$(shepherd-service-respawn? service)
-                       #$@(if (shepherd-service-respawn-limit service)
-                              `(#:respawn-limit
-                                ,(shepherd-service-respawn-limit service))
-                              '())
-                       #$@(if (shepherd-service-respawn-delay service)
-                              `(#:respawn-delay
-                                ,(shepherd-service-respawn-delay service))
-                              '())
-                       #:start #$(shepherd-service-start service)
-                       #:stop #$(shepherd-service-stop service)
-                       #:actions
-                       (actions
-                        #$@(map (match-lambda
-                                  (($ <shepherd-action> name proc doc)
-                                   #~(#$name #$doc #$proc)))
-                                (shepherd-service-actions service))))))))
+                      (if install-settings?
+                          `(#:settings
+                            ,(list #$@(map shepherd-setting-gexp
+                                           (shepherd-service-settings
+                                            service))))
+                          '()))))))
 
 (define (shepherd-service-file/free-form service)
   "Return a file defining SERVICE, a service whose 'free-form' field is set."

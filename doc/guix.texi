@@ -53205,6 +53205,27 @@ This is a list of @code{shepherd-action} objects (see below) defining
 herd @var{action} @var{service} [@var{arguments}@dots{}]
 @end example
 
+@item @code{settings} (default: @code{'()})
+This is a list of @code{shepherd-setting} records (see below) defining
+@dfn{settings} of the service.  Settings are shown by @command{herd
+status} and can be changed like so:
+
+@example
+herd set @var{service} @var{setting} @var{value}
+@end example
+
+Settings are supported since version 1.1 of the Shepherd.
+@xref{Settings,,, shepherd, The GNU Shepherd Manual}, for more on
+settings.
+
+@quotation Compatibility Note
+When running on Shepherd 1.0, which does not support settings, a valid
+Shepherd configuration is produced even for services specifying
+settings.  In that case, settings are effectively ignored and constructs
+such as @code{latent} and @code{service-setting-value} are replaced by
+stubs to preserve service semantics.
+@end quotation
+
 @item @code{free-form} (default: @code{#f})
 When set, this field replaces the @code{start}, @code{stop}, and
 @code{actions} fields.  It is meant to be used when the service
@@ -53328,6 +53349,47 @@ Hello, friend! arguments: ("a" "b" "c")
 This, as you can see, is a fairly sophisticated way to say hello.
 @xref{Defining Services,,, shepherd, The GNU Shepherd Manual}, for more
 info on actions.
+@end deftp
+
+The other way to make a Shepherd service customizable is by defining a
+set of @dfn{settings} for that service.  Each setting is represented by
+a @code{shepherd-setting} record, as described below.
+
+@cindex settings, for Shepherd services
+@deftp {Data Type} shepherd-setting
+This is the data type that defines a @dfn{setting} for Shepherd service
+(@pxref{Settings,,, shepherd, The GNU Shepherd Manual}, for more on
+settings).  It has the following fields.
+
+@table @code
+@item name
+The name of the setting, as a symbol.
+
+@item type
+The type of the setting, as a gexp referring to one of the types defined
+by the @code{(shepherd settings)} module.
+
+@item default-value
+The setting's default value, as a gexp.
+
+@item documentation
+A short description of the setting, to be displayed when running
+@command{herd status} on the service.
+@end table
+
+The example below defines a hypothetical @code{debug} setting as an
+integer:
+
+@lisp
+(shepherd-setting
+  (name 'debug)
+  (type #~&integer)
+  (default-value 0)
+  (documentation "Debugging level of the service."))
+@end lisp
+
+@xref{Defining Settings,,, shepherd, The GNU Shepherd Manual}, for
+information on how to make good use of settings.
 @end deftp
 
 @cindex configuration file, of Shepherd services
