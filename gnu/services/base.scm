@@ -2267,10 +2267,12 @@ guix-daemon have the right ownership."))
                   (define proxy
                     ;; HTTP/HTTPS proxy.  The 'http_proxy' variable is set by
                     ;; the 'set-http-proxy' action.
-                    (or (getenv "http_proxy") #$http-proxy))
+                    (or (getenv "http_proxy")
+                        (service-setting-value 'http-proxy)))
 
                   (define discover?
-                    (or (getenv "discover") #$discover?))
+                    (or (getenv "discover")
+                        (service-setting-value 'discovery)))
 
                   (define daemon-command
                     (cons* #$@(if privileged?
@@ -2292,7 +2294,10 @@ guix-daemon have the right ownership."))
                                   '("--no-substitutes"))
                            (string-append "--discover="
                                           (if discover? "yes" "no"))
-                           "--substitute-urls" #$(string-join substitute-urls)
+                           "--substitute-urls"
+                           (string-join
+                            (service-setting-value 'substitute-urls))
+
                            #$@extra-options
 
                            #$@(if chroot?
@@ -2381,7 +2386,27 @@ guix-daemon have the right ownership."))
            (stop #~(lambda (value)
                      (if (or (process? value) (integer? value))
                          ((make-kill-destructor) value)
-                         ((make-systemd-destructor) value))))))))
+                         ((make-systemd-destructor) value))))
+
+           (settings
+            (list (shepherd-setting
+                   (name 'substitute-urls)
+                   (type #~&string-list)
+                   (default-value #~'#$substitute-urls)
+                   (documentation
+                    "Default list of substitute URLs."))
+                  (shepherd-setting
+                   (name 'discovery)
+                   (type #~&boolean)
+                   (default-value discover?)
+                   (documentation
+                    "Whether to discover neighboring substitute servers."))
+                  (shepherd-setting
+                   (name 'http-proxy)
+                   (type #~&optional-string)
+                   (default-value http-proxy)
+                   (documentation
+                    "URL of an HTTP/HTTPS proxy or #f."))))))))
 
 (define (guix-accounts config)
   "Return the user accounts and user groups for CONFIG."
