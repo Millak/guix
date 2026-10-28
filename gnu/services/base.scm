@@ -2582,37 +2582,37 @@ raise a deprecation warning if the 'compression-level' field was used."
   (match-record config <guix-publish-configuration>
     (guix port host nar-path cache workers ttl negative-ttl
           cache-bypass-threshold advertise?)
-    (let ((command #~(list #$(file-append guix "/bin/guix")
-                           "publish" "-u" "guix-publish"
-                           "-p" #$(number->string port)
-                           #$@(config->compression-options config)
-                           (string-append "--nar-path=" #$nar-path)
-                           (string-append "--listen=" #$host)
-                           #$@(if advertise?
-                                  #~("--advertise")
-                                  #~())
-                           #$@(if workers
-                                  #~((string-append "--workers="
-                                                    #$(number->string
-                                                       workers)))
-                                  #~())
-                           #$@(if ttl
-                                  #~((string-append "--ttl="
-                                                    #$(number->string ttl)
-                                                    "s"))
-                                  #~())
-                           #$@(if negative-ttl
-                                  #~((string-append "--negative-ttl="
-                                                    #$(number->string negative-ttl)
-                                                    "s"))
-                                  #~())
-                           #$@(if cache
-                                  #~((string-append "--cache=" #$cache)
-                                     #$(string-append
-                                        "--cache-bypass-threshold="
-                                        (number->string
-                                         cache-bypass-threshold)))
-                                  #~())))
+    (let ((command
+           #~(latent
+              `(#$(file-append guix "/bin/guix")
+                    "publish" "-u" "guix-publish"
+                    #$(string-append "--listen=" host)
+                    "-p" #$(number->string port)
+                    #$@(config->compression-options config)
+                    #$(string-append "--nar-path=" nar-path)
+                    ,@(if (service-setting-value 'advertise)
+                          '("--advertise")
+                          '())
+                    ,(string-append "--workers="
+                                    (number->string
+                                     (service-setting-value 'workers)))
+                    #$@(if ttl
+                           #~(#$(string-append "--ttl="
+                                               (number->string ttl)
+                                               "s"))
+                           #~())
+                    #$@(if negative-ttl
+                           #~(#$(string-append "--negative-ttl="
+                                               (number->string negative-ttl)
+                                               "s"))
+                           #~())
+                    #$@(if cache
+                           #~(#$(string-append "--cache=" cache)
+                              #$(string-append
+                                 "--cache-bypass-threshold="
+                                 (number->string
+                                  cache-bypass-threshold)))
+                           #~()))))
           (options #~(#:environment-variables
                       ;; Make sure we run in a UTF-8 locale so we can produce
                       ;; nars for packages that contain UTF-8 file names such
@@ -2640,7 +2640,23 @@ raise a deprecation warning if the 'compression-level' field was used."
              (start #~(make-systemd-constructor
                        #$command #$endpoints #$@options
                        #:lazy-start? #$(not advertise?)))
-             (stop #~(make-systemd-destructor)))))))
+             (stop #~(make-systemd-destructor))
+
+             (settings
+              (list (shepherd-setting
+                     (name 'advertise)
+                     (type #~&boolean)
+                     (default-value advertise?)
+                     (documentation
+                      "Whether to advertise the service."))
+                    (shepherd-setting
+                     (name 'workers)
+                     (type #~&integer)
+                     (default-value
+                       (or workers
+                           #~((@ (ice-9 threads) current-processor-count))))
+                     (documentation
+                      "Number of worker threads.")))))))))
 
 (define %guix-publish-accounts
   (list (user-group (name "guix-publish") (system? #t))
