@@ -10034,38 +10034,6 @@ standalone libvirt provider.  @code{fog} is a Ruby cloud services library.")
     (home-page "https://github.com/fog/fog-libvirt")
     (license license:expat)))
 
-(define-public ruby-pry-byebug
-  (package
-    (name "ruby-pry-byebug")
-    (version "3.11.0")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-             (url "https://github.com/deivid-rodriguez/pry-byebug")
-             (commit (string-append "v" version))))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32
-         "15vv1lii895bq6bj7j69vh5dcjfaq1dsrk6dy4p40rwzrzdid6nb"))))
-    (build-system ruby-build-system)
-    (arguments
-     `(#:phases (modify-phases %standard-phases
-                  (add-after 'unpack 'sanitize-dependencies
-                    (lambda _
-                      (substitute* "Rakefile"
-                        ((".*chandler/tasks.*") ""))))
-                  (add-before 'check 'set-home
-                    (lambda _
-                      (setenv "HOME" (getcwd)))))))
-    (native-inputs (list ruby-rubocop ruby-simplecov))
-    (propagated-inputs (list ruby-byebug ruby-pry))
-    (synopsis "Step-by-step debugging and stack navigation in Pry")
-    (description "This package adds step-by-step debugging and stack
-navigation capabilities to @code{pry}, using @code{byebug}.")
-    (home-page "https://github.com/deivid-rodriguez/pry-byebug")
-    (license license:expat)))
-
 (define-public ruby-stackprof
   (let ((commit "5d832832e4afcb88521292d6dfad4a9af760ef7c")
         (revision "0"))
