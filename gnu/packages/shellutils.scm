@@ -24,6 +24,7 @@
 ;;; Copyright © 2025 Gabriel Santos <gabrielsantosdesouza@disroot.org>
 ;;; Copyright © 2025 Skylar Hill <stellarskylark@posteo.net>
 ;;; Copyright © 2026 Edouard Klein <edk@beaver-labs.com>
+;;; Copyright © 2026 Luca Kredel <luca.kredel@web.de>
 ;;;
 ;;; This file is part of GNU Guix.
 ;;;
@@ -659,6 +660,39 @@ Note: Users must have a nerd font installed and enabled in their terminal.")
     (description "Envstore is a program for sharing environment variables
 between various shells or commands.")
     (license license:wtfpl2)))
+
+(define-public tmlshock
+  (package
+    (name "tmlshock")
+    (version "1.3.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/yorukot/tmlshock")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "122a9v80ylig7adgfi2b4wkwm3anln9jvjr831c0lwsh5i50gy47"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:install-source? #f
+      #:import-path "github.com/MHNightCat/tshock"))
+    (native-inputs
+     (list go-github-com-urfave-cli-v2
+           go-github-com-cpuguy83-go-md2man-v2
+           go-github-com-mattn-go-runewidth
+           go-github-com-nsf-termbox-go
+           go-github-com-rivo-uniseg
+           go-github-com-russross-blackfriday-v2
+           go-github-com-xrash-smetrics))
+    (home-page "https://github.com/yorukot/tmlshock")
+    (synopsis "Terminal TTL clock and stopwatch")
+    (description
+     "This package provides a Terminal TTL clock, including a customizable
+clock timer and stopwatch.")
+    (license license:expat)))
 
 (define-public trash-cli
   (package
