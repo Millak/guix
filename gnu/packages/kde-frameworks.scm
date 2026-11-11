@@ -5035,35 +5035,6 @@ workspace.")
 ;; from kdelibs 4 to KDE Frameworks 5. Code should aim to port away from this
 ;; framework, new projects should avoid using these libraries.
 
-(define-public kjs
-  (package
-    (name "kjs")
-    (version "5.116.0")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (string-append
-             "mirror://kde/stable/frameworks/"
-             (version-major+minor version) "/portingAids/"
-             name "-" version ".tar.xz"))
-       (sha256
-        (base32 "1dz1v5gizjywp452q98r4ka6iafa3b3c24ck8jv1xcym64zg7d4z"))))
-    (build-system cmake-build-system)
-    (native-inputs
-     (list extra-cmake-modules kdoctools perl pkg-config))
-    (inputs
-     (list pcre qtbase-5))
-    (home-page "https://community.kde.org/Frameworks")
-    (synopsis "KDE Frameworks 5 support for Javascript scripting in Qt
-applications")
-    (description "Add-on library to Qt which adds JavaScript scripting
-support.")
-    ;; Most files are distributed under LGPL2+, but the package also includes
-    ;; code under a variety of licenses.
-    (license (list license:lgpl2.1+
-                   license:bsd-2 license:bsd-3
-                   (license:non-copyleft "file://src/kjs/dtoa.cpp")))))
-
 (define-public kdav
   (package
     (name "kdav")
