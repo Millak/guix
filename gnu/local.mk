@@ -581,7 +581,6 @@ GNU_SYSTEM_MODULES =				\
   %D%/packages/prometheus.scm		\
   %D%/packages/pth.scm				\
   %D%/packages/pulseaudio.scm			\
-  %D%/packages/pumpio.scm			\
   %D%/packages/pretty-print.scm			\
   %D%/packages/protobuf.scm			\
   %D%/packages/purescript.scm			\
