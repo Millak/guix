@@ -10501,29 +10501,6 @@ for ZIM files.")
 It contains the code shared by all Kiwix ports.")
     (license license:gpl3)))
 
-(define-public kiwix-lib-13
-  (package
-    (inherit kiwix-lib)
-    (name "kiwix-lib")
-    (version "13.1.0")
-    (source (origin
-              (method git-fetch)
-              (uri (git-reference
-                    (url "https://github.com/kiwix/kiwix-lib/")
-                    (commit version)))
-              (file-name (git-file-name name version))
-              (sha256
-               (base32
-                "0mgzmqar70rj83x27a4zh7qr6yl5pi95g6i3fvvxysdjy76v18qc"))))
-    (arguments
-     (substitute-keyword-arguments arguments
-       ((#:phases phases)
-        #~(modify-phases #$phases
-            (add-before 'configure 'set-cflags
-              (lambda _
-                ;; Needed due to deprecation in libzim
-                (setenv "CPPFLAGS" "-Wno-error=deprecated-declarations")))))))))
-
 (define-public kiwix-desktop
   (package
     (name "kiwix-desktop")
