@@ -2082,39 +2082,6 @@ files.")))
    "2.1.0"
    #:repository-url "https://github.com/jpt13653903/tree-sitter-vhdl"))
 
-;;; TODO: Remove this package when emacs-vhdl-ts-mode switches to jpt13653903.
-;;; We keep old one as alemuller is still required by emacs-vhdl-ts-mode.
-;;; See:
-;;; https://github.com/gmlarumbe/vhdl-ts-mode/issues/17
-(define-public tree-sitter-vhdl-0
-  (let ((version "0.1.1") ; In package.json, but untagged
-        (commit "a3b2d84990527c7f8f4ae219c332c00c33d2d8e5")
-        (revision "0"))
-    (tree-sitter-grammar
-     "vhdl" "VHDL"
-     "0gz2b0qg1jzi2q6wgj6k6g35kmni3pqglq4f5kblkxx909463n8a"
-     (git-version version revision commit)
-     #:repository-url "https://github.com/alemuller/tree-sitter-vhdl"
-     #:commit commit
-     #:get-cleanup-snippet
-     (lambda (grammar-directories)
-       #~(begin
-           (use-modules (guix build utils))
-           ;; FIXME: Language not found.
-           (delete-file-recursively "test/highlight")
-           ;; Fix a query error in the highlight.scm query test. This would be
-           ;; easier with a patch, but this works too, and we still get to use
-           ;; tree-sitter-grammar. The fix is taken from here:
-           ;; https://github.com/n8tlarsen/tree-sitter-vhdl/commit/dabf157c6bb7220d72d3ceba0ce1abd90bf62187
-           ;; This is a documented issue that has not been resolved for nearly 2
-           ;; years.
-           ;; https://github.com/alemuller/tree-sitter-vhdl/issues/2
-           (substitute* "queries/highlights.scm"
-             (("\\(integer_decimal\n") "(integer_decimal)\n")
-             (("\\(integer\\)") "")
-             (("\"0\")") "\"0\""))
-           #$(tree-sitter-delete-generated-files grammar-directories))))))
-
 (define-public tree-sitter-vim
   (tree-sitter-grammar "vim"
    "Vimscript"
