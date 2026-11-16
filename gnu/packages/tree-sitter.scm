@@ -2078,8 +2078,8 @@ files.")))
 (define-public tree-sitter-vhdl
   (tree-sitter-grammar
    "vhdl" "VHDL"
-   "0nhprgjw19531q4xzjgmx2r9kx6dkic3i16lgsjhqyssgzjhwcfc"
-   "2.0.3"
+   "1jc81hj4j2h29qga34mbz4jrjbwn2r2j1crdg5m9rk6acam1959h"
+   "2.1.0"
    #:repository-url "https://github.com/jpt13653903/tree-sitter-vhdl"))
 
 ;;; TODO: Remove this package when emacs-vhdl-ts-mode switches to jpt13653903.
