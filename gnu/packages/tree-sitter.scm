@@ -1905,8 +1905,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-systemverilog
   (tree-sitter-grammar
    "systemverilog" "SystemVerilog"
-   "1qmdhd0ln6zhrwj1zpc96ws0x2gdb9fkfk7fwp1zjvkz6fkjc3la"
-   "0.4.0"
+   "1mfkmknkadaf6n408i19dw6xzgzszrg5dg338pqvzrmphhw5g1hc"
+   "0.5.0"
    #:repository-url "https://github.com/gmlarumbe/tree-sitter-systemverilog"))
 
 (define-public tree-sitter-tablegen
