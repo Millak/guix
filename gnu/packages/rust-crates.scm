@@ -22866,6 +22866,10 @@ fn main() {
   (crate-source "moc" "0.19.2"
                 "08mjcxd927ds2ix42cdfkphv92nc0gc5z19jhixkkcfqmxxasgkg"))
 
+(define rust-moc-0.19.3
+  (crate-source "moc" "0.19.3"
+                "1k9mizpzhjg82lz1g7rjy8a65xqrzsms4c93z1rjdbfp30zkqwcs"))
+
 (define rust-mockall-0.11.4
   (crate-source "mockall" "0.11.4"
                 "15kww0a3wv300wkksc6zj0kz1jwk0hyly48daxs2vvpj300lk12c"))
@@ -24438,6 +24442,10 @@ fn main() {
 (define rust-numpy-0.29.0
   (crate-source "numpy" "0.29.0"
                 "1x4nx6nnzihdkaq2wwd97rq68n9s1lsf3l5filvrxwsz7bb1anva"))
+
+(define rust-numpy-0.30.0
+  (crate-source "numpy" "0.30.0"
+                "14pdwimhp0yxpkacpbhls45rxxnwa60gm0a9i6g4918qfq8r22xa"))
 
 (define rust-numtoa-0.1.0
   (crate-source "numtoa" "0.1.0"
@@ -89723,23 +89731,23 @@ fn main() {
                      rust-base64-0.22.1
                      rust-bincode-1.3.3
                      rust-bitflags-1.3.2
-                     rust-bumpalo-3.20.3
+                     rust-bumpalo-3.20.4
                      rust-byteorder-1.5.0
-                     rust-cc-1.4.2
-                     rust-cdshealpix-0.9.1
-                     rust-cfg-if-1.0.4
+                     rust-cc-1.11.2
+                     rust-cdshealpix-0.10.1
+                     rust-cfg-if-1.0.5
                      rust-chrono-0.4.45
                      rust-colorous-1.0.16
                      rust-core-foundation-sys-0.8.7
-                     rust-crc32fast-1.5.0
-                     rust-crossbeam-deque-0.8.7
-                     rust-crossbeam-epoch-0.9.20
-                     rust-crossbeam-utils-0.8.22
-                     rust-either-1.17.0
-                     rust-equivalent-1.0.2
+                     rust-crc32fast-1.5.5
+                     rust-crossbeam-deque-0.8.8
+                     rust-crossbeam-epoch-0.9.21
+                     rust-crossbeam-utils-0.8.23
+                     rust-either-1.19.0
+                     rust-equivalent-1.0.3
                      rust-fdeflate-0.3.7
-                     rust-find-msvc-tools-0.1.10
-                     rust-flate2-1.1.9
+                     rust-find-msvc-tools-0.1.15
+                     rust-flate2-1.1.11
                      rust-futures-core-0.3.34
                      rust-futures-task-0.3.34
                      rust-futures-util-0.3.34
@@ -89747,44 +89755,44 @@ fn main() {
                      rust-heck-0.5.0
                      rust-iana-time-zone-0.1.65
                      rust-iana-time-zone-haiku-0.1.2
-                     rust-indexmap-2.14.0
-                     rust-indoc-2.0.7
+                     rust-indexmap-2.14.2
                      rust-itertools-0.14.0
-                     rust-itoa-1.0.18
-                     rust-js-sys-0.3.104
+                     rust-itoa-1.0.19
+                     rust-js-sys-0.3.107
                      rust-katex-doc-0.1.0
-                     rust-libc-0.2.189
-                     rust-log-0.4.33
+                     rust-libc-0.2.191
+                     rust-log-0.4.35
                      rust-mapproj-0.4.0
                      rust-matrixmultiply-0.3.11
                      rust-memchr-2.8.3
-                     rust-memmap2-0.9.11
-                     rust-memoffset-0.9.1
+                     rust-memmap2-0.9.12
                      rust-minimal-lexical-0.2.1
                      rust-miniz-oxide-0.8.9
-                     rust-moc-0.19.2
+                     rust-miniz-oxide-0.9.1
+                     rust-moc-0.19.3
                      rust-ndarray-0.16.1
+                     rust-ndarray-0.17.2
                      rust-nom-7.1.3
                      rust-num-0.4.3
                      rust-num-bigint-0.4.8
                      rust-num-complex-0.4.6
-                     rust-num-integer-0.1.46
+                     rust-num-integer-0.1.47
                      rust-num-iter-0.1.46
                      rust-num-rational-0.4.2
                      rust-num-traits-0.2.19
-                     rust-num-threads-0.1.7
-                     rust-numpy-0.26.0
+                     rust-num-threads-0.1.8
+                     rust-numpy-0.30.0
                      rust-once-cell-1.21.4
                      rust-pin-project-lite-0.2.17
                      rust-png-0.17.16
                      rust-portable-atomic-1.15.0
-                     rust-portable-atomic-util-0.2.7
+                     rust-portable-atomic-util-0.2.8
                      rust-proc-macro2-1.0.107
-                     rust-pyo3-0.26.0
-                     rust-pyo3-build-config-0.26.0
-                     rust-pyo3-ffi-0.26.0
-                     rust-pyo3-macros-0.26.0
-                     rust-pyo3-macros-backend-0.26.0
+                     rust-pyo3-0.30.1
+                     rust-pyo3-build-config-0.30.1
+                     rust-pyo3-ffi-0.30.1
+                     rust-pyo3-macros-0.30.1
+                     rust-pyo3-macros-backend-0.30.1
                      rust-quick-error-2.0.1
                      rust-quote-1.0.47
                      rust-rawpointer-0.2.1
@@ -89795,27 +89803,26 @@ fn main() {
                      rust-serde-1.0.229
                      rust-serde-core-1.0.229
                      rust-serde-derive-1.0.229
-                     rust-serde-json-1.0.151
+                     rust-serde-json-1.0.154
                      rust-serde-spanned-0.6.9
                      rust-shlex-2.0.1
                      rust-simd-adler32-0.3.10
                      rust-slab-0.4.12
                      rust-stc-s-0.1.0
                      rust-syn-2.0.119
-                     rust-syn-3.0.3
-                     rust-target-lexicon-0.13.5
-                     rust-thiserror-2.0.20
-                     rust-thiserror-impl-2.0.20
+                     rust-syn-3.0.10
+                     rust-target-lexicon-0.13.6
+                     rust-thiserror-2.0.21
+                     rust-thiserror-impl-2.0.21
                      rust-toml-0.8.23
                      rust-toml-datetime-0.6.11
                      rust-toml-edit-0.22.27
                      rust-toml-write-0.1.2
-                     rust-unicode-ident-1.0.24
-                     rust-unindent-0.2.4
-                     rust-wasm-bindgen-0.2.127
-                     rust-wasm-bindgen-macro-0.2.127
-                     rust-wasm-bindgen-macro-support-0.2.127
-                     rust-wasm-bindgen-shared-0.2.127
+                     rust-unicode-ident-1.0.27
+                     rust-wasm-bindgen-0.2.130
+                     rust-wasm-bindgen-macro-0.2.130
+                     rust-wasm-bindgen-macro-support-0.2.130
+                     rust-wasm-bindgen-shared-0.2.130
                      rust-windows-core-0.62.2
                      rust-windows-implement-0.60.2
                      rust-windows-interface-0.59.3
@@ -89823,6 +89830,7 @@ fn main() {
                      rust-windows-result-0.4.1
                      rust-windows-strings-0.5.1
                      rust-winnow-0.7.15
+                     rust-zlib-rs-0.6.8
                      rust-zmij-1.0.23))
  (python-nh3 =>
              (list rust-ammonia-4.1.2
