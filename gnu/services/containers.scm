@@ -1376,7 +1376,7 @@ by CONFIG through RUNTIME-CLI."
          #$environment-variables))
     (define* (container-action command)
       #~(lambda _
-          (exec-command
+          (spawn-command
            (list #$@command)
            #$@command-keywords)))
     (define start-entrypoint
