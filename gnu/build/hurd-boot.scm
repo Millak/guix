@@ -275,7 +275,11 @@ needed."
 
       ("dev/klog"    ("/hurd/streamio" "kmsg"))
       ("dev/mem"     ("/hurd/storeio"  "--no-cache" "mem")  #o660)
-      ("dev/shm"     ("/hurd/tmpfs"    "--mode=1777" "50%") #o644)
+      ;; XXX: Unlinking a mmaped file on tmpfs causes the mapping to become
+      ;; invalidated, which is fixed by Hurd commit
+      ;; ff8386cdf4abcc6d23ea886c055bac035246bacc (Nov. 2026).  In the
+      ;; meantime, create /dev/shm below as a symlink to /tmp.
+      ;; ("dev/shm"     ("/hurd/tmpfs"    "--mode=1777" "50%") #o644)
       ("dev/time"    ("/hurd/storeio"  "--no-cache" "time") #o644)
 
       ("dev/vcs"     ("/hurd/console"))
@@ -362,6 +366,8 @@ needed."
   (false-if-EEXIST (symlink "/servers/socket/2" (scope "servers/socket/inet")))
   (false-if-EEXIST (symlink "/servers/socket/26" (scope "servers/socket/inet6")))
 
+  ;; Remove when tmpfs can persist mappings after unlinking (see above).
+  (false-if-EEXIST (symlink "/tmp" (scope "dev/shm")))
   ;; Make sure /var/run/mtab is a symlink to /proc/mounts.
   (false-if-exception (delete-file (scope "var/run/mtab")))
   (mkdir* (scope "var/run"))
