@@ -1045,58 +1045,6 @@ Extensible File Allocation Table} file systems.  Included are
 @command{fsck.exfat} to check their consistency and repair them.")
     (license license:gpl2+)))
 
-(define-public httpfs2
-  (package
-    (name "httpfs2")
-    (version "0.1.5")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (string-append "mirror://sourceforge/httpfs/httpfs2/"
-                           "httpfs2-" version ".tar.gz"))
-       (sha256
-        (base32
-         "1h8ggvhw30n2r6w11n1s458ypggdqx6ldwd61ma4yd7binrlpjq1"))))
-    (build-system gnu-build-system)
-    (native-inputs
-     (list asciidoc docbook-xml libxml2 libxslt pkg-config))
-    (inputs
-     (list fuse-2 gnutls))
-    (arguments
-     (list #:phases
-           #~(modify-phases %standard-phases
-               (delete 'configure)      ; no configure script
-               (replace 'install
-                 ;; There's no ‘install’ target. Install all variants manually.
-                 (lambda _
-                   (let* ((bin (string-append #$output "/bin"))
-                          (man1 (string-append #$output "/share/man/man1")))
-                     (mkdir-p bin)
-                     (mkdir-p man1)
-                     (for-each
-                      (lambda (variant)
-                        (let ((man1-page (string-append variant ".1")))
-                          (install-file variant bin)
-                          (install-file man1-page man1)))
-                      (list "httpfs2"
-                            "httpfs2-mt"
-                            "httpfs2-ssl"
-                            "httpfs2-ssl-mt"))))))
-           #:make-flags
-           #~(list (string-append "CC=" #$(cc-for-target)))
-           #:parallel-build? #f         ; can result in missing man pages
-           #:tests? #f))                ; no tests
-    (home-page "https://sourceforge.net/projects/httpfs/")
-    (synopsis "Mount remote files over HTTP")
-    (description "httpfs2 is a @code{fuse} file system for mounting any
-@dfn{HyperText} (HTTP or HTTPS) URL.  It uses HTTP/1.1 byte ranges to request
-arbitrary bytes from the web server, without needing to download the entire
-file.  This is particularly useful with large archives such as ZIP files and
-ISO images when you only need to inspect their contents or extract specific
-files.  Since the HTTP protocol itself has no notion of directories, only a
-single file can be mounted.")
-    (license license:gpl2+)))
-
 (define-public jfsutils
   (package
     (name "jfsutils")
