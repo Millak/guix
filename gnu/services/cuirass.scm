@@ -156,6 +156,14 @@
 
   (computed-file "cuirass-specs.scm" build))
 
+(define cuirass-logging-level-setting
+  (shepherd-setting
+   (name 'logging-level)
+   (type #~&string)
+   (default-value "info")
+   (documentation
+    "Logging level: info, debug, warning, or error.")))
+
 (define (cuirass-shepherd-service config)
   "Return a <shepherd-service> for the Cuirass service with CONFIG."
   (define (endpoint name)
@@ -211,13 +219,13 @@
                                (list (string-append
                                       "--ttl="
                                       (number->string ttl)
-                                                 "s"))
+                                      "s"))
                                '())
                         #$@(if evaluation-ttl
                                (list (string-append
                                       "--evaluation-ttl="
                                       (number->string evaluation-ttl)
-                                                 "s"))
+                                      "s"))
                                '())
                         #$@(if build-expiry
                                (list (string-append
@@ -247,18 +255,22 @@
                   #:lazy-start? #f
 
                   #:environment-variables
-                  (list "LC_ALL=C.UTF-8"        ;for proper file name decoding
-                        "GIT_SSL_CAINFO=/etc/ssl/certs/ca-certificates.crt"
-                        "COLUMNS=200"             ;for backtraces
-                        (string-append "GIT_EXEC_PATH=" #$git
-                                       "/libexec/git-core"))
+                  (latent
+                   (list "LC_ALL=C.UTF-8"      ;for proper file name decoding
+                         "GIT_SSL_CAINFO=/etc/ssl/certs/ca-certificates.crt"
+                         "COLUMNS=200"           ;for backtraces
+                         (string-append "GIT_EXEC_PATH=" #$git
+                                        "/libexec/git-core")
+                         (string-append "CUIRASS_LOGGING_LEVEL="
+                                        (service-setting-value 'logging-level))))
 
                   #:user #$user
                   #:group #$group
                   #:log-file #$main-log-file))
         (stop #~(make-systemd-destructor))
-        (actions (list (shepherd-configuration-action config-file))))
-      ,(shepherd-service
+        (actions (list (shepherd-configuration-action config-file)))
+        (settings (list cuirass-logging-level-setting)))
+     ,(shepherd-service
         (documentation "Run Cuirass web interface.")
         (provision '(cuirass-web))
         (requirement '(user-processes cuirass))
@@ -285,6 +297,13 @@
                                '())
                         #$@web-extra-options)
 
+                  #:environment-variables
+                  (latent
+                   (cons (string-append
+                          "CUIRASS_LOGGING_LEVEL="
+                          (service-setting-value 'logging-level))
+                         (default-environment-variables)))
+
                   #:user #$user
                   #:group #$group
 
@@ -293,13 +312,14 @@
                   #:resource-limits '((nofile 4096 4096))
 
                   #:log-file #$web-log-file))
-        (stop #~(make-kill-destructor)))
-      ,@(if remote-server
-            (match-record remote-server <cuirass-remote-server-configuration>
-              (backend-port publish-port log-file log-expiry cache publish?
-                            trigger-url public-key private-key)
-              (list
-               (shepherd-service
+        (stop #~(make-kill-destructor))
+        (settings (list cuirass-logging-level-setting)))
+     ,@(if remote-server
+           (match-record remote-server <cuirass-remote-server-configuration>
+                         (backend-port publish-port log-file log-expiry cache publish?
+                                       trigger-url public-key private-key)
+             (list
+              (shepherd-service
                 (documentation "Run Cuirass remote build server.")
                 (provision '(cuirass-remote-server))
                 (requirement '(user-processes avahi-daemon cuirass))
@@ -345,8 +365,16 @@
                                         (string-append "--private-key="
                                                        private-key))
                                        '()))
-                          #:log-file #$log-file))
-                (stop #~(make-kill-destructor)))))
+                          #:log-file #$log-file
+
+                          #:environment-variables
+                          (latent
+                           (cons (string-append
+                                  "CUIRASS_LOGGING_LEVEL="
+                                  (service-setting-value 'logging-level))
+                                 (default-environment-variables)))))
+                (stop #~(make-kill-destructor))
+                (settings (list cuirass-logging-level-setting)))))
             '()))))
 
 (define (cuirass-account config)
@@ -519,12 +547,17 @@ CONFIG."
                      ;; <https://codeberg.org/guile/fibers/issues/83>.
                      ;; TODO: Remove when using Guile > 3.0.9.
                      #:environment-variables
-                     (if (string-prefix? "aarch64-" %host-type)
-                         '("GUILE_JIT_THRESHOLD=-1")
-                         '())
+                     (latent
+                      (append (if (string-prefix? "aarch64-" %host-type)
+                                  '("GUILE_JIT_THRESHOLD=-1")
+                                  '())
+                              (list (string-append
+                                     "CUIRASS_LOGGING_LEVEL="
+                                     (service-setting-value 'logging-level)))))
 
                      #:log-file #$log-file))
-           (stop #~(make-kill-destructor))))))
+           (stop #~(make-kill-destructor))
+           (settings (list cuirass-logging-level-setting))))))
 
 (define cuirass-remote-worker-service-type
   (service-type
