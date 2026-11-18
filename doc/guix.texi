@@ -546,12 +546,12 @@ Bootstrapping
 
 @cindex purpose
 GNU Guix@footnote{``Guix'' is pronounced like ``geeks'', or ``ɡiːks''
-using the international phonetic alphabet (IPA).} is a package
-management tool for and distribution of the GNU system.
-Guix makes it easy for unprivileged
-users to install, upgrade, or remove software packages, to roll back to a
-previous package set, to build packages from source, and generally
-assists with the creation and maintenance of software environments.
+using the international phonetic alphabet (IPA).} is three things: a set
+of tools for reproducible software deployment, a large collection of
+software packages, and a standalone operating system distribution.  It
+is also a human endeavor: a project designed to increase the autonomy of
+computer users, built by hundreds of volunteers with a passion for what
+they do; @pxref{Contributing}.
 
 @cindex Guix System
 @cindex GuixSD, now Guix System
@@ -563,7 +563,7 @@ or you can use it as a standalone operating system distribution,
 System Distribution'' or ``GuixSD''.  We now consider it makes more sense to
 group everything under the ``Guix'' banner since, after all, Guix System is
 readily available through the @command{guix system} command, even if you're
-using a different distro underneath!}.  @xref{GNU Distribution}.
+using a different distro underneath!}.  Read on to get an overview!
 
 @menu
 * Managing Software the Guix Way::  What's special.
@@ -574,19 +574,45 @@ using a different distro underneath!}.  @xref{GNU Distribution}.
 @section Managing Software the Guix Way
 
 @cindex user interfaces
-Guix provides a command-line package management interface
-(@pxref{Package Management}), tools to help with software development
-(@pxref{Development}), command-line utilities for more advanced usage
-(@pxref{Utilities}), as well as Scheme programming interfaces
-(@pxref{Programming Interface}).
-@cindex build daemon
-Its @dfn{build daemon} is responsible for building packages on behalf of
-users (@pxref{Setting Up the Daemon}) and for downloading pre-built
-binaries from authorized sources (@pxref{Substitutes}).
+@cindex reproducibility
+Guix is best described as a @dfn{reproducible software deployment
+toolbox}.  It's accurate but it's also a mouthful, so let's see what it
+means.  Software deployment is about making software available on a
+computer.  Guix is a @dfn{toolbox} because it can help you with software
+deployment in different ways:
+
+@itemize
+@item
+It can be used as a ``package manager'', which makes it easy for
+unprivileged users to install, upgrade, and remove software packages,
+and to roll back to a previous package set.  @xref{Getting Started}.
+
+@item
+It can be used to set up environments consisting of a set of software
+packages; @pxref{Invoking guix shell}.
+
+@item
+It can be used to manage your entire work environment, not just the
+applications you use but also their configuration; @pxref{Home
+Configuration}.
+
+@item
+It can create ``application bundles'' such as Docker images for use on
+machines where Guix in not installed; @pxref{Invoking guix pack}.
+
+@item
+It can manage an entire system (@pxref{Getting Started with the System})
+and even a fleet of systems (@pxref{Invoking guix deploy}).
+@end itemize
+
+Finally, the @dfn{reproducible} qualifier means that Guix makes it
+possible to deploy @emph{the exact same software}, bit-for-bit, on
+different machines or a different points in time---something that's
+usually not a given!  @xref{Replicating Guix}, to learn more about it.
 
 @cindex extensibility of the distribution
 @cindex customization, of packages
-Guix includes package definitions for many GNU and non-GNU packages, all
+Guix includes definitions for tens of thousands of packages, all
 of which @uref{https://www.gnu.org/philosophy/free-sw.html, respect the
 user's computing freedom}.  It is @emph{extensible}: users can write
 their own package definitions (@pxref{Defining Packages}) and make them
@@ -618,7 +644,10 @@ system, in a special directory called @dfn{the store} (@pxref{The
 Store}).  Each package is installed in a directory of its own in the
 store---by default under @file{/gnu/store}.  The directory name contains
 a hash of all the inputs used to build that package; thus, changing an
-input yields a different directory name.
+input yields a different directory name.  The @dfn{build daemon} is
+responsible for building packages on behalf of users (@pxref{Setting Up
+the Daemon}) and for downloading pre-built binaries from authorized
+sources (@pxref{Substitutes}).
 
 This approach is the foundation for the salient features of Guix: support
 for transactional package upgrade and rollback, per-user installation, and
