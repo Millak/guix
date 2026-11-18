@@ -5128,29 +5128,6 @@ UnionFS-FUSE additionally supports copy-on-write.")
 ;; Deprecated on 2026-11-29
 (define-deprecated/public-alias sshfs (@ (gnu packages ssh) sshfs))
 
-(define-public archivemount
-  (package
-    (name "archivemount")
-    (version "0.9.1")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (string-append "https://www.cybernoia.de/software/archivemount/"
-                           "archivemount-" version ".tar.gz"))
-       (sha256
-        (base32 "1cy5b6qril9c3ry6fv7ir87s8iyy5vxxmbyx90dm86fbra0vjaf5"))))
-    (build-system gnu-build-system)
-    (inputs (list fuse-2 libarchive))
-    (native-inputs (list pkg-config))
-    (home-page "https://www.cybernoia.de/software/archivemount.html")
-    (synopsis "Tool for mounting archive files with FUSE")
-    (description "archivemount is a FUSE-based file system for Unix variants,
-including Linux.  Its purpose is to mount archives (i.e. tar, tar.gz, etc.) to a
-mount point where it can be read from or written to as with any other file
-system.  This makes accessing the contents of the archive, which may be
-compressed, transparent to other programs, without decompressing them.")
-    (license license:lgpl2.0+)))
-
 (define-public numactl
   (package
     (name "numactl")
