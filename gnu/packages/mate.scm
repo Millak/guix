@@ -1010,7 +1010,7 @@ infamous 'Wanda the Fish'.")
 (define-public atril
   (package
     (name "atril")
-    (version "1.28.1")
+    (version "1.28.2")
     (source
      (origin
        (method git-fetch)
@@ -1019,7 +1019,7 @@ infamous 'Wanda the Fish'.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1aplavbjgwha1k1w4ir1mz16hshy2zh4x95k8ivxix32wf8y50rc"))))
+        (base32 "1xmp8m0f22if8wrmkba301ifdgnp2mcjqmmi3izhxyqa878y987l"))))
     (build-system glib-or-gtk-build-system)
     (arguments
      (list
