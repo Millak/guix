@@ -2482,7 +2482,7 @@ are both supported).")
 (define-public profanity
   (package
     (name "profanity")
-    (version "0.19.0")
+    (version "0.20.0")
     (source
      (origin
        (method git-fetch)
@@ -2493,20 +2493,18 @@ are both supported).")
        (file-name (git-file-name name version))
        (sha256
         (base32
-         "1vi630g10ws91z2lv7jz6lcna141m8alq1jzji7b7vp7yr0m55vc"))))
+         "1iql9pgd79r0lbdzaxa63661yb70chicjpw3lsm2d5kiksd1a04m"))))
     (build-system meson-build-system)
     (arguments
      (list
        #:configure-flags
          #~(list
            "-Dnotifications=enabled"
-           "-Dpython-plugins=enabled"
-           "-Dc-plugins=enabled"
+           "-Dplugins=enabled"
            "-Dotr=enabled"
            "-Dpgp=enabled"
            "-Domemo=enabled"
            "-Domemo-backend=libomemo-c"
-           "-Dicons-and-clipboard=enabled"
            "-Dinstall_themes=true"
            "--buildtype=release")
        #:glib-or-gtk? #t))
@@ -2524,9 +2522,9 @@ are both supported).")
            libotr
            libomemo-c
            libstrophe
+           lua
            ncurses
            openssl
-           python-wrapper
            readline
            sqlite))
     (synopsis "Console-based XMPP client")
