@@ -13419,7 +13419,7 @@ technique.")
 (define-public ruby-rdoc
   (package
     (name "ruby-rdoc")
-    (version "8.0.0")
+    (version "8.1.0")
     ;; The source contains some generated files via racc and kpeg.
     ;; However the generated result is not deterministic [1] with
     ;; multiple runs.
@@ -13433,7 +13433,7 @@ technique.")
        (file-name (git-file-name name version))
        (sha256
         (base32
-         "1ga4d34allpqglal403x897pxq0a713v4f6w0ln43x8xv362mapf"))))
+         "0cxzap8k5kabl9nhwa68lmp77warayvw68gp84mdaqdknq5vyrwy"))))
     (build-system ruby-build-system)
     ;; Document generation in the install phase causes errors since it
     ;; conflicts with the Ruby's builtin version of RDoc.
