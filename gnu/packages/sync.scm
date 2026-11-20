@@ -342,7 +342,7 @@ See also: megacmd, the official tool set by MEGA.")
 (define-public onedrive
   (package
     (name "onedrive")
-    (version "2.5.11")
+    (version "2.5.12")
     (source
       (origin
         (method git-fetch)
@@ -351,7 +351,7 @@ See also: megacmd, the official tool set by MEGA.")
                (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "1d0hzjr40l5y6yrxqyfhcd5x1sal812wp9v3mly2k79iwib64ja9"))))
+         (base32 "1jmsxvr0qjdkl9h1lp6ffi2mifdjzr99rfb8hda3f77hpmcjc5l0"))))
     (build-system gnu-build-system)
     (arguments
      (list
