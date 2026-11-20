@@ -811,7 +811,7 @@ compiler for the D programming language.")
 (define-public dub
   (package
     (name "dub")
-    (version "1.42.0")
+    (version "1.43.0")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -820,7 +820,7 @@ compiler for the D programming language.")
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "1qql90zdnizv9jasivya4k8xg75ya9jkbzg5ixm8fmnnqnrfjyqq"))))
+                "1pkiixqzqzdd9qk6m40b2gvp1kw7yk3ri5rrw588vw5my034q8sy"))))
     (build-system gnu-build-system)     ; not really, uses a custom build script
     (arguments
      (list
