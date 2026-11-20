@@ -515,7 +515,7 @@ This compiler is based on the DMD frontend version 2.112.1.")
     ;; and their names must have the same length to avoid corrupting the
     ;; binary.
     (name "dmd")
-    (version "2.113.0")
+    (version "2.114.0")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -526,9 +526,7 @@ This compiler is based on the DMD frontend version 2.112.1.")
               ;; native-inputs below.
               (sha256
                (base32
-                "1b1zf7vck35ab67npjiakpyh60g5dlyl4f7v8chjnc2bwzyyc58a"))
-              (patches
-               (search-patches "dmd-hurd.patch"))))
+                "0rsy95cv5ckdvay19l0jcvvvc9wwcv7flaz006cgj1820j727azl"))))
     (build-system gnu-build-system)
     (arguments
      (list
@@ -626,15 +624,6 @@ This compiler is based on the DMD frontend version 2.112.1.")
                 ;; This test creates a shell script and runs it.
                 (substitute* "dmd/compiler/test/dshell/test6952.d"
                   (("/usr/bin/env bash") #$target-bin-sh))
-
-                ;; In the sarif json output, the compiler version string ends
-                ;; with a raw newline for some reason, causing these tests to
-                ;; fail.
-                (for-each
-                 delete-file
-                 '("dmd/compiler/test/compilable/sarif_success_test.d"
-                   "dmd/compiler/test/fail_compilation/sarif_test.d"
-                   "dmd/compiler/test/fail_compilation/sarifmultiple_test.d"))
 
                 ;; tries to debug 64bit executable
                 ;; not in executable format: file format not recognized
@@ -760,9 +749,8 @@ This compiler is based on the DMD frontend version 2.112.1.")
               (file-name (git-file-name "phobos" version))
               (sha256
                (base32
-                "1w2ncn6q2fiq05wsygdfyyb0sbnsiddlnajkmajqcdcxjlih90cp"))
-              (patches (search-patches "dmd-phobos-support-TZDIR.patch"
-                                       "phobos-hurd.patch"))))))
+                "1680glymd16bpsgdzq414n9ha89ixd8vg5knzqwk32ldybyinhfi"))
+              (patches (search-patches "dmd-phobos-support-TZDIR.patch"))))))
     (outputs '("out" "lib" "debug"))
     (home-page "https://github.com/dlang/dmd")
     (synopsis "Reference D Programming Language compiler")

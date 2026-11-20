@@ -13,7 +13,7 @@ index 6a1898b0e..4e7b1f95b 100644
      else version (Posix)
      {
 -        enum defaultTZDatabaseDir = "/usr/share/zoneinfo/";
-+        static nothrow
++        static nothrow @safe
 +        string defaultTZDatabaseDir()
 +        {
 +            import std.exception : assumeWontThrow;
