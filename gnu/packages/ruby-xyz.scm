@@ -1911,7 +1911,7 @@ Style Sheets (CSS) rule sets in Ruby.")
 (define-public ruby-prism
   (package
     (name "ruby-prism")
-    (version "1.6.0")
+    (version "2.1.0")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -1920,25 +1920,15 @@ Style Sheets (CSS) rule sets in Ruby.")
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "1104w3bcsg1zwi2ipbkn62a11ik5f357xrscgxrc3iyy46lq8bgn"))))
+                "06lkak5c7n4pqxwxk52zmj51lcp7wrljjhcm1fp3bdz0vbsrkwsx"))))
     (build-system ruby-build-system)
     (arguments
      `(#:phases
        (modify-phases %standard-phases
-         (replace 'build
+         (add-before 'build 'compile
            (lambda _
              (setenv "CC" ,(cc-for-target))
-             (invoke "rake" "compile")))
-         (replace 'install
-           (lambda* (#:key outputs #:allow-other-keys)
-             (setenv "GEM_HOME" (string-append (assoc-ref outputs "out")
-                                               "/lib/ruby/vendor_ruby"))
-             (invoke "rake" "install")
-             ;; Make build reproducible.
-             (for-each delete-file
-                       (find-files (string-append (assoc-ref outputs "out")
-                                                  "/lib/ruby/vendor_ruby")
-                                   "gem_make.out$")))))))
+             (invoke "rake" "compile"))))))
     (native-inputs
      (list ruby-rake ruby-rake-compiler))
     (synopsis "Parser for Ruby source code")
