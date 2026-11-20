@@ -907,7 +907,7 @@ needed.")
 (define-public d-tools
   (package
     (name "d-tools")
-    (version "2.113.0")
+    (version "2.114.0")
     (source (origin
               (method git-fetch)
               (uri (git-reference
