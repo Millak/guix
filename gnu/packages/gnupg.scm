@@ -491,13 +491,13 @@ and every application benefits from this.")
 (define-public qgpgme
   (package
     (name "qgpgme")
-    (version "2.1.0")
+    (version "2.2.0")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://gnupg/qgpgme/qgpgme-" version ".tar.xz"))
        (sha256
-        (base32 "024gdw8i5ibmq0bjjf6znhxw93chh1j21dr25m0gk9z4xsrzwcjv"))))
+        (base32 "1cz0n3pmy3annfz3gdhcckmdpwb16xq52acbnhdriazybgzr0qiw"))))
     (build-system qt-build-system)
     (arguments
      (list
