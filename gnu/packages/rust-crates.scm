@@ -161,10 +161,14 @@
                 "0vdflpah6laf4c4qdjsc2bq8jgpj7xddmfpf4gqizgi776wkk8ns"))
 
 (define rust-actix-http-3.11.2
+  ;; Affected by: RUSTSEC-2026-0455, RUSTSEC-2026-0446, RUSTSEC-2026-0448,
+  ;; RUSTSEC-2026-0553, RUSTSEC-2026-0554, RUSTSEC-2026-0552
   (crate-source "actix-http" "3.11.2"
                 "0jds7l5dx1fvwbk84ki2r8mx6fxlg8w1wwqk3xfzpqnb2h1qc9kr"))
 
 (define rust-actix-http-3.12.1
+  ;; Affected by: RUSTSEC-2026-0455, RUSTSEC-2026-0446, RUSTSEC-2026-0448,
+  ;; RUSTSEC-2026-0553, RUSTSEC-2026-0554, RUSTSEC-2026-0552
   (crate-source "actix-http" "3.12.1"
                 "0qh6r66fyckinr7141pdnrpdv6bm4cxl6jmfijdnz4v45yjb9b4k"))
 
@@ -201,10 +205,12 @@
                 "1n05nzwdkx6jhmzr6f9qsh57a8hqlwv5rjz1i0j3qvj6y7gxr8c8"))
 
 (define rust-actix-web-4.12.1
+  ;; Affected by: RUSTSEC-2026-0447
   (crate-source "actix-web" "4.12.1"
                 "1mmqwnprcrgba75m3g7w26pi8ic6bxlfb8rpjq27zqs2l5xsfm0n"))
 
 (define rust-actix-web-4.13.0
+  ;; Affected by: RUSTSEC-2026-0447
   (crate-source "actix-web" "4.13.0"
                 "1gqnsdsw4gm3z3hapljiryn88wbrx0dhpk614cmrnvmmqcxlb1zz"))
 
@@ -511,6 +517,8 @@
                 "15ib7hhzdifb2m099561ip0fq627gaszw4sq36ys75snaw0y0yd6"))
 
 (define rust-ammonia-4.1.2
+  ;; Affected by: RUSTSEC-2026-0193, RUSTSEC-2026-0213, RUSTSEC-2021-0157,
+  ;; RUSTSEC-2021-0158, RUSTSEC-2026-0373, RUSTSEC-2026-0533
   (crate-source "ammonia" "4.1.2"
                 "1rnx4v8qiw4nvqzvnnbagb0lp5cc9q9q1ja6cys2888sgq4i7s8p"))
 
@@ -1409,16 +1417,20 @@
                 "1wr81n0w5rvg7a29kl8j8207nn907yfxl8fyw312yzprn3zk62fr"))
 
 (define rust-astral-tokio-tar-0.5.6
+  ;; Affected by: RUSTSEC-2026-0066, RUSTSEC-2026-0112, RUSTSEC-2026-0113,
+  ;; RUSTSEC-2026-0145
   (crate-source "astral-tokio-tar" "0.5.6"
                 "1rdvgsxmpb7acg8591437hwddcydgm6fgjz2w511x6vnq439l5zc"
                 #:snippet '(delete-file-recursively "tests")))
 
 (define rust-astral-tokio-tar-0.6.0
+  ;; Affected by: RUSTSEC-2026-0112, RUSTSEC-2026-0113, RUSTSEC-2026-0145
   (crate-source "astral-tokio-tar" "0.6.0"
                 "1yfwj04b88hswpyr5z16bkfahxyqgdgyv46b1i1s6h2b22pz68rw"
                 #:snippet '(delete-file-recursively "tests")))
 
 (define rust-astral-tokio-tar-0.6.1
+  ;; Affected by: RUSTSEC-2026-0145
   (crate-source "astral-tokio-tar" "0.6.1"
                 "14q65iyknk9h91nnc03yqb5b0y65hwzb845gm6vc85r7qqbkprsc"
                 #:snippet '(delete-file-recursively "tests")))
@@ -2149,6 +2161,8 @@
   ;; TODO: Delete bundled aws-lc C library (aws-lc/, 840 files), prebuilt NASM
   ;; objects (builder/prebuilt-nasm/, 26 .obj files), and generated includes
   ;; (generated-include/, generated-src/).  Link against system aws-lc instead.
+  ;; Affected by: RUSTSEC-2026-0044, RUSTSEC-2026-0045, RUSTSEC-2026-0046,
+  ;; RUSTSEC-2026-0047, RUSTSEC-2026-0048
   (crate-source "aws-lc-sys" "0.37.0"
                 "06h8yb8843607zb3wwhmkmj6308g5s50ybqkabdwh5vhvyjdsd2w"
                 #:snippet '(delete-file-recursively "builder/prebuilt-nasm")))
@@ -2623,6 +2637,7 @@
                 "1xqkip7l4rnaaawrwf8jfnkvbx7d1xjnzsa30dk6rk6anw3v0pmy"))
 
 (define rust-azure-core-0.21.0
+  ;; Affected by: RUSTSEC-2026-0275
   (crate-source "azure_core" "0.21.0"
                 "17kjnykbcphnki1lnh89j9sv8rk4zcfsbly33r34d9s57ba2lmbv"))
 
@@ -3887,10 +3902,12 @@ fn main() {
                 "0f5s7xq6qzmdh22ygsy8v0sp02m51y0radvq4i4y8cizy1lfqk0f"))
 
 (define rust-bytes-1.10.1
+  ;; Affected by: RUSTSEC-2026-0007
   (crate-source "bytes" "1.10.1"
                 "0smd4wi2yrhp5pmq571yiaqx84bjqlm1ixqhnvfwzzc6pqkn26yp"))
 
 (define rust-bytes-1.11.0
+  ;; Affected by: RUSTSEC-2026-0007
   (crate-source "bytes" "1.11.0"
                 "1cww1ybcvisyj8pbzl4m36bni2jaz0narhczp1348gqbvkxh8lmk"))
 
@@ -4130,10 +4147,12 @@ fn main() {
                 "0qsdy6s57yvscg2rfm7wdqrlhzbn1aq9lhk3dy1vw5f7r81blrgz"))
 
 (define rust-calamine-0.26.1
+  ;; Affected by: RUSTSEC-2026-0436
   (crate-source "calamine" "0.26.1"
                 "1cbfjwb37c28gkb42wsgpp93fxsrzhxgjjza0hc7yp9cmywld1hk"))
 
 (define rust-calamine-0.37.0
+  ;; Affected by: RUSTSEC-2026-0436
   (crate-source "calamine" "0.37.0"
                 "1yxa0ih09sbdrmzvdv72fzhxzlps2hws1cbhi7h2jjxwjhdk9jn9"))
 
@@ -4296,10 +4315,12 @@ fn main() {
                 "0b3h14c31ibg65a21001jfh6w8gcgj4aq8ivj5p9hv662qw870wz"))
 
 (define rust-cap-primitives-3.4.4
+  ;; Affected by: RUSTSEC-2026-0482
   (crate-source "cap-primitives" "3.4.4"
                 "0apni9ybd60z3d2zzbwv3c57zghd0464r7gm4syghfags573j7ha"))
 
 (define rust-cap-primitives-3.4.5
+  ;; Affected by: RUSTSEC-2026-0482
   (crate-source "cap-primitives" "3.4.5"
                 "0fhxil4k12znxvw104agvycnkpxi0qbbqmzgb4c1g0ahibm3mkxn"))
 
@@ -6628,18 +6649,22 @@ fn main() {
                 "1401sl7114n68llbjkh42cbpp9z8l1v8lmb7cggyrw3bhnvgy1fv"))
 
 (define rust-cookie-0.16.2
+  ;; Affected by: RUSTSEC-2026-0594
   (crate-source "cookie" "0.16.2"
                 "1yriqbf77iigrnp2gmf6m1r296bndv051dc1qc39w3bis1bwsng8"))
 
 (define rust-cookie-0.17.0
+  ;; Affected by: RUSTSEC-2026-0594
   (crate-source "cookie" "0.17.0"
                 "096c52jg9iq4lfcps2psncswv33fc30mmnaa2sbzzcfcw71kgyvy"))
 
 (define rust-cookie-0.18.1
+  ;; Affected by: RUSTSEC-2026-0594
   (crate-source "cookie" "0.18.1"
                 "0iy749flficrlvgr3hjmf3igr738lk81n5akzf4ym4cs6cxg7pjd"))
 
 (define rust-cookie-0.18.2
+  ;; Affected by: RUSTSEC-2026-0594
   (crate-source "cookie" "0.18.2"
                 "11rg5wdxnqy4hfa771zyd1hiw59mb7pg1llnlkg3q73908v3wdqs"))
 
@@ -7322,6 +7347,7 @@ fn main() {
                 "06kip6ay8wcx5y4flg6wxbnyd44ay8308c8lf8y3iglh6v3kybv2"))
 
 (define rust-crossbeam-epoch-0.9.18
+  ;; Affected by: RUSTSEC-2026-0204
   (crate-source "crossbeam-epoch" "0.9.18"
                 "03j2np8llwf376m3fxqx859mgp9f83hj1w34153c7a9c7i5ar0jv"))
 
@@ -7443,18 +7469,22 @@ fn main() {
                 "1mbp5navim2qr3x48lyvadqblcxc1dm0lqr0swrkkwy2qblvw3s6"))
 
 (define rust-crypto-bigint-0.4.9
+  ;; Affected by: RUSTSEC-2026-0387
   (crate-source "crypto-bigint" "0.4.9"
                 "1vqprgj0aj1340w186zyspi58397ih78jsc0iydvhs6zrlilnazg"))
 
 (define rust-crypto-bigint-0.5.5
+  ;; Affected by: RUSTSEC-2026-0387
   (crate-source "crypto-bigint" "0.5.5"
                 "0xmbdff3g6ii5sbxjxc31xfkv9lrmyril4arh3dzckd4gjsjzj8d"))
 
 (define rust-crypto-bigint-0.7.0-rc.28
+  ;; Affected by: RUSTSEC-2026-0387
   (crate-source "crypto-bigint" "0.7.0-rc.28"
                 "14vacvcbq5jc598y27hd9i8fk2di07faz6iawqd81yr9jlcwznln"))
 
 (define rust-crypto-bigint-0.7.5
+  ;; Affected by: RUSTSEC-2026-0387
   (crate-source "crypto-bigint" "0.7.5"
                 "0w829zgyjz7hfg80gzpqjqdp5m1m9lilyws8kwm31rm4rlzsllhs"))
 
@@ -7707,10 +7737,12 @@ fn main() {
                 "0qh1lvlr6k58dliqllx1n7mjfwp1mzr607bks3r9m0a5msrgmcg0"))
 
 (define rust-ctutils-0.4.2
+  ;; Affected by: RUSTSEC-2026-0385
   (crate-source "ctutils" "0.4.2"
                 "17m2s9jv7i780k26cq2fcyslg0pakv9plwdrmygdwha1hfiiambx"))
 
 (define rust-ctutils-0.4.3
+  ;; Affected by: RUSTSEC-2026-0385
   (crate-source "ctutils" "0.4.3"
                 "0x25mzy56kl9lx2ddcvhfjh6k6qnk54p98fr478q5m3hr4f0xfq3"))
 
@@ -7901,18 +7933,22 @@ fn main() {
                 "0bvkw7ak1mqwcpkgd9lh7n00hcvlh87jfl7188f231nz6zfy2ypj"))
 
 (define rust-curve25519-dalek-4.1.3
+  ;; Affected by: RUSTSEC-2026-0620
   (crate-source "curve25519-dalek" "4.1.3"
                 "1gmjb9dsknrr8lypmhkyjd67p1arb8mbfamlwxm7vph38my8pywp"))
 
 (define rust-curve25519-dalek-5.0.0
+  ;; Affected by: RUSTSEC-2026-0620
   (crate-source "curve25519-dalek" "5.0.0"
                 "08xwlnprkq6ibqvd19kcjb4v95r4bs73kh66r0d1qbly10rx7vmm"))
 
 (define rust-curve25519-dalek-5.0.0-pre.1
+  ;; Affected by: RUSTSEC-2026-0620
   (crate-source "curve25519-dalek" "5.0.0-pre.1"
                 "1dyhhwk1xjlfzpdmy6mkhn6h8926yrcffwfbd9dg2drns78h14kg"))
 
 (define rust-curve25519-dalek-5.0.0-pre.6
+  ;; Affected by: RUSTSEC-2026-0620
   (crate-source "curve25519-dalek" "5.0.0-pre.6"
                 "1hwzbl3xay0nrgrd6wcxkkifv98qb765lvvb20a7l4s1y93ijprk"))
 
@@ -10419,6 +10455,7 @@ fn main() {
                 "0hxrsn75dirbjhwgkdkh0pnpqrnq17ypyhjpjaypgax1hd91nv8k"))
 
 (define rust-etherparse-0.19.0
+  ;; Affected by: RUSTSEC-2026-0596
   (crate-source "etherparse" "0.19.0"
                 "1iyif944ck766xl4y9cgqhqds9izc6rvi50348d7a07qdxwvj6di"))
 
@@ -10721,6 +10758,7 @@ fn main() {
                 "037caj8ypyxfdw1dqag3x7k2kbrma1w7i862j6gx9xj9bh04nb6r"))
 
 (define rust-fast-float-0.2.0
+  ;; Affected by: RUSTSEC-2025-0003
   (crate-source "fast-float" "0.2.0"
                 "0g7kfll3xyh99kc7r352lhljnwvgayxxa6saifb6725inikmyxlm"))
 
@@ -12561,6 +12599,7 @@ fn main() {
                 "16a1y8jjmf1317nnp9qgyydm3nbqr3sd8198c8mmy273xv2s48cy"))
 
 (define rust-gitoxide-core-0.55.0
+  ;; Affected by: RUSTSEC-2024-0364
   (crate-source "gitoxide-core" "0.55.0"
                 "0sdkwdijr32g5xncy6vazimrvf3j6hqyhflpyl91f9jfirrj0yng"))
 
@@ -13014,6 +13053,7 @@ fn main() {
                 "1svics8y4val9k98hdvgxij07f5wbp8fs12fqflx2a9jszygr878"))
 
 (define rust-gix-date-0.10.7
+  ;; Affected by: RUSTSEC-2024-0364
   (crate-source "gix-date" "0.10.7"
                 "0w91kzh7xig2df0mpwpi8lz2qmiwhaysmnj48ax1cz5a8p84a4k6"))
 
@@ -13054,10 +13094,12 @@ fn main() {
                 "0z08kw65pp8iq22nbxzjfc62f28irhwfqd27ymnm7frd06882lsc"))
 
 (define rust-gix-date-0.8.7
+  ;; Affected by: RUSTSEC-2024-0364
   (crate-source "gix-date" "0.8.7"
                 "1h5qygjxr8p2g2vdrzpvx0plnyy9gsym29wjxc5fx48ly8qnkvcy"))
 
 (define rust-gix-date-0.9.4
+  ;; Affected by: RUSTSEC-2024-0364
   (crate-source "gix-date" "0.9.4"
                 "1r0pc9ra4r7qxwsyd0jvxh3vsnm3jvkgkr19qbxi2dbxxic018ys"))
 
@@ -13234,10 +13276,12 @@ fn main() {
                 "1fr2rmycpicqi25gpqy09i8xx4hfq076n5wdscs15w6syfrz8zyq"))
 
 (define rust-gix-features-0.38.2
+  ;; Affected by: RUSTSEC-2025-0021
   (crate-source "gix-features" "0.38.2"
                 "0sfw6zs3qgmlqjkj4cvyfz6q6dgdlw1d16c7yckwgyg5kyn4aw5c"))
 
 (define rust-gix-features-0.40.0
+  ;; Affected by: RUSTSEC-2025-0021
   (crate-source "gix-features" "0.40.0"
                 "0m6mf6f341shzs5b1iy79klkw00x84kba34z5i4bshldia1x9zcb"))
 
@@ -16047,22 +16091,27 @@ fn main() {
                 "05zksnvm3385wa5jv6p4wqbpl90a24dwx9fs6nb22m8kjh3q67b6"))
 
 (define rust-h2-0.3.27
+  ;; Affected by: RUSTSEC-2026-0258
   (crate-source "h2" "0.3.27"
                 "0b92141hilij015av6i5ziw9xfx4py3lbjy17yc35z5ih01sbv0b"))
 
 (define rust-h2-0.4.11
+  ;; Affected by: RUSTSEC-2026-0258
   (crate-source "h2" "0.4.11"
                 "118771sqbsa6cn48y9waxq24jx80f5xy8af0lq5ixq7ifsi51nhp"))
 
 (define rust-h2-0.4.12
+  ;; Affected by: RUSTSEC-2026-0258
   (crate-source "h2" "0.4.12"
                 "11hk5mpid8757z6n3v18jwb62ikffrgzjlrgpzqvkqdlzjfbdh7k"))
 
 (define rust-h2-0.4.13
+  ;; Affected by: RUSTSEC-2026-0258
   (crate-source "h2" "0.4.13"
                 "0m6w5gg0n0m1m5915bxrv8n4rlazhx5icknkslz719jhh4xdli1g"))
 
 (define rust-h2-0.4.14
+  ;; Affected by: RUSTSEC-2026-0258
   (crate-source "h2" "0.4.14"
                 "0cw7jk7kn2vn6f8w8ssh6gis1mljnfjxd606gvi4sjpyjayfy7qp"))
 
@@ -16491,6 +16540,10 @@ fn main() {
                 "0mf51zzvmlkphr1zfjy8wfbcwh9765c3zwijiqmmnz91liiwsrn4"))
 
 (define rust-hickory-net-0.26.1
+  ;; Affected by: RUSTSEC-2026-0506, RUSTSEC-2026-0507, RUSTSEC-2026-0508,
+  ;; RUSTSEC-2026-0509, RUSTSEC-2026-0517, RUSTSEC-2026-0518, RUSTSEC-2026-0519,
+  ;; RUSTSEC-2026-0520, RUSTSEC-2026-0539, RUSTSEC-2026-0540, RUSTSEC-2026-0541,
+  ;; RUSTSEC-2026-0556, RUSTSEC-2026-0557, RUSTSEC-2026-0558
   (crate-source "hickory-net" "0.26.1"
                 "10xi6nfbxvni70hmjjahq4kln7qf7y5gia182hg4f7n3z795wag2"))
 
@@ -16503,21 +16556,37 @@ fn main() {
                 "0isfh5gwlryd5badzg5lyaah1rdyw73ywklrva81qxj71mql76za"))
 
 (define rust-hickory-proto-0.24.4
+  ;; Affected by: RUSTSEC-2026-0119, RUSTSEC-2026-0489, RUSTSEC-2026-0490,
+  ;; RUSTSEC-2026-0491, RUSTSEC-2026-0487, RUSTSEC-2026-0505, RUSTSEC-2026-0511,
+  ;; RUSTSEC-2026-0512, RUSTSEC-2026-0530, RUSTSEC-2026-0531, RUSTSEC-2026-0550,
+  ;; RUSTSEC-2026-0551
   (crate-source "hickory-proto" "0.24.4"
                 "0j3j26brvg83a4xvdlvxxgkycdmaklbd2f6cag76cvyfr5kj0rcj"
                 #:snippet '(delete-file-recursively "tests")))
 
 (define rust-hickory-proto-0.25.2
+  ;; Affected by: RUSTSEC-2026-0118, RUSTSEC-2026-0119, RUSTSEC-2026-0489,
+  ;; RUSTSEC-2026-0490, RUSTSEC-2026-0491, RUSTSEC-2026-0487, RUSTSEC-2026-0504,
+  ;; RUSTSEC-2026-0505, RUSTSEC-2026-0511, RUSTSEC-2026-0512, RUSTSEC-2026-0530,
+  ;; RUSTSEC-2026-0531, RUSTSEC-2026-0532, RUSTSEC-2026-0549, RUSTSEC-2026-0550,
+  ;; RUSTSEC-2026-0551
   (crate-source "hickory-proto" "0.25.2"
                 "00k5dk572p0bsrnvsqv1yi8mwfpgwyj7q8bgiacri083q1bgx9pq"
                 #:snippet '(delete-file-recursively "tests")))
 
 (define rust-hickory-proto-0.26.0-alpha.1
+  ;; Affected by: RUSTSEC-2026-0118, RUSTSEC-2026-0119, RUSTSEC-2026-0489,
+  ;; RUSTSEC-2026-0490, RUSTSEC-2026-0491, RUSTSEC-2026-0487, RUSTSEC-2026-0504,
+  ;; RUSTSEC-2026-0505, RUSTSEC-2026-0511, RUSTSEC-2026-0512, RUSTSEC-2026-0530,
+  ;; RUSTSEC-2026-0531, RUSTSEC-2026-0532, RUSTSEC-2026-0549, RUSTSEC-2026-0550,
+  ;; RUSTSEC-2026-0551
   (crate-source "hickory-proto" "0.26.0-alpha.1"
                 "1cb1xc1f7k3l95mm57d0mqwh0rdnz4iw125y8iizkc36yy27cbd6"
                 #:snippet '(delete-file-recursively "tests")))
 
 (define rust-hickory-proto-0.26.1
+  ;; Affected by: RUSTSEC-2026-0489, RUSTSEC-2026-0490, RUSTSEC-2026-0491,
+  ;; RUSTSEC-2026-0487, RUSTSEC-2026-0488, RUSTSEC-2026-0514
   (crate-source "hickory-proto" "0.26.1"
                 "0hy6z06q46385y90h8c9ryrd260crn0zx5rf4lm6fi7vgf0k3aqb"
                 #:snippet '(delete-file-recursively "tests")))
@@ -16533,18 +16602,23 @@ fn main() {
                 #:snippet '(delete-file-recursively "tests")))
 
 (define rust-hickory-resolver-0.24.4
+  ;; Affected by: RUSTSEC-2026-0514
   (crate-source "hickory-resolver" "0.24.4"
                 "0bnjdykfip04lr2ja97aw2s9vrnyxn46cbxb8cbi23jjrahigcfb"))
 
 (define rust-hickory-resolver-0.25.2
+  ;; Affected by: RUSTSEC-2026-0514
   (crate-source "hickory-resolver" "0.25.2"
                 "0ypqxipl0dmggv442qn1xxh11lsjr65219wmmg949yqbkflsjqnw"))
 
 (define rust-hickory-resolver-0.26.0-alpha.1
+  ;; Affected by: RUSTSEC-2026-0514
   (crate-source "hickory-resolver" "0.26.0-alpha.1"
                 "1x33yw0s3i6kn86jfinc9xi9014dhpqx3yx1bca428zqlwk5xaxv"))
 
 (define rust-hickory-resolver-0.26.1
+  ;; Affected by: RUSTSEC-2026-0513, RUSTSEC-2026-0514, RUSTSEC-2026-0515,
+  ;; RUSTSEC-2026-0516
   (crate-source "hickory-resolver" "0.26.1"
                 "130p1yb969q4flk0hbh8vk6838374q66cabpc3kcvvlwhwl8vmgh"))
 
@@ -16928,6 +17002,7 @@ fn main() {
                 "1l48a0x1g9b2n0993abgljxfhzd59ph1m59grg0gz41g3flf0wgl"))
 
 (define rust-hyper-0.10.16
+  ;; Affected by: RUSTSEC-2021-0078, RUSTSEC-2021-0079
   (crate-source "hyper" "0.10.16"
                 "0wwjh9p3mzvg3fss2lqz5r7ddcgl1fh9w6my2j69d6k0lbcm41ha"))
 
@@ -17733,14 +17808,17 @@ fn main() {
                 "0fac21q6pwns8gh1hz3nbq15j8fi441ncl6w4vlnd1cmc55kiq5r"))
 
 (define rust-idna-0.1.5
+  ;; Affected by: RUSTSEC-2024-0421
   (crate-source "idna" "0.1.5"
                 "0kl4gs5kaydn4v07c6ka33spm9qdh2np0x7iw7g5zd8z1c7rxw1q"))
 
 (define rust-idna-0.3.0
+  ;; Affected by: RUSTSEC-2024-0421
   (crate-source "idna" "0.3.0"
                 "1rh9f9jls0jy3g8rh2bfpjhvvhh4q80348jc4jr2s844133xykg1"))
 
 (define rust-idna-0.4.0
+  ;; Affected by: RUSTSEC-2024-0421
   (crate-source "idna" "0.4.0"
                 "0z4i1dhqk83bbv230pp1c31dqdlnscvqxvc85n40ihgvgfqdc83x"))
 
@@ -17918,6 +17996,7 @@ fn main() {
                 "1v2g3z3sm0pk2pqkmwa4kmx8jfrfrj468l5qk29ysqxlp4rdifj6"))
 
 (define rust-imbl-sized-chunks-0.1.3
+  ;; Affected by: RUSTSEC-2026-0292
   (crate-source "imbl-sized-chunks" "0.1.3"
                 "0bf2abqdcpzw7ma2hirh6w0nxf8ga41bvzmjay6jz9hqaq042hlg"))
 
@@ -20018,6 +20097,8 @@ fn main() {
                 "0nl3padms4dz2s9d4rprrs22rx3m50cgkrilzf3z95gzr3j2230g"))
 
 (define rust-lettre-0.11.23
+  ;; Affected by: RUSTSEC-2026-0560, RUSTSEC-2026-0561, RUSTSEC-2026-0562,
+  ;; RUSTSEC-2026-0563, RUSTSEC-2026-0564, RUSTSEC-2026-0565
   (crate-source "lettre" "0.11.23"
                 "1bkfb7p4h8559w0454zim1xi9rjblqlkwj8mgc4b2qy7bjyldipj"))
 
@@ -20825,6 +20906,7 @@ fn main() {
                 "1q66vim2wha1rdglqn5w0i42z59pa9s5s8sqj37xxdifbm2lj44h"))
 
 (define rust-libsqlite3-sys-0.27.0
+  ;; NOT affected by: RUSTSEC-2026-0459 because of unbundling.
   (crate-source "libsqlite3-sys" "0.27.0"
                 "05pp60ncrmyjlxxjj187808jkvpxm06w5lvvdwwvxd2qrmnj4kng"
                 #:snippet
@@ -20834,6 +20916,7 @@ fn main() {
                             (find-files "sqlite3" "\\.(c|h)$")))))
 
 (define rust-libsqlite3-sys-0.28.0
+  ;; NOT affected by: RUSTSEC-2026-0459 because of unbundling.
   (crate-source "libsqlite3-sys" "0.28.0"
                 "0gzwfw0n2wqgaihcgj65wzd3lclfxyy62gixq8sv6z04fi15h40c"
                 #:snippet
@@ -20843,6 +20926,7 @@ fn main() {
                             (find-files "sqlite3" "\\.(c|h)$")))))
 
 (define rust-libsqlite3-sys-0.30.1
+  ;; NOT affected by: RUSTSEC-2026-0459 because of unbundling.
   (crate-source "libsqlite3-sys" "0.30.1"
                 "0jcikvgbj84xc7ikdmpc8m4y5lyqgrb9aqblphwk67kv95xgp69f"
                 #:snippet
@@ -20852,6 +20936,7 @@ fn main() {
                             (find-files "sqlite3" "\\.(c|h)$")))))
 
 (define rust-libsqlite3-sys-0.35.0
+  ;; NOT affected by: RUSTSEC-2026-0459 because of unbundling.
   (crate-source "libsqlite3-sys" "0.35.0"
                 "0gy1m6j1l94fxsirzp4h4rkrksf78rz7jy3px57qd1rcd8m1hg0k"
                 #:snippet
@@ -20861,6 +20946,7 @@ fn main() {
                             (find-files "sqlite3" "\\.(c|h)$")))))
 
 (define rust-libsqlite3-sys-0.36.0
+  ;; NOT affected by: RUSTSEC-2026-0459 because of unbundling.
   (crate-source "libsqlite3-sys" "0.36.0"
                 "0ak4pibl2n1lnziwb7vkq98iw5i7cryv9dlc8aw2x9zgzwy11d4m"
                 #:snippet
@@ -20870,6 +20956,7 @@ fn main() {
                             (find-files "sqlite3" "\\.(c|h)$")))))
 
 (define rust-libsqlite3-sys-0.37.0
+  ;; NOT affected by: RUSTSEC-2026-0459 because of unbundling.
   (crate-source "libsqlite3-sys" "0.37.0"
                 "1cdrrwqarq4rq873ni5645r9cqllc73l8knkkjj62z0yqk413wdi"
                 #:snippet
@@ -20879,6 +20966,7 @@ fn main() {
                             (find-files "sqlite3" "\\.(c|h)$")))))
 
 (define rust-libsqlite3-sys-0.38.2
+  ;; NOT affected by: RUSTSEC-2026-0459 because of unbundling.
   (crate-source "libsqlite3-sys" "0.38.2"
                 "1s01ckmldqx09m71z5whsxrd173nhwqj6cj502rvj4zm2zphplpi"
                 #:snippet
@@ -21010,37 +21098,44 @@ fn main() {
                 "05blwx9jn7nkcwzx1iiy0kac0w18vxchwyf72zd27vjwh3kh21f1"))
 
 (define rust-libz-sys-1.1.22
+  ;; Affected by: RUSTSEC-2026-0418
   (crate-source "libz-sys" "1.1.22"
                 "07b5wxh0ska996kc0g2hanjhmb4di7ksm6ndljhr4pi0vykyfw4b"
                 #:snippet '(for-each delete-file-recursively '("src/zlib" "src/zlib-ng"))))
 
 (define rust-libz-sys-1.1.23
+  ;; Affected by: RUSTSEC-2026-0418
   (crate-source "libz-sys" "1.1.23"
                 "1xy0l46gmhfyk28r9pm7njl0h7dh8l2vpiqw67kn043pyfxiil8m"
                 #:snippet '(for-each delete-file-recursively '("src/zlib" "src/zlib-ng"))))
 
 (define rust-libz-sys-1.1.24
+  ;; Affected by: RUSTSEC-2026-0418
   (crate-source "libz-sys" "1.1.24"
                 "0f8879301wxgljw8snkcix90p6qbm4inp3sqrsjq9b2svv5yjda7"
                 #:snippet '(for-each delete-file-recursively '("src/zlib" "src/zlib-ng"))))
 
 (define rust-libz-sys-1.1.25
+  ;; Affected by: RUSTSEC-2026-0418, RUSTSEC-2026-0544
   (crate-source "libz-sys" "1.1.25"
                 "1hdg7nqfjaygcqidyknldsva4i4zvirbgqc7j06c72m6w8llqbym"
                 #:snippet '(for-each delete-file-recursively '("src/zlib" "src/zlib-ng"))))
 
 (define rust-libz-sys-1.1.28
+  ;; Affected by: RUSTSEC-2026-0418, RUSTSEC-2026-0544
   (crate-source "libz-sys" "1.1.28"
                 "08hyf9v85zifl3353xc7i5wr53v9b3scri856cmphl3gaxp24fpw"
                 #:snippet '(for-each delete-file-recursively '("src/zlib" "src/zlib-ng"))))
 
 (define rust-libz-sys-1.1.29
+  ;; Affected by: RUSTSEC-2026-0544
   (crate-source "libz-sys" "1.1.29"
                 "1n98kqya7a7a0cxf5n5z3g13rj7a1vqxynk2xc7bja1qfxbrdg45"
                 #:snippet '(for-each delete-file-recursively
                                      '("src/zlib" "src/zlib-ng"))))
 
 (define rust-libz-sys-1.1.30
+  ;; Affected by: RUSTSEC-2026-0544
   (crate-source "libz-sys" "1.1.30"
                 "06fy8rg2grraaf222846pq55akl6sslmdjj6zla346dzdlza447p"
                 #:snippet '(for-each delete-file-recursively
@@ -21577,11 +21672,13 @@ fn main() {
                 "13cv67d5igd28777n3cywj65q28kcsp87ix7ld5nncm3hg3ay65c"))
 
 (define rust-lopdf-0.34.0
+  ;; Affected by: RUSTSEC-2026-0187
   (crate-source "lopdf" "0.34.0"
                 "1zxbm617hr4fv865ca88qxkzzrw5qp67b7s5q20ij1bjdkyfrj65"
                 #:snippet '(delete-file-recursively "assets")))
 
 (define rust-lopdf-0.38.0
+  ;; Affected by: RUSTSEC-2026-0187
   (crate-source "lopdf" "0.38.0"
                 "12f2zlrn0brzln93yyw7bs3zka11qcq41v5cl5rd4g5wlbg4y667"
                 #:snippet '(delete-file-recursively "assets")))
@@ -21789,6 +21886,7 @@ fn main() {
                 "1x2svvs3gkn3krv61nd7ms4vmikibsnfl31mk0z480qdhqz542x2"))
 
 (define rust-lz4-flex-0.10.0
+  ;; Affected by: RUSTSEC-2026-0041
   (crate-source "lz4_flex" "0.10.0"
                 "10sgbj93sagbl0ngzqvnlkldzbfz5vnzr7fry8sgssy299cp534b"))
 
@@ -23365,10 +23463,12 @@ fn main() {
                 "179kbn9l6vhshncycagis7f8mfjppz4fhvgnmcikqz30mp23jm4d"))
 
 (define rust-ncurses-5.101.0
+  ;; Affected by: RUSTSEC-2019-0006
   (crate-source "ncurses" "5.101.0"
                 "0ci0flh7j8v7yir2y1lrqvqy90df1ba2a74acd5xqmr6sws5sb2y"))
 
 (define rust-ncurses-6.0.1
+  ;; Affected by: RUSTSEC-2019-0006
   (crate-source "ncurses" "6.0.1"
                 "0zq2i235c3yh06ylgprb6gmh8h3n7r4fh89m2wfq83kijpx1mmzv"))
 
@@ -23426,6 +23526,7 @@ fn main() {
                 "0wx8r6pji20if4xs04g73gxl98nmjrfc73z0v6w1ypv6a4qdlv7f"))
 
 (define rust-negentropy-0.5.0
+  ;; Affected by: RUSTSEC-2026-0365
   (crate-source "negentropy" "0.5.0"
                 "0bf47sy4ycja13f7c53a2fsprbrvw10fn84w4y6ns81dw21fivzh"))
 
@@ -23604,6 +23705,7 @@ fn main() {
                 "0aa2l7wg9pzx24ks4p97gdy09a4hhs1sr9drxnm75v906d7hnbiv"))
 
 (define rust-nix-0.19.1
+  ;; Affected by: RUSTSEC-2021-0119
   (crate-source "nix" "0.19.1"
                 "1wk1pmaf9pv84sc4jf19gm1as2yq3ydwcx0n5nc1bpsgzq6bmk5j"))
 
@@ -23845,6 +23947,9 @@ fn main() {
                 "17xcff463sjzs0scvis2xcwarwzrbkf6y5694y58w1ll4l6y075i"))
 
 (define rust-nostr-0.44.2
+  ;; Affected by: RUSTSEC-2026-0216, RUSTSEC-2026-0219, RUSTSEC-2026-0225,
+  ;; RUSTSEC-2026-0226, RUSTSEC-2026-0227, RUSTSEC-2026-0228, RUSTSEC-2026-0229,
+  ;; RUSTSEC-2026-0230
   (crate-source "nostr" "0.44.2"
                 "1q9l1bpz9frl317gw720ifzych8nny9y47py6lc0dvbqlavf799s"))
 
@@ -23869,6 +23974,7 @@ fn main() {
                 "090svy0w0kb2kzm9zsaprjl998w95f4jzjhpfd769mddx948xfji"))
 
 (define rust-nostr-relay-pool-0.44.0
+  ;; Affected by: RUSTSEC-2026-0224, RUSTSEC-2026-0231, RUSTSEC-2026-0232
   (crate-source "nostr-relay-pool" "0.44.0"
                 "0jw0b929agnp7lafad8mlv6sxcnsd0ndba8lp6gm99dfzg67642b"))
 
@@ -23979,6 +24085,7 @@ fn main() {
                 "1l135786rb43rjfhwfdj7hi3b5zxxyl9gwf15yjz18cp8f3yk2bd"))
 
 (define rust-noyalib-0.0.5
+  ;; Affected by: RUSTSEC-2026-0333
   (crate-source "noyalib" "0.0.5"
                 "1xbaa0g8r3k6g732n5fkgrf2ig0f1rcrsw3bcywq6ynz518w14z4"))
 
@@ -25055,6 +25162,7 @@ fn main() {
                 "1dw1rlkc8s56bn6kd30mivsn3qc160ghs31raafmb5430vz8vqnz"))
 
 (define rust-openpgp-cert-d-0.3.4
+  ;; Affected by: RUSTSEC-2026-0606, RUSTSEC-2026-0607, RUSTSEC-2026-0608
   (crate-source "openpgp-cert-d" "0.3.4"
                 "1mpj8gsbf9m37bjiy6ggmcl305f3c497j1lsib52446znsq4gpfk"))
 
@@ -25067,51 +25175,77 @@ fn main() {
                 "1bd4687vprs2d8mvjwdib6yi0f0m1g7g2gpgxwnxyssysk23j4rm"))
 
 (define rust-openssl-0.10.57
+  ;; Affected by: RUSTSEC-2025-0004, RUSTSEC-2025-0022, RUSTSEC-2026-0463,
+  ;; RUSTSEC-2026-0473, RUSTSEC-2026-0474, RUSTSEC-2026-0475, RUSTSEC-2026-0476,
+  ;; RUSTSEC-2026-0477, RUSTSEC-2026-0478, RUSTSEC-2026-0479
   (crate-source "openssl" "0.10.57"
                 "0z0f8g84y0lvnbc60586ibjpf8r1q1dv672vfqan5d5bk7imxhms"
                 #:snippet '(delete-file-recursively "test")))
 
 (define rust-openssl-0.10.68
+  ;; Affected by: RUSTSEC-2025-0004, RUSTSEC-2025-0022, RUSTSEC-2026-0463,
+  ;; RUSTSEC-2026-0473, RUSTSEC-2026-0474, RUSTSEC-2026-0475, RUSTSEC-2026-0476,
+  ;; RUSTSEC-2026-0477, RUSTSEC-2026-0478, RUSTSEC-2026-0479
   (crate-source "openssl" "0.10.68"
                 "1xbiz2bmba2fibg70s462yk2fndp3f9vz11c7iw0ilh2y54bqx31"
                 #:snippet '(delete-file-recursively "test")))
 
 (define rust-openssl-0.10.72
+  ;; Affected by: RUSTSEC-2026-0463, RUSTSEC-2026-0473, RUSTSEC-2026-0474,
+  ;; RUSTSEC-2026-0475, RUSTSEC-2026-0476, RUSTSEC-2026-0477, RUSTSEC-2026-0478,
+  ;; RUSTSEC-2026-0479
   (crate-source "openssl" "0.10.72"
                 "1np54pm6hw512rmfjv3kc54h8yvf51mdlm8a8cc33xx1b1yympzy"
                 #:snippet '(delete-file-recursively "test")))
 
 (define rust-openssl-0.10.73
+  ;; Affected by: RUSTSEC-2026-0463, RUSTSEC-2026-0473, RUSTSEC-2026-0474,
+  ;; RUSTSEC-2026-0475, RUSTSEC-2026-0476, RUSTSEC-2026-0477, RUSTSEC-2026-0478,
+  ;; RUSTSEC-2026-0479
   (crate-source "openssl" "0.10.73"
                 "1y7b3kanpgb92wiqhwbyqfsdr1xdjzssxqywl4cixay88r6p61c5"
                 #:snippet '(delete-file-recursively "test")))
 
 (define rust-openssl-0.10.74
+  ;; Affected by: RUSTSEC-2026-0463, RUSTSEC-2026-0473, RUSTSEC-2026-0474,
+  ;; RUSTSEC-2026-0475, RUSTSEC-2026-0476, RUSTSEC-2026-0477, RUSTSEC-2026-0478,
+  ;; RUSTSEC-2026-0479
   (crate-source "openssl" "0.10.74"
                 "0m5nxchp0lmkqclgxs4ym3sg9w340s7sslhglghnj8j18pfi9b94"
                 #:snippet '(delete-file-recursively "test")))
 
 (define rust-openssl-0.10.75
+  ;; Affected by: RUSTSEC-2026-0463, RUSTSEC-2026-0473, RUSTSEC-2026-0474,
+  ;; RUSTSEC-2026-0475, RUSTSEC-2026-0476, RUSTSEC-2026-0477, RUSTSEC-2026-0478,
+  ;; RUSTSEC-2026-0479
   (crate-source "openssl" "0.10.75"
                 "0a238gvrzjq0r62a7472i685hi5jjzgfj72kp1xd32ir46qqv0q8"
                 #:snippet '(delete-file-recursively "test")))
 
 (define rust-openssl-0.10.76
+  ;; Affected by: RUSTSEC-2026-0463, RUSTSEC-2026-0473, RUSTSEC-2026-0474,
+  ;; RUSTSEC-2026-0475, RUSTSEC-2026-0476, RUSTSEC-2026-0477, RUSTSEC-2026-0478,
+  ;; RUSTSEC-2026-0479
   (crate-source "openssl" "0.10.76"
                 "1kwfn77qi342fr3hn1kxza6hslyma4ylszlcbg3a4vp1fln0074m"
                 #:snippet '(delete-file-recursively "test")))
 
 (define rust-openssl-0.10.77
+  ;; Affected by: RUSTSEC-2026-0463, RUSTSEC-2026-0473, RUSTSEC-2026-0474,
+  ;; RUSTSEC-2026-0475, RUSTSEC-2026-0476, RUSTSEC-2026-0477, RUSTSEC-2026-0478,
+  ;; RUSTSEC-2026-0479
   (crate-source "openssl" "0.10.77"
                 "0zyqvaa85lvk77sn4jpgav8m5vjzdhyysh6ygpzpviqf6rp69r5z"
                 #:snippet '(delete-file-recursively "test")))
 
 (define rust-openssl-0.10.78
+  ;; Affected by: RUSTSEC-2026-0474, RUSTSEC-2026-0476, RUSTSEC-2026-0477
   (crate-source "openssl" "0.10.78"
                 "08lj1fvhpfcga3nxs40vnl4spxfrswljvncxqwyazniw85r4737k"
                 #:snippet '(delete-file-recursively "test")))
 
 (define rust-openssl-0.10.79
+  ;; Affected by: RUSTSEC-2026-0477
   (crate-source "openssl" "0.10.79"
                 "0hpma19c8qrjwgi6jb4iwv5iifyaw4vh3wdsy3s34a7f8r3l62xz"
                 #:snippet '(delete-file-recursively "test")))
@@ -25498,10 +25632,12 @@ fn main() {
                 "0c1wrmqg121rimymaxjanq7iqdp3c97ylgbwx2054dd87jirhbb9"))
 
 (define rust-orion-0.17.13
+  ;; Affected by: RUSTSEC-2026-0426, RUSTSEC-2026-0428
   (crate-source "orion" "0.17.13"
                 "0xj7w42nw8zlfkdkigzh3gxvd96vb83k9sbdlmzip7sgsa5ppyjq"))
 
 (define rust-orion-0.17.15
+  ;; Affected by: RUSTSEC-2026-0426, RUSTSEC-2026-0428
   (crate-source "orion" "0.17.15"
                 "01q7h83csss83rm2nsr37ck2i7maqjd22hxxybx1xknigxs5hrsy"))
 
@@ -25601,6 +25737,7 @@ fn main() {
                 "0fsqzcbc4sq8qhkmc3rgcfg1xg389nmhlxvmvi6h38dca680x0in"))
 
 (define rust-owning-ref-0.4.1
+  ;; Affected by: RUSTSEC-2022-0040
   (crate-source "owning_ref" "0.4.1"
                 "1kjj9m28wjv452jw49p1mp3d8ql058x78v4bz00avr7rvsnmpxbg"))
 
@@ -25841,6 +25978,7 @@ fn main() {
                 "0d14501d5vybjnzxfjf96321xa5wa36x1xvf02h02zq938qmhj6d"))
 
 (define rust-pancurses-0.17.0
+  ;; Affected by: RUSTSEC-2019-0005
   (crate-source "pancurses" "0.17.0"
                 "1nqkkmsljdk3z2bifxapmx1yv2w1vfwhkdxzk7pbkb6b6rf9flh3"))
 
@@ -26038,6 +26176,7 @@ fn main() {
                 "10aj6h3hf2maf1zayg0p2m2ag9vriqrncwlivw9gsklp9h581rra"))
 
 (define rust-parse-duration-2.1.1
+  ;; Affected by: RUSTSEC-2021-0041
   (crate-source "parse_duration" "2.1.1"
                 "0pd97dmlv1i6pvr2byi65q1fzv667gvhnf3ld2lsawh17vlyadvh"))
 
@@ -27320,6 +27459,7 @@ fn main() {
                 "1fz2dw506sbsvsfnm39d183diz17yx3bm0f8kkncx5x11782n8z0"))
 
 (define rust-postgres-protocol-0.6.11
+  ;; Affected by: RUSTSEC-2026-0179, RUSTSEC-2026-0180
   (crate-source "postgres-protocol" "0.6.11"
                 "1z3hkvsag549f5vmn867w2v6nsk1j55ipqs8x0w2ygn5v83i482n"))
 
@@ -27962,6 +28102,7 @@ fn main() {
                 "02pgz98nn62bb8glspb9m4fn3rrr5sc0y1wk4qnlhg3fhc77ljsk"))
 
 (define rust-protobuf-2.28.0
+  ;; Affected by: RUSTSEC-2024-0437
   (crate-source "protobuf" "2.28.0"
                 "154dfzjvxlpx37ha3cmp7fkhcsnyzbnfv7aisvz34x23k2gdjv8h"))
 
@@ -28114,14 +28255,17 @@ fn main() {
                 "14rrzqnv6j64j75558m7gzw6lc9b24057v6415smx1z7cvm9p5vn"))
 
 (define rust-pulldown-cmark-0.13.0
+  ;; Affected by: RUSTSEC-2026-0414, RUSTSEC-2026-0433
   (crate-source "pulldown-cmark" "0.13.0"
                 "183fg8lrdhvydrx0dmg446n108rwrvnzci0sd1ig7lkbjqdbx2qy"))
 
 (define rust-pulldown-cmark-0.13.3
+  ;; Affected by: RUSTSEC-2026-0414, RUSTSEC-2026-0433
   (crate-source "pulldown-cmark" "0.13.3"
                 "1bgxjn869lyyb8yc7cpj0pm1127kmrhh8hfby6b3g27sdn4i8fkw"))
 
 (define rust-pulldown-cmark-0.13.4
+  ;; Affected by: RUSTSEC-2026-0414, RUSTSEC-2026-0433
   (crate-source "pulldown-cmark" "0.13.4"
                 "0kii5zdm7nvdjh7rjkjpvxd0sx1cyd21p0qijmgiq1z7m3mniw79"))
 
@@ -28246,61 +28390,74 @@ fn main() {
                 "18d880f2rjdd42828srh97vpvlrs9pg23j28gphw9qd2w3bp128q"))
 
 (define rust-pyo3-0.18.3
+  ;; Affected by: RUSTSEC-2025-0020, RUSTSEC-2026-0177
   (crate-source "pyo3" "0.18.3"
                 "02914yszvcg7qzh1kkrhiz8qqi0p9pbzi1cpmbyk9fii6xdsrcg3"))
 
 (define rust-pyo3-0.19.2
+  ;; Affected by: RUSTSEC-2025-0020, RUSTSEC-2026-0177
   (crate-source "pyo3" "0.19.2"
                 "0f1aqx947mzsrk05zdm9w2702lj5k9s97y9w9lxwkp2avk7sd0g6"))
 
 (define rust-pyo3-0.20.3
+  ;; Affected by: RUSTSEC-2025-0020, RUSTSEC-2026-0177
   (crate-source "pyo3" "0.20.3"
                 "0cw2pgab0pq5gd98nhv18xgxvyigygspla6c8mfycmwisjbbpgak"))
 
 (define rust-pyo3-0.21.2
+  ;; Affected by: RUSTSEC-2025-0020, RUSTSEC-2026-0177
   (crate-source "pyo3" "0.21.2"
                 "1n39y183jfqbyvimscqr0ysxxa6804pn46ivw048ww91lnb0pq55"))
 
 (define rust-pyo3-0.22.6
+  ;; Affected by: RUSTSEC-2025-0020, RUSTSEC-2026-0177
   (crate-source "pyo3" "0.22.6"
                 "110qrq9yibfv40zzind9p2i87617lhzs379ix0m2065b2qk0c0pl"))
 
 (define rust-pyo3-0.23.5
+  ;; Affected by: RUSTSEC-2025-0020, RUSTSEC-2026-0177
   (crate-source "pyo3" "0.23.5"
                 "0wm8z6jgg18z2cgr99wc34mbkffhcnb50igmq5d1ff6ghpyvyy3p"
                 #:snippet '(delete-file-recursively "branding")))
 
 (define rust-pyo3-0.24.2
+  ;; Affected by: RUSTSEC-2026-0176, RUSTSEC-2026-0177
   (crate-source "pyo3" "0.24.2"
                 "06cjzkam3xsxi8q1l4pxi45gya8jb6mhr8isn411mcb6yfc3a875"
                 #:snippet '(delete-file-recursively "branding")))
 
 (define rust-pyo3-0.25.0
+  ;; Affected by: RUSTSEC-2026-0176, RUSTSEC-2026-0177
   (crate-source "pyo3" "0.25.0"
                 "19277ka0xfam1sljmm5129iars41nbqpflpqzqxfgkiv6rbdcfgj"
                 #:snippet '(delete-file-recursively "branding")))
 
 (define rust-pyo3-0.25.1
+  ;; Affected by: RUSTSEC-2026-0176, RUSTSEC-2026-0177
   (crate-source "pyo3" "0.25.1"
                 "0ak85gkxs2ylrpbgyq1ksk24asvbsxgzqxh38gis6a06zs5afw49"
                 #:snippet '(delete-file-recursively "branding")))
 
 (define rust-pyo3-0.26.0
+  ;; Affected by: RUSTSEC-2026-0176, RUSTSEC-2026-0177
   (crate-source "pyo3" "0.26.0"
                 "10vkw1a27ymxbi5rrcp71k9q645ybbjdli20akk1w40j89zi383v"
                 #:snippet '(delete-file-recursively "branding")))
 
 (define rust-pyo3-0.27.2
+  ;; Affected by: RUSTSEC-2026-0176, RUSTSEC-2026-0177
   (crate-source "pyo3" "0.27.2"
                 "0zfqwq1nnszqfcxv0374dd9fjsdysq2lzs0ghald58fizi3w0lxb"
                 #:snippet '(delete-file-recursively "branding")))
 
 (define rust-pyo3-0.28.2
+  ;; Affected by: RUSTSEC-2026-0176, RUSTSEC-2026-0177
   (crate-source "pyo3" "0.28.2"
                 "1qgqaizb5gp4rvjv6hhman4sacz1cahmibiflbasy2h8hrzf51fg"
                 #:snippet '(delete-file-recursively "branding")))
 
 (define rust-pyo3-0.28.3
+  ;; Affected by: RUSTSEC-2026-0176, RUSTSEC-2026-0177
   (crate-source "pyo3" "0.28.3"
                 "04hwqcrfx9w3f67pnhjcg28y0iq1srpwv0drgwbd23mmlcw8xzci"
                 #:snippet '(delete-file-recursively "branding")))
@@ -28737,54 +28894,67 @@ fn main() {
                 "0psyw6p7gvrn0knb3a6j0jf0izadf6lxg7xfndk8vbhzcwnk9sbf"))
 
 (define rust-quick-xml-0.26.0
+  ;; Affected by: RUSTSEC-2026-0194, RUSTSEC-2026-0195
   (crate-source "quick-xml" "0.26.0"
                 "1kckgj8qscpi23y62zrfmni73k6h78nvhs3z9myiwq9q7g3b2l3z"))
 
 (define rust-quick-xml-0.28.2
+  ;; Affected by: RUSTSEC-2026-0194, RUSTSEC-2026-0195
   (crate-source "quick-xml" "0.28.2"
                 "1lfr3512x0s0i9kbyglyzn0rq0i1bvd2mqqfi8gs685808rfgr8c"))
 
 (define rust-quick-xml-0.30.0
+  ;; Affected by: RUSTSEC-2026-0194, RUSTSEC-2026-0195
   (crate-source "quick-xml" "0.30.0"
                 "0mp9cqy06blsaka3r1n2p40ddmzhsf7bx37x22r5faw6hq753xpg"))
 
 (define rust-quick-xml-0.31.0
+  ;; Affected by: RUSTSEC-2026-0194, RUSTSEC-2026-0195
   (crate-source "quick-xml" "0.31.0"
                 "0cravqanylzh5cq2v6hzlfqgxcid5nrp2snnb3pf4m0and2a610h"))
 
 (define rust-quick-xml-0.32.0
+  ;; Affected by: RUSTSEC-2026-0194, RUSTSEC-2026-0195
   (crate-source "quick-xml" "0.32.0"
                 "1hk9x4fij5kq1mnn7gmxz1hpv8s9wnnj4gx4ly7hw3mn71c6wfhx"))
 
 (define rust-quick-xml-0.36.2
+  ;; Affected by: RUSTSEC-2026-0194, RUSTSEC-2026-0195
   (crate-source "quick-xml" "0.36.2"
                 "1zj3sjcjk6sn544wb2wvhr1km5f9cy664vzclygfsnph9mxrlr7p"))
 
 (define rust-quick-xml-0.37.4
+  ;; Affected by: RUSTSEC-2026-0194, RUSTSEC-2026-0195
   (crate-source "quick-xml" "0.37.4"
                 "0s8krrf4ci10kcxfzdja7h7dz5kcp1mgndhgf0wghkrjvs48rkm4"))
 
 (define rust-quick-xml-0.37.5
+  ;; Affected by: RUSTSEC-2026-0194, RUSTSEC-2026-0195
   (crate-source "quick-xml" "0.37.5"
                 "1yxpd7rc2qn6f4agfj47ps2z89vv7lvzxpzawqirix8bmyhrf7ik"))
 
 (define rust-quick-xml-0.38.3
+  ;; Affected by: RUSTSEC-2026-0194, RUSTSEC-2026-0195
   (crate-source "quick-xml" "0.38.3"
                 "12bvsbnnmlnq9xg9in3h3080ag3sisafgpcn7lqyzhkz93kk58j2"))
 
 (define rust-quick-xml-0.38.4
+  ;; Affected by: RUSTSEC-2026-0194, RUSTSEC-2026-0195
   (crate-source "quick-xml" "0.38.4"
                 "0772siy4d9vlq77842012c8cycs3y0szxkv62rh9sh2sqmc20v5n"))
 
 (define rust-quick-xml-0.39.2
+  ;; Affected by: RUSTSEC-2026-0194, RUSTSEC-2026-0195
   (crate-source "quick-xml" "0.39.2"
                 "0z86jkw618p0d7q3zqp7pzh7cnf7wwlanzx8gyma3dffwzl233wm"))
 
 (define rust-quick-xml-0.39.4
+  ;; Affected by: RUSTSEC-2026-0194, RUSTSEC-2026-0195
   (crate-source "quick-xml" "0.39.4"
                 "0plfhnna58ad2hlym3q02zrmmh7xdpikzs7hll4x6w7nwba8vk6d"))
 
 (define rust-quick-xml-0.40.1
+  ;; Affected by: RUSTSEC-2026-0194, RUSTSEC-2026-0195
   (crate-source "quick-xml" "0.40.1"
                 "0zysqy81aa242n89bx7d3n2k78w34g7lifmjmfvcrrr9a0pbsx14"))
 
@@ -28829,18 +28999,28 @@ fn main() {
                 "086gzj666dr3slmlynkvxlndy28hahgl361d6bf93hk3i6ahmqmr"))
 
 (define rust-quinn-proto-0.11.12
+  ;; Affected by: RUSTSEC-2026-0037, RUSTSEC-2026-0185, RUSTSEC-2026-0338,
+  ;; RUSTSEC-2026-0339, RUSTSEC-2026-0340, RUSTSEC-2026-0342, RUSTSEC-2026-0523,
+  ;; RUSTSEC-2026-0524
   (crate-source "quinn-proto" "0.11.12"
                 "0bj2yyrf1mrg2bcj19ipsspvrj5sq0di0pz5maw5pj31j4x89ps9"))
 
 (define rust-quinn-proto-0.11.13
+  ;; Affected by: RUSTSEC-2026-0037, RUSTSEC-2026-0185, RUSTSEC-2026-0338,
+  ;; RUSTSEC-2026-0339, RUSTSEC-2026-0340, RUSTSEC-2026-0342, RUSTSEC-2026-0523,
+  ;; RUSTSEC-2026-0524
   (crate-source "quinn-proto" "0.11.13"
                 "0cca3mgja9p4w66f6sl1kfhj8rdf4mwsg1jxzssh9g63n14np47i"))
 
 (define rust-quinn-proto-0.11.14
+  ;; Affected by: RUSTSEC-2026-0185, RUSTSEC-2026-0338, RUSTSEC-2026-0339,
+  ;; RUSTSEC-2026-0340, RUSTSEC-2026-0342, RUSTSEC-2026-0523, RUSTSEC-2026-0524
   (crate-source "quinn-proto" "0.11.14"
                 "1660jkxhzi1pnywzs13ifczwrlv6ds9qds111vsnxjciqpz44js3"))
 
 (define rust-quinn-proto-0.11.16
+  ;; Affected by: RUSTSEC-2026-0338, RUSTSEC-2026-0339, RUSTSEC-2026-0340,
+  ;; RUSTSEC-2026-0341, RUSTSEC-2026-0342, RUSTSEC-2026-0523, RUSTSEC-2026-0524
   (crate-source "quinn-proto" "0.11.16"
                 "0q75f2wkhc7iw8n0q63jb3zm7206b7774l44r1ixzfb2a80zqjrg"))
 
@@ -28849,10 +29029,12 @@ fn main() {
                 "1gpg5d36v8wrm1hjrrz8jfcyflcnv8lva2sxl4wh8kzyap50qx8f"))
 
 (define rust-quinn-udp-0.5.13
+  ;; Affected by: RUSTSEC-2026-0538
   (crate-source "quinn-udp" "0.5.13"
                 "0w0ri3wv5g419i5dfv4qmjxh4ayc4hp77y2gy4p3axp2kqhb3szw"))
 
 (define rust-quinn-udp-0.5.14
+  ;; Affected by: RUSTSEC-2026-0538
   (crate-source "quinn-udp" "0.5.14"
                 "1gacawr17a2zkyri0r3m0lc9spzmxbq1by3ilyb8v2mdvjhcdpmd"))
 
@@ -30039,6 +30221,7 @@ fn main() {
                 "0mp5b845djm7rg37llq67c9mv8hg9k35dsq4v0zrcv5yrwhw4q8q"))
 
 (define rust-remove-dir-all-0.5.3
+  ;; Affected by: RUSTSEC-2023-0018
   (crate-source "remove_dir_all" "0.5.3"
                 "1rzqbsgkmr053bxxl04vmvsd1njyz0nxvly97aip6aa2cmb15k9s"))
 
@@ -30278,6 +30461,7 @@ fn main() {
                 "1jm5irih3z9628hc4sd4vz1fhd6kfv1bxrvvgs2kdgshbr9sglrw"))
 
 (define rust-ring-0.16.20
+  ;; Affected by: RUSTSEC-2025-0009
   (crate-source "ring" "0.16.20"
                 "1z682xp7v38ayq9g9nkbhhfpj6ygralmlx7wdmsfv8rnw99cylrh"))
 
@@ -30310,18 +30494,22 @@ fn main() {
                 #:snippet '(delete-file-recursively "tests")))
 
 (define rust-rkyv-0.7.45
+  ;; Affected by: RUSTSEC-2026-0001, RUSTSEC-2026-0235
   (crate-source "rkyv" "0.7.45"
                 "16vp6m4sq41smhvym8ijy4id1hr3vm4na7wy4bc63qdrhmiws24h"))
 
 (define rust-rkyv-0.7.46
+  ;; Affected by: RUSTSEC-2026-0235
   (crate-source "rkyv" "0.7.46"
                 "18fngrp1kzsmkkl7asl25661cm7hi05kf8cmpjbdrw53h6fbz5r2"))
 
 (define rust-rkyv-0.8.15
+  ;; Affected by: RUSTSEC-2026-0233, RUSTSEC-2026-0234, RUSTSEC-2026-0235
   (crate-source "rkyv" "0.8.15"
                 "0w1c2fcl9pw6xk9p9nxyslfkgfp8h9lyzf2nj3p3v87lnwqycc0s"))
 
 (define rust-rkyv-0.8.16
+  ;; Affected by: RUSTSEC-2026-0233, RUSTSEC-2026-0234, RUSTSEC-2026-0235
   (crate-source "rkyv" "0.8.16"
                 "1qqn1ylmdbqykgzis7p6indgx48k8yqbbdas4wczjr76k469wf3k"))
 
@@ -30351,14 +30539,17 @@ fn main() {
                 "1hwcp4z2snw1xkigmprv6yvjixrmh7vnnhxsdl7n3fsnkirf4ppk"))
 
 (define rust-rmcp-0.15.0
+  ;; Affected by: RUSTSEC-2026-0462
   (crate-source "rmcp" "0.15.0"
                 "1vm0ij33j7qmfrv11hxv0251w2an2yfkw84h3ldjrvgbr7ml3vqv"))
 
 (define rust-rmcp-0.3.2
+  ;; Affected by: RUSTSEC-2026-0189, RUSTSEC-2026-0462
   (crate-source "rmcp" "0.3.2"
                 "10r8mkv3r2farq0clwjri20rnriqg2mrwj6vc8d1h3dyjda0s38z"))
 
 (define rust-rmcp-1.8.0
+  ;; Affected by: RUSTSEC-2026-0462
   (crate-source "rmcp" "1.8.0"
                 "0n9zdyw5ch42pdq2jv3n3nzi56dwm2z2vr9gagcij2llf8f5f7qx"))
 
@@ -30604,16 +30795,19 @@ fn main() {
                 "0jy9c8bkbi8vsmgb1wyj9f7k1f1pvqxb433rwcbxr6frwj96h11k"))
 
 (define rust-rsa-0.10.0-rc.16
+  ;; Affected by: RUSTSEC-2023-0071
   (crate-source "rsa" "0.10.0-rc.16"
                 "1pikq8aqmhzz01lp9mx54bh5rw3zww7syfv2jck6m7nx3s6gvfbg"
                 #:snippet '(delete-file-recursively "tests")))
 
 (define rust-rsa-0.9.0-pre.0
+  ;; Affected by: RUSTSEC-2023-0071
   (crate-source "rsa" "0.9.0-pre.0"
                 "0wbibgxhk31g7jqbi83gvd2jz5dvnnd4x5499mmm6qwx2ls1vg57"
                 #:snippet '(delete-file-recursively "tests")))
 
 (define rust-rsa-0.9.10
+  ;; Affected by: RUSTSEC-2023-0071
   (crate-source "rsa" "0.9.10"
                 "0bdikdwhcvl1gfh4637m5rdw3fgcl752aiygvzmwlgc8yl1kymxq"
                 #:snippet '(delete-file-recursively "tests")))
@@ -30755,21 +30949,24 @@ fn main() {
   (crate-source "rtp-types" "0.1.2"
                 "0wxcfwgh72vxyiz15cvimbyysm3shsgawbggaa2f1gwa4vw0vfbv"))
 
+(define rust-rtrb-0.3.2
+  ;; Affected by: RUSTSEC-2026-0274
+  (crate-source "rtrb" "0.3.2"
+                "1fp3rjd8bzx89wdx5g7c42rxqzlyd4x2ds22wh3sh3ly3bm8i0xd"))
+
 (define rust-rtrb-0.3.3
+  ;; Affected by: RUSTSEC-2026-0274
   (crate-source "rtrb" "0.3.3"
                 "0fc2b7gd2mg8rp8qyy1sbkyqaxgcbpnc5mflfrmq767n41jfs13j"))
 
 (define rust-rtrb-0.3.4
+  ;; Affected by: RUSTSEC-2026-0274
   (crate-source "rtrb" "0.3.4"
                 "0lqidbanyfljyf1v31pzrjnbgpi3rhr687wxyrnm7gxlrcy0ipja"))
 
 (define rust-rtsp-types-0.1.3
   (crate-source "rtsp-types" "0.1.3"
                 "0cqlvj2as9r75m05d884rxfy47nbhprj85x7cvpr8yfsqcwg4yzl"))
-
-(define rust-rtrb-0.3.2
-  (crate-source "rtrb" "0.3.2"
-                "1fp3rjd8bzx89wdx5g7c42rxqzlyd4x2ds22wh3sh3ly3bm8i0xd"))
 
 (define rust-rubato-0.14.1
   (crate-source "rubato" "0.14.1"
@@ -30895,6 +31092,8 @@ fn main() {
                 "1cxmqcl6k6j9v1r8vypfn7h9bzs0bjrp2biardrkr1z3ldyskwi3"))
 
 (define rust-russh-0.60.3
+  ;; Affected by: RUSTSEC-2026-0492, RUSTSEC-2026-0493, RUSTSEC-2026-0494,
+  ;; RUSTSEC-2026-0495
   (crate-source "russh" "0.60.3"
                 "03asq25xcz0jq65q6rn9nz7my8fja2qqwkp1jji2vr6kb7s94jrj"))
 
@@ -31126,6 +31325,7 @@ fn main() {
                 "12vvxbn40ah7pnj03q9gjbkq4cn76sp850lp2vfh7drins7000xb"))
 
 (define rust-rustc-serialize-0.3.25
+  ;; Affected by: RUSTSEC-2022-0004
   (crate-source "rustc-serialize" "0.3.25"
                 "00c494bsxjqjvc15h9x2nkgwl6bjdp9bmb9v0xs4ckv0h33lp0zy"))
 
@@ -31262,6 +31462,7 @@ fn main() {
                 "14r3bvc2rcvvpdmhjivl6bqifdcl23f8bw9ncc58faw9b5y6rq8x"))
 
 (define rust-rustls-0.21.12
+  ;; Affected by: RUSTSEC-2026-0346, RUSTSEC-2026-0349
   (crate-source "rustls" "0.21.12"
                 "0gjdg2a9r81sdwkyw3n5yfbkrr6p9gyk3xr2kcsr3cs83x6s2miz"
                 #:snippet
@@ -31270,6 +31471,7 @@ fn main() {
                    (for-each delete-file (find-files "." "\\.bin")))))
 
 (define rust-rustls-0.22.4
+  ;; Affected by: RUSTSEC-2026-0346, RUSTSEC-2026-0349
   (crate-source "rustls" "0.22.4"
                 "0cl4q6w0x1cl5ldjsgbbiiqhkz6qg5vxl5dkn9wwsyxc44vzfkmz"
                 #:snippet
@@ -31294,46 +31496,68 @@ fn main() {
                    (for-each delete-file (find-files "." "\\.bin")))))
 
 (define rust-rustls-0.23.31
+  ;; Affected by: RUSTSEC-2026-0285, RUSTSEC-2026-0346, RUSTSEC-2026-0348,
+  ;; RUSTSEC-2026-0349
   (crate-source "rustls" "0.23.31"
                 "1k5ncablbb2h7hzllq3j3panqnks295v56xd488zrq1xy39cpsy0"))
 
 (define rust-rustls-0.23.33
+  ;; Affected by: RUSTSEC-2026-0285, RUSTSEC-2026-0346, RUSTSEC-2026-0348,
+  ;; RUSTSEC-2026-0349
   (crate-source "rustls" "0.23.33"
                 "0b7qwspimfxf18mammg1yammlsyn4f6iahz0lnbvn06ajsj087km"))
 
 (define rust-rustls-0.23.34
+  ;; Affected by: RUSTSEC-2026-0285, RUSTSEC-2026-0346, RUSTSEC-2026-0348,
+  ;; RUSTSEC-2026-0349
   (crate-source "rustls" "0.23.34"
                 "19vzmdybp5rlgr0bjb4fykp28w2d6fkqq150aamqykrbxvlqd5ba"))
 
 (define rust-rustls-0.23.35
+  ;; Affected by: RUSTSEC-2026-0285, RUSTSEC-2026-0346, RUSTSEC-2026-0348,
+  ;; RUSTSEC-2026-0349
   (crate-source "rustls" "0.23.35"
                 "13xxk2qqchibd7pr0laqq6pzayx9xm4rb45d8rz68kvxday58gsk"))
 
 (define rust-rustls-0.23.36
+  ;; Affected by: RUSTSEC-2026-0285, RUSTSEC-2026-0346, RUSTSEC-2026-0348,
+  ;; RUSTSEC-2026-0349
   (crate-source "rustls" "0.23.36"
                 "06w0077ssk3blpp93613lkny046mwj0nhxjgc7cmg9nf70yz6rf6"))
 
 (define rust-rustls-0.23.37
+  ;; Affected by: RUSTSEC-2026-0285, RUSTSEC-2026-0346, RUSTSEC-2026-0348,
+  ;; RUSTSEC-2026-0349
   (crate-source "rustls" "0.23.37"
                 "193k5h0wcih6ghvkrxyzwncivr1bd3a8yw3lzp13pzfcbz5jb03m"))
 
 (define rust-rustls-0.23.38
+  ;; Affected by: RUSTSEC-2026-0285, RUSTSEC-2026-0346, RUSTSEC-2026-0348,
+  ;; RUSTSEC-2026-0349
   (crate-source "rustls" "0.23.38"
                 "089ssmhd79f0kd22brh6lkaadql2p3pi6579ax1s0kn1n9pldyb9"))
 
 (define rust-rustls-0.23.39
+  ;; Affected by: RUSTSEC-2026-0285, RUSTSEC-2026-0346, RUSTSEC-2026-0348,
+  ;; RUSTSEC-2026-0349
   (crate-source "rustls" "0.23.39"
                 "03p6fkdwbdpp93dfidc4nzgmalwp3gxnv0rk421a5k3pn2612b3w"))
 
 (define rust-rustls-0.23.40
+  ;; Affected by: RUSTSEC-2026-0285, RUSTSEC-2026-0346, RUSTSEC-2026-0348,
+  ;; RUSTSEC-2026-0349
   (crate-source "rustls" "0.23.40"
                 "12qnv3ag4wrw7aj8jng74kgrilpjm2b1rfcjaac8h691frccv1pg"))
 
 (define rust-rustls-0.23.43
+  ;; Affected by: RUSTSEC-2026-0285, RUSTSEC-2026-0346, RUSTSEC-2026-0348,
+  ;; RUSTSEC-2026-0349
   (crate-source "rustls" "0.23.43"
                 "01nsagj78r88pifaz55ln1rw31py5n00h7bnw58h3g1aw1n3i0q2"))
 
 (define rust-rustls-0.23.45
+  ;; Affected by: RUSTSEC-2026-0346, RUSTSEC-2026-0347, RUSTSEC-2026-0348,
+  ;; RUSTSEC-2026-0349
   (crate-source "rustls" "0.23.45"
                 "0d6n90q52x5cjyxb6bwcnf9hwg6yb31cwr63rk8n5yfjqwqxfh8d"))
 
@@ -31346,6 +31570,7 @@ fn main() {
                 "04m916f6v7a90pvj5sj4fb2b7kd6ynmsb35fai9s9x5shgcz447m"))
 
 (define rust-rustls-ffi-0.15.2
+  ;; Affected by: RUSTSEC-2026-0413
   (crate-source "rustls-ffi" "0.15.2"
                 "1shq3f5k4yslmwpgb620f890ji94b4slrxmm2psn079zpfvrbhda"))
 
@@ -31448,28 +31673,37 @@ fn main() {
                 "0pqsbv8656sr3h9jmq0q9848g03irccncywplmc29zs0pk08kipf"))
 
 (define rust-rustls-webpki-0.101.7
+  ;; Affected by: RUSTSEC-2026-0098, RUSTSEC-2026-0099, RUSTSEC-2026-0104,
+  ;; RUSTSEC-2026-0382
   (crate-source "rustls-webpki" "0.101.7"
                 "0rapfhpkqp75552i8r0y7f4vq7csb4k7gjjans0df73sxv8paqlb"
                 #:snippet '(delete-file-recursively "tests")))
 
 (define rust-rustls-webpki-0.102.8
+  ;; Affected by: RUSTSEC-2026-0049, RUSTSEC-2026-0098, RUSTSEC-2026-0099,
+  ;; RUSTSEC-2026-0104, RUSTSEC-2026-0382
   (crate-source "rustls-webpki" "0.102.8"
                 "1sdy8ks86b7jpabpnb2px2s7f1sq8v0nqf6fnlvwzm4vfk41pjk4"
                 #:snippet '(delete-file-recursively "tests")))
 
 (define rust-rustls-webpki-0.103.10
+  ;; Affected by: RUSTSEC-2026-0098, RUSTSEC-2026-0099, RUSTSEC-2026-0104,
+  ;; RUSTSEC-2026-0382
   (crate-source "rustls-webpki" "0.103.10"
                 "1vyipcdbazvhl6kyi1m8n0bg98sk25iv12bby2xcly653awb4cyz"))
 
 (define rust-rustls-webpki-0.103.12
+  ;; Affected by: RUSTSEC-2026-0104, RUSTSEC-2026-0382
   (crate-source "rustls-webpki" "0.103.12"
                 "01nxzkfd1l96jzp04svc7iznlkarzx3wb9p63a0i17rc4y2vnyc2"))
 
 (define rust-rustls-webpki-0.103.13
+  ;; Affected by: RUSTSEC-2026-0382
   (crate-source "rustls-webpki" "0.103.13"
                 "0vkm7z9pnxz5qz66p2kmyy2pwx0g4jnsbqk5xzfhs4czcjl2ki31"))
 
 (define rust-rustls-webpki-0.103.15
+  ;; Affected by: RUSTSEC-2026-0382
   (crate-source "rustls-webpki" "0.103.15"
                 "1hhanq3lz384v4nccacnjfwsyy99n3yc6m6iw8kljz8yicfwzhzk"))
 
@@ -31482,18 +31716,26 @@ fn main() {
                 "1m9zhn7hxx8xkn16833cd6634z6l045rf72sr8zq453wi057d873"))
 
 (define rust-rustls-webpki-0.103.4
+  ;; Affected by: RUSTSEC-2026-0049, RUSTSEC-2026-0098, RUSTSEC-2026-0099,
+  ;; RUSTSEC-2026-0104, RUSTSEC-2026-0382
   (crate-source "rustls-webpki" "0.103.4"
                 "1z4jmmgasjgk9glb160a66bshvgifa64mgfjrkqp7dy1w158h5qa"))
 
 (define rust-rustls-webpki-0.103.7
+  ;; Affected by: RUSTSEC-2026-0049, RUSTSEC-2026-0098, RUSTSEC-2026-0099,
+  ;; RUSTSEC-2026-0104, RUSTSEC-2026-0382
   (crate-source "rustls-webpki" "0.103.7"
                 "1gqlsd0yqiqch97g0wbsnbmyrp75j6nbzfpf8dmhxa78j50ky2z1"))
 
 (define rust-rustls-webpki-0.103.8
+  ;; Affected by: RUSTSEC-2026-0049, RUSTSEC-2026-0098, RUSTSEC-2026-0099,
+  ;; RUSTSEC-2026-0104, RUSTSEC-2026-0382
   (crate-source "rustls-webpki" "0.103.8"
                 "0lpymb84bi5d2pm017n39nbiaa5cd046hgz06ir29ql6a8pzmz9g"))
 
 (define rust-rustls-webpki-0.103.9
+  ;; Affected by: RUSTSEC-2026-0049, RUSTSEC-2026-0098, RUSTSEC-2026-0099,
+  ;; RUSTSEC-2026-0104, RUSTSEC-2026-0382
   (crate-source "rustls-webpki" "0.103.9"
                 "0lwg1nnyv7pp2lfwwjhy81bxm233am99jnsp3iymdhd6k8827pyp"))
 
@@ -31600,18 +31842,22 @@ fn main() {
                 "1iaq1sclma2ri7nkhs77z6q5ivzd12nnas2lq0vxw5ijxqlwwnlb"))
 
 (define rust-ruzstd-0.6.0
+  ;; Affected by: RUSTSEC-2026-0344
   (crate-source "ruzstd" "0.6.0"
                 "0yygqpar2x910lnii4k5p43aj4943hlnxpczmqhsfddmxrqa8x2i"))
 
 (define rust-ruzstd-0.7.3
+  ;; Affected by: RUSTSEC-2026-0344
   (crate-source "ruzstd" "0.7.3"
                 "17z83lw00pd3190yvdk2lksdi7my6wc0psgg07is6gf7pyb2kl7s"))
 
 (define rust-ruzstd-0.8.2
+  ;; Affected by: RUSTSEC-2026-0344
   (crate-source "ruzstd" "0.8.2"
                 "009zwq5h4a8nfjwc0kbb0gn69dfr1j8j0csxfw58gj1mw72hrzz5"))
 
 (define rust-ruzstd-0.8.3
+  ;; Affected by: RUSTSEC-2026-0344
   (crate-source "ruzstd" "0.8.3"
                 "1j4gsmmlwry87wlxgfcck0x6i611rfvlsplsgi93bn3hslwwihd7"
                 #:snippet '(delete-file-recursively "test_fixtures")))
@@ -32437,6 +32683,7 @@ fn main() {
                 "05yj22jdqng0lizvx80jvafkja7qh9abcmdc2g69q7bs3mqsj7wn"))
 
 (define rust-sequoia-net-0.30.1
+  ;; Affected by: RUSTSEC-2026-0604, RUSTSEC-2026-0605
   (crate-source "sequoia-net" "0.30.1"
                 "1cn3khg69x5dj5sra181va15v50lnsymwv4xnfgi0asvam7ymh3m"))
 
@@ -32445,10 +32692,14 @@ fn main() {
                 "0dypya4hwg395a1m8r37aib9bi54i991a89hlkr8xrfyb4hr50pk"))
 
 (define rust-sequoia-openpgp-2.3.0
+  ;; Affected by: RUSTSEC-2026-0609, RUSTSEC-2026-0610, RUSTSEC-2026-0611,
+  ;; RUSTSEC-2026-0612, RUSTSEC-2026-0613, RUSTSEC-2026-0614, RUSTSEC-2026-0615
   (crate-source "sequoia-openpgp" "2.3.0"
                 "1560gqgm79sy86gflab8j0gc40a37kyr5l48xhx8q8yg93qz0iy8"))
 
 (define rust-sequoia-openpgp-2.4.1
+  ;; Affected by: RUSTSEC-2026-0609, RUSTSEC-2026-0610, RUSTSEC-2026-0611,
+  ;; RUSTSEC-2026-0612, RUSTSEC-2026-0613, RUSTSEC-2026-0614, RUSTSEC-2026-0615
   (crate-source "sequoia-openpgp" "2.4.1"
                 "1jw3gimilinsbpa27g891b455vlql9xpg4srv10x3ym632c8zg0g"))
 
@@ -33037,17 +33288,20 @@ fn main() {
                 "0c2rl0r9x4kbppwlcrd5bnwds612na179im7kb37vqadncxbh3qp"))
 
 (define rust-sevenz-rust-0.6.1
+  ;; Affected by: RUSTSEC-2026-0245
   (crate-source "sevenz-rust" "0.6.1"
                 "1vzgznv5sjsjxjspwwdkhx6zr7x8xcch1irgg3f40iffxkqjqj16"
                 #:snippet '(for-each delete-file-recursively '("examples" "tests"))))
 
 (define rust-sevenz-rust2-0.13.2
+  ;; Affected by: RUSTSEC-2026-0624
   (crate-source "sevenz-rust2" "0.13.2"
                 "16grdcn8ym62jd83s2192zylw262n62h3xdbw1brn0p5gc6mpqzk"
                 #:snippet '(for-each delete-file-recursively
                                      '("examples" "tests"))))
 
 (define rust-sevenz-rust2-0.20.2
+  ;; Affected by: RUSTSEC-2026-0624
   (crate-source "sevenz-rust2" "0.20.2"
                 "094w3vay36y4s0ar7phb7ihj82k6mhvgpzx9lpnlpxwy6h05c8i9"
                 #:snippet '(for-each delete-file-recursively
@@ -33244,6 +33498,7 @@ fn main() {
                 "1n3y55yvh2s8cqmqb6bnz4wrlhchjd489fn1dpcc9rhnbsmlz0ij"))
 
 (define rust-shlex-1.2.0
+  ;; Affected by: RUSTSEC-2024-0006
   (crate-source "shlex" "1.2.0"
                 "1033pj9dyb76nm5yv597nnvj3zpvr2aw9rm5wy0gah3dk99f1km7"))
 
@@ -33599,6 +33854,7 @@ fn main() {
                 "0s5a3fnyrxfv514vjjrn268lyhihmh5nb9fyv7cp4ghx5gbbg6l1"))
 
 (define rust-slab-0.4.10
+  ;; Affected by: RUSTSEC-2025-0047
   (crate-source "slab" "0.4.10"
                 "03f5a9gdp33mngya4qwq2555138pj74pl015scv57wsic5rikp04"))
 
@@ -35507,6 +35763,7 @@ fn main() {
                 "1cx5hgkv51n69ja04l4j9mdc0a7g5gb1xjhi9w3r6m0sxw7aa8f2"))
 
 (define rust-tar-0.4.44
+  ;; Affected by: RUSTSEC-2026-0067, RUSTSEC-2026-0068
   (crate-source "tar" "0.4.44"
                 "0yk69a8j9xv51mdcy0853jai5zh1pd9yn456q4cpmj0js9w3i1hx"))
 
@@ -35952,6 +36209,7 @@ fn main() {
                 "0g4z51g3yarah89ijpakbwhrrknw6d7k3ry0m1zqcn3hbhiq3alf"))
 
 (define rust-thin-vec-0.2.14
+  ;; Affected by: RUSTSEC-2026-0103
   (crate-source "thin-vec" "0.2.14"
                 "0zbi73v2in3ay5h1q17gw8y09z5vmf3zqscx5xwsq5c4656pakql"))
 
@@ -36056,6 +36314,7 @@ fn main() {
                 "0848gnkn7ah51lrx15z9zmn701ipn6gc4xbk4kfdlfahkypkpxiv"))
 
 (define rust-thread-local-0.3.4
+  ;; Affected by: RUSTSEC-2022-0006
   (crate-source "thread_local" "0.3.4"
                 "055vj0ddb6vh0zaqdlxssfqzzpgs4ll5l5j7nqvabdzfgasw95qn"))
 
@@ -36156,6 +36415,7 @@ fn main() {
                 "1gb1fn21vp4vjfgi2pwmda6x3shv4f26wxscycv98q5ikbj0k7r4"))
 
 (define rust-time-0.1.45
+  ;; Affected by: RUSTSEC-2020-0071
   (crate-source "time" "0.1.45"
                 "0nl0pzv9yf56djy8y5dx25nka5pr2q1ivlandb3d24pksgx7ly8v"))
 
@@ -36176,18 +36436,22 @@ fn main() {
                 "063n0wx3sp6w1dysp7c3kdmdimxqaq9vjgaa6finzy6zgfs7b74x"))
 
 (define rust-time-0.3.41
+  ;; Affected by: RUSTSEC-2026-0009
   (crate-source "time" "0.3.41"
                 "0h0cpiyya8cjlrh00d2r72bmgg4lsdcncs76qpwy0rn2kghijxla"))
 
 (define rust-time-0.3.44
+  ;; Affected by: RUSTSEC-2026-0009
   (crate-source "time" "0.3.44"
                 "179awlwb36zly3nmz5h9awai1h4pbf1d83g2pmvlw4v1pgixkrwi"))
 
 (define rust-time-0.3.45
+  ;; Affected by: RUSTSEC-2026-0009
   (crate-source "time" "0.3.45"
                 "1gdag88agck220k6fxbgb7gsnr2r14n33sxzm5db9zfp6gy45r7r"))
 
 (define rust-time-0.3.46
+  ;; Affected by: RUSTSEC-2026-0009
   (crate-source "time" "0.3.46"
                 "1r9mspjngbg7cx0psfap4q5jnd9mzj729f44i9497bbxkdyqpacx"))
 
@@ -36537,6 +36801,7 @@ fn main() {
                 "0kny1nnbpy11dllv6ncxy3n804wh0ddn3msq78rxl744f7x3acyf"))
 
 (define rust-tokio-1.54.0
+  ;; Affected by: RUSTSEC-2026-0384
   (crate-source "tokio" "1.54.0"
                 "1g70adfv7bw6q84lr9s9nr232lpwvx5mv9h8x77zwnxrfjj6ihd0"))
 
@@ -36603,6 +36868,7 @@ fn main() {
                 #:snippet '(delete-file-recursively "tests")))
 
 (define rust-tokio-postgres-0.7.17
+  ;; Affected by: RUSTSEC-2026-0178
   (crate-source "tokio-postgres" "0.7.17"
                 "1kkl6ngzz9i61143gvndhsnbnkysmmx0zw56b53kdxl0y5gdzn2d"))
 
@@ -37413,10 +37679,12 @@ fn main() {
                 "1wbgzi364vzfswfkvy48a3p0z5xmv98sx342r57sil70ggmiljvh"))
 
 (define rust-tracing-subscriber-0.3.18
+  ;; Affected by: RUSTSEC-2025-0055
   (crate-source "tracing-subscriber" "0.3.18"
                 "12vs1bwk4kig1l2qqjbbn2nm5amwiqmkcmnznylzmnfvjy6083xd"))
 
 (define rust-tracing-subscriber-0.3.19
+  ;; Affected by: RUSTSEC-2025-0055
   (crate-source "tracing-subscriber" "0.3.19"
                 "0220rignck8072i89jjsh140vmh14ydwpdwnifyaf3xcnpn9s678"))
 
@@ -37485,6 +37753,7 @@ fn main() {
                 "0ky9g28b8lv9anf40zwgdmpzlc6xjj94p1agpkqwbry4kjl9f877"))
 
 (define rust-tract-nnef-0.22.1
+  ;; Affected by: RUSTSEC-2026-0217
   (crate-source "tract-nnef" "0.22.1"
                 "1sjjnlykbf62rsaxgs2wp22wn6527c1i2p880ys130cls1fpbcs5"))
 
@@ -39302,18 +39571,22 @@ fn main() {
                 "1zsjwc715x4720y4b3dsdras50imvaakqgyl59n3j2fq0kyd0002"))
 
 (define rust-url-1.7.2
+  ;; Affected by: RUSTSEC-2026-0592
   (crate-source "url" "1.7.2"
                 "0nim1c90mxpi9wgdw2xh8dqd72vlklwlzam436akcrhjac6pqknx"))
 
 (define rust-url-2.5.4
+  ;; Affected by: RUSTSEC-2026-0592
   (crate-source "url" "2.5.4"
                 "0q6sgznyy2n4l5lm16zahkisvc9nip9aa5q1pps7656xra3bdy1j"))
 
 (define rust-url-2.5.7
+  ;; Affected by: RUSTSEC-2026-0592
   (crate-source "url" "2.5.7"
                 "0nzghdv0kcksyvri0npxbjzyx2ihprks5k590y77bld355m17g08"))
 
 (define rust-url-2.5.8
+  ;; Affected by: RUSTSEC-2026-0592
   (crate-source "url" "2.5.8"
                 "1v8f7nx3hpr1qh76if0a04sj08k86amsq4h8cvpw6wvk76jahrzz"))
 
@@ -39346,6 +39619,7 @@ fn main() {
                 "0dq8l89pi9j0rn820y87yb3vf5hpqzb4xxz29b7w6bvmn27rdqzy"))
 
 (define rust-users-0.11.0
+  ;; Affected by: RUSTSEC-2025-0040
   (crate-source "users" "0.11.0"
                 "0cmhafhhka2yya66yrprlv33kg7rm1xh1pyalbjp6yr6dxnhzk14"))
 
@@ -39838,6 +40112,7 @@ fn main() {
                 "1zygijgl47gasi0zx34ak1jq2n4qmk0cx2zpn13shba157npxpb5"))
 
 (define rust-vodozemac-0.11.1
+  ;; Affected by: RUSTSEC-2026-0445, RUSTSEC-2026-0451, RUSTSEC-2026-0510
   (crate-source "vodozemac" "0.11.1"
                 "0dwnxk2dax9z2cng3ipzf6p6gkglkbnyk7ajivxgacl16lcj2cly"
                 #:snippet '(delete-file-recursively "contrib")))
@@ -40836,14 +41111,35 @@ fn main() {
                 "1j0sp48f9212773pb3hnynzzqq7p4l9rrakdyk6biyqn6xx52haz"))
 
 (define rust-wasmtime-29.0.1
+  ;; Affected by: RUSTSEC-2025-0046, RUSTSEC-2025-0118, RUSTSEC-2026-0006,
+  ;; RUSTSEC-2026-0020, RUSTSEC-2026-0021, RUSTSEC-2026-0085, RUSTSEC-2026-0086,
+  ;; RUSTSEC-2026-0087, RUSTSEC-2026-0088, RUSTSEC-2026-0089, RUSTSEC-2026-0091,
+  ;; RUSTSEC-2026-0092, RUSTSEC-2026-0093, RUSTSEC-2026-0094, RUSTSEC-2026-0095,
+  ;; RUSTSEC-2026-0096, RUSTSEC-2026-0222, RUSTSEC-2026-0269, RUSTSEC-2026-0316,
+  ;; RUSTSEC-2026-0363, RUSTSEC-2026-0379, RUSTSEC-2026-0380, RUSTSEC-2026-0424,
+  ;; RUSTSEC-2026-0571, RUSTSEC-2026-0566, RUSTSEC-2026-0569
   (crate-source "wasmtime" "29.0.1"
                 "0s8f05h19hnnhx2jmi7dr4m1kjbacpbxbih49hf6smbj0qjnm5qi"))
 
 (define rust-wasmtime-33.0.2
+  ;; Affected by: RUSTSEC-2025-0118, RUSTSEC-2026-0006, RUSTSEC-2026-0020,
+  ;; RUSTSEC-2026-0021, RUSTSEC-2026-0085, RUSTSEC-2026-0086, RUSTSEC-2026-0087,
+  ;; RUSTSEC-2026-0088, RUSTSEC-2026-0089, RUSTSEC-2026-0091, RUSTSEC-2026-0092,
+  ;; RUSTSEC-2026-0093, RUSTSEC-2026-0094, RUSTSEC-2026-0095, RUSTSEC-2026-0096,
+  ;; RUSTSEC-2026-0114, RUSTSEC-2026-0222, RUSTSEC-2026-0269, RUSTSEC-2026-0316,
+  ;; RUSTSEC-2026-0363, RUSTSEC-2026-0379, RUSTSEC-2026-0380, RUSTSEC-2026-0424,
+  ;; RUSTSEC-2026-0571, RUSTSEC-2026-0566, RUSTSEC-2026-0569
   (crate-source "wasmtime" "33.0.2"
                 "0g1a8zckmp19vc699kwfc57w39cxmkgwa2i7j6vjyrlrhqfkwdsp"))
 
 (define rust-wasmtime-41.0.4
+  ;; Affected by: RUSTSEC-2026-0085, RUSTSEC-2026-0086, RUSTSEC-2026-0087,
+  ;; RUSTSEC-2026-0088, RUSTSEC-2026-0089, RUSTSEC-2026-0091, RUSTSEC-2026-0092,
+  ;; RUSTSEC-2026-0093, RUSTSEC-2026-0094, RUSTSEC-2026-0095, RUSTSEC-2026-0096,
+  ;; RUSTSEC-2026-0114, RUSTSEC-2026-0222, RUSTSEC-2026-0269, RUSTSEC-2026-0316,
+  ;; RUSTSEC-2026-0327, RUSTSEC-2026-0363, RUSTSEC-2026-0379, RUSTSEC-2026-0380,
+  ;; RUSTSEC-2026-0424, RUSTSEC-2026-0571, RUSTSEC-2026-0566, RUSTSEC-2026-0567,
+  ;; RUSTSEC-2026-0569
   (crate-source "wasmtime" "41.0.4"
                 "1zcqn3axx37nd1zmkdds4r7nh0cm8w026r2c3dbqgbq4py133a72"))
 
@@ -41012,6 +41308,9 @@ fn main() {
                 "0pmf7ddzwi074x0471lbrz0ld615ym72n5gy1s63syim70a3r5nh"))
 
 (define rust-wasmtime-wasi-33.0.2
+  ;; Affected by: RUSTSEC-2026-0149, RUSTSEC-2026-0182, RUSTSEC-2026-0188,
+  ;; RUSTSEC-2026-0314, RUSTSEC-2026-0321, RUSTSEC-2026-0322, RUSTSEC-2026-0323,
+  ;; RUSTSEC-2026-0352, RUSTSEC-2026-0587
   (crate-source "wasmtime-wasi" "33.0.2"
                 "0k2bfhn8xrrn8r3lz9dl6b4i89hajinzpkaxq6hljrvw5jvm3saa"))
 
@@ -41544,18 +41843,22 @@ fn main() {
                 "07pgswnhb6ccskn90pd4ndm33yw32zhb2c5vdp5d27lwmjz96wy3"))
 
 (define rust-webbrowser-1.0.6
+  ;; Affected by: RUSTSEC-2026-0257
   (crate-source "webbrowser" "1.0.6"
                 "15sc38k0j8ssgr4li6bgavmad8r46h4rc0zs68x3w8c5ywz29w80"))
 
 (define rust-webbrowser-1.1.0
+  ;; Affected by: RUSTSEC-2026-0257
   (crate-source "webbrowser" "1.1.0"
                 "1wk89yi60g5a8sk1ws86a8hwyph3rnylqqb6c01y7w8wkj1vn01z"))
 
 (define rust-webbrowser-1.2.0
+  ;; Affected by: RUSTSEC-2026-0257
   (crate-source "webbrowser" "1.2.0"
                 "05kg7m2idsfrchwh871k0gdsv443s8c0lxy0wpswxvliw90mz67y"))
 
 (define rust-webbrowser-1.2.1
+  ;; Affected by: RUSTSEC-2026-0257
   (crate-source "webbrowser" "1.2.1"
                 "0wlz31z5zgwvjgg95w0wyzmp7ny5dx20ggm7ys7ydwbaj605bj8g"))
 
@@ -41577,6 +41880,7 @@ fn main() {
                 "0gir7r0pb4lirqfx7gzgcw3pz3aj4hfmykri62svyvhlj7pz1ivm"))
 
 (define rust-webpki-root-certs-0.26.8
+  ;; NOT affected by: RUSTSEC-2026-0383 because of patching.
   (crate-source "webpki-root-certs" "0.26.8"
                 "1i462gigwj2mfxa7fxa2cvjmz19pr2j37aiz9cs1hb4dbqgxdbh9"
                 #:snippet
@@ -41597,6 +41901,7 @@ fn main() {
                 "11d5s7zs8rkfppris96pvl71izw2b95vjah9nmai30pvxgf9hc99"))
 
 (define rust-webpki-root-certs-1.0.3
+  ;; NOT affected by: RUSTSEC-2026-0383 because of patching.
   (crate-source "webpki-root-certs" "1.0.3"
                 "0vkqczsmad6rr1rc5qnr36f6jqblz9p1xrvv5rv4ps0d93n53mh5"
                 #:snippet
@@ -41605,6 +41910,7 @@ fn main() {
                    ((".*b\"\\\\x30\\\\x82\\\\x02\\\\x4E.*") ""))))
 
 (define rust-webpki-root-certs-1.0.5
+  ;; NOT affected by: RUSTSEC-2026-0383 because of patching.
   (crate-source "webpki-root-certs" "1.0.5"
                 "1p05rj22vamgs9n34326vypxy3klmdbphqrjrxl3y4cb8309z8in"
                 #:snippet
@@ -41613,6 +41919,7 @@ fn main() {
                    ((".*b\"\\\\x30\\\\x82\\\\x02\\\\x4E.*") ""))))
 
 (define rust-webpki-root-certs-1.0.6
+  ;; NOT affected by: RUSTSEC-2026-0383 because of patching.
   (crate-source "webpki-root-certs" "1.0.6"
                 "1jm844z3caldlsb4ycb2h7q6vw4awfdgmddmx2sgyxi6mjj1hkw0"
                 #:snippet
@@ -41621,6 +41928,7 @@ fn main() {
                    ((".*b\"\\\\x30\\\\x82\\\\x02\\\\x4E.*") ""))))
 
 (define rust-webpki-root-certs-1.0.7
+  ;; NOT affected by: RUSTSEC-2026-0383 because of patching.
   (crate-source "webpki-root-certs" "1.0.7"
                 "0b59x5mzsilk42w59nif3lfhc24pgzb0v35pi6p01qy37z7424gk"
                 #:snippet
@@ -41629,6 +41937,7 @@ fn main() {
                    ((".*b\"\\\\x30\\\\x82\\\\x02\\\\x4E.*") ""))))
 
 (define rust-webpki-root-certs-1.0.9
+  ;; NOT affected by: RUSTSEC-2026-0383 because of patching.
   (crate-source "webpki-root-certs" "1.0.9"
                 "16qw59hxn1lln1615kb9rjy16pfxd1x8m9f9w6vwv36c5am58rdr"
                 #:snippet
@@ -41637,6 +41946,7 @@ fn main() {
                    ((".*b\"\\\\x30\\\\x82\\\\x02\\\\x4E.*") ""))))
 
 (define rust-webpki-roots-0.25.4
+  ;; NOT affected by: RUSTSEC-2026-0383 because of patching.
   (crate-source "webpki-roots" "0.25.4"
                 "1qgqa615gc1cgklls4bkjp9jv9pvv3jnl82lc6wd7dkximywa82z"
                 #:patches (search-patches
@@ -41649,6 +41959,7 @@ fn main() {
                 #:snippet '(delete-file-recursively "tests")))
 
 (define rust-webpki-roots-0.26.8
+  ;; NOT affected by: RUSTSEC-2026-0383 because of patching.
   (crate-source "webpki-roots" "0.26.8"
                 "1jf54brni9lk4ak5pkma2pn18hli22gr7i7wp9zn2lzayy8v4412"
                 #:patches (search-patches "rust-webpki-roots-remove-compromised-cert.patch")
@@ -41668,36 +41979,42 @@ fn main() {
                 "15qjddsxq07bvzb8456m3r5zazp71slqsb9ck4f73a0n3hqcjrbj"))
 
 (define rust-webpki-roots-1.0.3
+  ;; NOT affected by: RUSTSEC-2026-0383 because of patching.
   (crate-source "webpki-roots" "1.0.3"
                 "1f49w0s7f3fgczvjri179wh2a9g8jpkmdi5bi5l8p7ylsb031c9j"
                 #:patches (search-patches "rust-webpki-roots-remove-compromised-cert.patch")
                 #:snippet '(delete-file-recursively "tests")))
 
 (define rust-webpki-roots-1.0.4
+  ;; NOT affected by: RUSTSEC-2026-0383 because of patching.
   (crate-source "webpki-roots" "1.0.4"
                 "07jp2zgj3hjb60m1nwrasixdwazmzhh9y4bryy66wz6457q8x1xj"
                 #:patches (search-patches "rust-webpki-roots-remove-compromised-cert.patch")
                 #:snippet '(delete-file-recursively "tests")))
 
 (define rust-webpki-roots-1.0.5
+  ;; NOT affected by: RUSTSEC-2026-0383 because of patching.
   (crate-source "webpki-roots" "1.0.5"
                 "0b3j9ngc8fca3kg24f4jb4v9969vmdngv6s2i4wccxijhs0ddghj"
                 #:patches (search-patches "rust-webpki-roots-remove-compromised-cert.patch")
                 #:snippet '(delete-file-recursively "tests")))
 
 (define rust-webpki-roots-1.0.6
+  ;; NOT affected by: RUSTSEC-2026-0383 because of patching.
   (crate-source "webpki-roots" "1.0.6"
                 "1v8brkarm4spqkjs6y5b67xixnz4zlg33d1wwxigz4rr0qyazkr2"
                 #:patches (search-patches "rust-webpki-roots-remove-compromised-cert.patch")
                 #:snippet '(delete-file-recursively "tests")))
 
 (define rust-webpki-roots-1.0.7
+  ;; NOT affected by: RUSTSEC-2026-0383 because of patching.
   (crate-source "webpki-roots" "1.0.7"
                 "17gblaqmp51znxd2c18c04k8yfnf7s77c04n6hdmzxbcr52fxxaj"
                 #:patches (search-patches "rust-webpki-roots-remove-compromised-cert.patch")
                 #:snippet '(delete-file-recursively "tests")))
 
 (define rust-webpki-roots-1.0.9
+  ;; NOT affected by: RUSTSEC-2026-0383 because of patching.
   (crate-source "webpki-roots" "1.0.9"
                 "0apja04243wz3vi26pqjg4sq8cqaac66prj490sgb1crlc4rvkbx"
                 #:patches (search-patches "rust-webpki-roots-remove-compromised-cert.patch")
@@ -43193,6 +43510,7 @@ fn main() {
                 "025fcy35jwf5bgm7305wj3jpa99wfk591gf83nblnl6mjamnygcn"))
 
 (define rust-xcb-0.8.2
+  ;; Affected by: RUSTSEC-2021-0019
   (crate-source "xcb" "0.8.2"
                 "1ph27r9nxyfy3hh1c7x85g6dciwxcinf6514pvw9ybhl4hzpm4ay"))
 
@@ -43279,6 +43597,7 @@ fn main() {
                 "0mksx670cszyd7jln6s7dhkw11hdfv7blwwr3isq98k22ljh1k5r"))
 
 (define rust-xmas-elf-0.9.1
+  ;; Affected by: RUSTSEC-2025-0018
   (crate-source "xmas-elf" "0.9.1"
                 "1inias7h1cv4zh3szk46byiqhnzm5zc7658q1brzfhl3wwbrii22"))
 
@@ -43738,6 +44057,7 @@ fn main() {
                 "1pc8w0m4g8k6f13c2by67fvnc06xib84gw58ivhmjymd9sz14al1"))
 
 (define rust-zbus-polkit-3.0.1
+  ;; Affected by: RUSTSEC-2026-0278
   (crate-source "zbus_polkit" "3.0.1"
                 "04vq8iksqx3z6bnig3nzch3yhmzh00sv1yfl6a3gfsbxn7a6ksq7"))
 
@@ -44285,56 +44605,85 @@ fn main() {
                 "0ypr1gq2nvb4mvwawcgyknbn408dsjcy3qhsrllxjf3pykdksx63"))
 
 (define rust-zip-0.5.13
+  ;; Affected by: RUSTSEC-2026-0367, RUSTSEC-2026-0368, RUSTSEC-2026-0369,
+  ;; RUSTSEC-2026-0429, RUSTSEC-2026-0548
   (crate-source "zip" "0.5.13"
                 "0588z88sj37nj1clis1rf4fh794av0hwaiaihfrin9b19n24iawk"
                 #:snippet '(delete-file-recursively "tests")))
 
 (define rust-zip-0.6.6
+  ;; Affected by: RUSTSEC-2026-0367, RUSTSEC-2026-0368, RUSTSEC-2026-0369,
+  ;; RUSTSEC-2026-0429, RUSTSEC-2026-0548, RUSTSEC-2026-0545
   (crate-source "zip" "0.6.6"
                 "0qcjbqfvbwxi5g9wbymf2r05cvziic2qqj4xy64q3hp48vi980vn"
                 #:snippet '(delete-file-recursively "tests")))
 
 (define rust-zip-1.1.4
+  ;; Affected by: RUSTSEC-2026-0367, RUSTSEC-2026-0368, RUSTSEC-2026-0369,
+  ;; RUSTSEC-2026-0429, RUSTSEC-2026-0548, RUSTSEC-2026-0545
   (crate-source "zip" "1.1.4"
                 "0r3i97b6lrqkxzgp1l0ibhfhkfwc438kllz49cvs0kbz7023rhlw"))
 
 (define rust-zip-2.4.2
+  ;; Affected by: RUSTSEC-2026-0367, RUSTSEC-2026-0368, RUSTSEC-2026-0369,
+  ;; RUSTSEC-2026-0429, RUSTSEC-2026-0548, RUSTSEC-2026-0545
   (crate-source "zip" "2.4.2"
                 "0l5s7sycj0w42hnkmj6vnrzcp3dn4smffg06a8f5my08x4j67gps"))
 
 (define rust-zip-2.5.0
+  ;; Affected by: RUSTSEC-2026-0367, RUSTSEC-2026-0368, RUSTSEC-2026-0369,
+  ;; RUSTSEC-2026-0429, RUSTSEC-2026-0548, RUSTSEC-2026-0545
   (crate-source "zip" "2.5.0"
                 "120zjj8rg5fzmvrb1lmznljmkxlcvi7lnmrpdwzy4r2g8qbkih17"))
 
 (define rust-zip-2.6.1
+  ;; Affected by: RUSTSEC-2026-0367, RUSTSEC-2026-0368, RUSTSEC-2026-0369,
+  ;; RUSTSEC-2026-0429, RUSTSEC-2026-0548, RUSTSEC-2026-0545
   (crate-source "zip" "2.6.1"
                 "0i276d0kracqv27f5r42p3ha2345f77isv5rp54sw9i52p829jqx"))
 
 (define rust-zip-3.0.0
+  ;; Affected by: RUSTSEC-2026-0367, RUSTSEC-2026-0368, RUSTSEC-2026-0369,
+  ;; RUSTSEC-2026-0429, RUSTSEC-2026-0548, RUSTSEC-2026-0545
   (crate-source "zip" "3.0.0"
                 "024kvq5znpyaqggfkz2807h43m23dww1r53zc1gi1l1fa098hn8j"))
 
 (define rust-zip-4.6.1
+  ;; Affected by: RUSTSEC-2026-0367, RUSTSEC-2026-0368, RUSTSEC-2026-0369,
+  ;; RUSTSEC-2026-0429, RUSTSEC-2026-0548, RUSTSEC-2026-0545
   (crate-source "zip" "4.6.1"
                 "1l9f9m7qv95dmm8gxzr83c18j5dr90w4i3qvcg332fqwydmcva6a"))
 
 (define rust-zip-5.1.1
+  ;; Affected by: RUSTSEC-2026-0367, RUSTSEC-2026-0368, RUSTSEC-2026-0369,
+  ;; RUSTSEC-2026-0429, RUSTSEC-2026-0548, RUSTSEC-2026-0545, RUSTSEC-2026-0547
   (crate-source "zip" "5.1.1"
                 "0cp5harkdd171wmlwvaclwq9gh31lqh6b9nwdz8d9j0s2l2jk19g"))
 
 (define rust-zip-6.0.0
+  ;; Affected by: RUSTSEC-2026-0367, RUSTSEC-2026-0368, RUSTSEC-2026-0369,
+  ;; RUSTSEC-2026-0429, RUSTSEC-2026-0548, RUSTSEC-2026-0545, RUSTSEC-2026-0547
   (crate-source "zip" "6.0.0"
                 "12qn4kxpvgqs07z5hfzpj1cp1njczgvwjxl5n04nrpkgqg3haapb"))
 
 (define rust-zip-7.2.0
+  ;; Affected by: RUSTSEC-2026-0367, RUSTSEC-2026-0368, RUSTSEC-2026-0369,
+  ;; RUSTSEC-2026-0429, RUSTSEC-2026-0548, RUSTSEC-2026-0545, RUSTSEC-2026-0546,
+  ;; RUSTSEC-2026-0547
   (crate-source "zip" "7.2.0"
                 "1q1dy2z9wl36ify50278pcx5hcp2bh8ikvy2271m01iaqbpk6bn4"))
 
 (define rust-zip-8.3.1
+  ;; Affected by: RUSTSEC-2026-0367, RUSTSEC-2026-0368, RUSTSEC-2026-0369,
+  ;; RUSTSEC-2026-0429, RUSTSEC-2026-0548, RUSTSEC-2026-0545, RUSTSEC-2026-0546,
+  ;; RUSTSEC-2026-0547
   (crate-source "zip" "8.3.1"
                 "0i88zi129y3k3lxvgcc4k1piri2g42v7j3ggnjpzpc418kmnym2w"))
 
 (define rust-zip-8.6.0
+  ;; Affected by: RUSTSEC-2026-0367, RUSTSEC-2026-0368, RUSTSEC-2026-0369,
+  ;; RUSTSEC-2026-0429, RUSTSEC-2026-0548, RUSTSEC-2026-0545, RUSTSEC-2026-0546,
+  ;; RUSTSEC-2026-0547
   (crate-source "zip" "8.6.0"
                 "16w0aiqiymyy6kjri0aykkmh45pbk6a6ck69hxhal0hm72ssc11d"))
 
@@ -44445,6 +44794,7 @@ fn main() {
                 "1r7xlmgnifhxbfyid8vkcnd5ip16gx9hf89d1l0lzrpc4q1rdk10"))
 
 (define rust-zstd-0.13.3
+  ;; Affected by: RUSTSEC-2026-0391
   (crate-source "zstd" "0.13.3"
                 "12n0h4w9l526li7jl972rxpyf012jw3nwmji2qbjghv9ll8y67p9"))
 
@@ -44453,6 +44803,7 @@ fn main() {
                 "0y2ja8n53753h3y33qq1syzp9zl01klxvj85k45lp4gcyd6g1bah"))
 
 (define rust-zstd-0.14.0
+  ;; Affected by: RUSTSEC-2026-0391
   (crate-source "zstd" "0.14.0"
                 "0vpyh3l3iwhjrhzx2w088fp2j91aniayn3bq8jrk81xgca0vs1mz"))
 
@@ -44461,14 +44812,17 @@ fn main() {
                 "0w1wzfxmypnq1f1p7s0g8abn7ba6zkp7wxpggccl0vmgj2zyjfnv"))
 
 (define rust-zstd-safe-5.0.2+zstd.1.5.2
+  ;; Affected by: RUSTSEC-2026-0403
   (crate-source "zstd-safe" "5.0.2+zstd.1.5.2"
                 "1nzl4q3xl68pq58g9xlym299bvjdii8cl7ix595ym7jgw22maahx"))
 
 (define rust-zstd-safe-7.2.4
+  ;; Affected by: RUSTSEC-2026-0403, RUSTSEC-2026-0398
   (crate-source "zstd-safe" "7.2.4"
                 "179vxmkzhpz6cq6mfzvgwc99bpgllkr6lwxq7ylh5dmby3aw8jcg"))
 
 (define rust-zstd-safe-7.3.0
+  ;; Affected by: RUSTSEC-2026-0403, RUSTSEC-2026-0398
   (crate-source "zstd-safe" "7.3.0"
                 "10kq3hik4yhm9n6ar9d02i3xm3llrnz402n8z7vdkfbdmd4hdn34"))
 
@@ -44477,6 +44831,7 @@ fn main() {
                 "069qcna3mzzvgz7114nxna6fcl86hn8906z4zfs8j33jd2nr93a9"))
 
 (define rust-zstd-safe-8.0.0
+  ;; Affected by: RUSTSEC-2026-0403, RUSTSEC-2026-0398
   (crate-source "zstd-safe" "8.0.0"
                 "1ax42vks8pffia388rkhkalyha2m4y7bl6cd0mq4qy2ma1aw0hmf"))
 
@@ -44490,16 +44845,19 @@ fn main() {
                 "1hn3lry2p1fzjlx6shwq1k5bcpx4lqckmvl16gqx326vbiy12jjp"))
 
 (define rust-zstd-sys-2.0.15+zstd.1.5.7
+  ;; Affected by: RUSTSEC-2026-0410
   (crate-source "zstd-sys" "2.0.15+zstd.1.5.7"
                 "0dx2l7dyw1p7x7g3p1pfd25ip36hr22hvmgixm6cgl4pvlyii0gb"
                 #:snippet '(delete-file-recursively "zstd")))
 
 (define rust-zstd-sys-2.0.16+zstd.1.5.7
+  ;; Affected by: RUSTSEC-2026-0410
   (crate-source "zstd-sys" "2.0.16+zstd.1.5.7"
                 "0j1pd2iaqpvaxlgqmmijj68wma7xwdv9grrr63j873yw5ay9xqci"
                 #:snippet '(delete-file-recursively "zstd")))
 
 (define rust-zstd-sys-2.1.0+zstd.1.5.7
+  ;; Affected by: RUSTSEC-2026-0410
   (crate-source "zstd-sys" "2.1.0+zstd.1.5.7"
                 "187fx3m1v51rb9invjli5fkllhrz778brg5k18q73vn3gq1aiw0f"
                 #:snippet '(delete-file-recursively "zstd")))
