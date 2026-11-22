@@ -45068,6 +45068,14 @@ vulnerabilities in crates."
                   (cons* rust-astral-tokio-tar-0.6.2 results)
                   (cons* crate results)))
 
+             (("zstd-sys" (? string? ver) _ _)
+              (if (and (version>=? ver "2.0.9")
+                       (version>? "2.1.2" ver))
+                  (cons* rust-bindgen-0.73.2
+                         rust-cmake-0.1.58
+                         rust-zstd-sys-2.1.2+zstd.1.5.7 results)
+                  (cons* crate results)))
+
              (_ (cons* crate results))))
     '()
     cargo-inputs))
