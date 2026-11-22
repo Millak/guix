@@ -4333,6 +4333,10 @@ fn main() {
   (crate-source "cap-primitives" "3.4.5"
                 "0fhxil4k12znxvw104agvycnkpxi0qbbqmzgb4c1g0ahibm3mkxn"))
 
+(define rust-cap-primitives-3.4.6
+  (crate-source "cap-primitives" "3.4.6"
+                "0v2rjll3d0bpx7wk2v49l88dfls1d11pz864wrxr85lr6xyz02wf"))
+
 (define rust-cap-rand-3.4.4
   (crate-source "cap-rand" "3.4.4"
                 "0h0vjjmdwpf0139y1silf84frkps1mix1280y21qd8lqyz68kjqa"))
@@ -45073,6 +45077,12 @@ vulnerabilities in crates."
                        (version>=? ver "1.10.0")
                        (version>? "1.11.1" ver))
                   (cons* rust-bytes-1.11.1 results)
+                  (cons* crate results)))
+
+             (("cap-primitives" (? string? ver) _ _)
+              (if (and (string=? (version-major ver) "3")
+                       (version>? "3.4.6" ver))
+                  (cons* rust-cap-primitives-3.4.6 results)
                   (cons* crate results)))
 
              (("zstd" (? string? ver) _ _)
