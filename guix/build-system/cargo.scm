@@ -60,6 +60,7 @@
             crate-source-revision
             define-cargo-inputs
             cargo-inputs
+            cargo-inputs/adjusted
             cargo-triplet))
 
 (define %crate-base-url
@@ -140,6 +141,12 @@ unavailable."
         (begin
           (warning (G_ "no Cargo inputs available for '~a'~%") name)
           '()))))
+
+(define* (cargo-inputs/adjusted name #:key (module '(gnu packages rust-crates)))
+  "Modify Cargo inputs for NAME defined in MODULE, return an empty list if
+unavailable."
+  (let ((adjust (module-ref (resolve-interface module) 'adjust-cargo-inputs)))
+    (adjust (cargo-inputs name #:module module))))
 
 (define (default-rust target)
   "Return the default Rust package, resolved lazily."

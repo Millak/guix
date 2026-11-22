@@ -24,12 +24,16 @@
 (define-module (gnu packages rust-crates)
   #:use-module (gnu packages)
   #:use-module (guix gexp)
+  #:use-module (guix utils)
   #:use-module (guix packages)
   #:use-module (guix download)
   #:use-module (guix git-download)
   #:use-module (guix build-system cargo)
   #:use-module ((gnu packages rust-sources) #:prefix package:)
-  #:export (lookup-cargo-inputs))
+  #:use-module (srfi srfi-1)
+  #:use-module (ice-9 match)
+  #:export (lookup-cargo-inputs
+            adjust-cargo-inputs))
 
 ;;;
 ;;; This file is managed by ‘guix import’.  Do NOT add definitions manually.
@@ -45033,6 +45037,29 @@ fn main() {
 ;;;
 ;;; Cargo inputs.
 ;;;
+
+(define* (adjust-cargo-inputs cargo-inputs)
+  "Return a list of modified cargo-inputs, indended to remove security
+vulnerabilities in crates."
+
+  (fold
+    (lambda (crate results)
+      (match (if (origin? crate)
+                 (list (crate-source-name crate)
+                       (crate-source-version crate)
+                       (crate-source-commit crate)
+                       (crate-source-revision crate))
+                 (let ((dotted-version
+                         (version-major+minor+point (package-version crate))))
+                   (list (package-name crate)
+                         dotted-version
+                         (string-drop (package-version crate)
+                                      (string-length dotted-version))
+                         #f)))
+
+             (_ (cons* crate results))))
+    '()
+    cargo-inputs))
 
 (define-cargo-inputs
  lookup-cargo-inputs
