@@ -45080,6 +45080,15 @@ vulnerabilities in crates."
                             rust-zstd-safe-8.2.0 results))
                     (#t (cons* crate results))))
 
+             (("zstd-safe" (? string? ver) _ _)
+              (cond ((and (string=? (version-major ver) "7")
+                          (version>? "7.4.0" ver))
+                     (cons* rust-zstd-safe-7.4.1 results))
+                    ((and (string=? (version-major ver) "8")
+                          (version>? "8.2.0" ver))
+                     (cons* rust-zstd-safe-8.2.0 results))
+                    (#t (cons* crate results))))
+
              (("zstd-sys" (? string? ver) _ _)
               (if (and (version>=? ver "2.0.9")
                        (version>? "2.1.2" ver))
