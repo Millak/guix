@@ -45093,6 +45093,12 @@ vulnerabilities in crates."
                   (cons* rust-cap-primitives-3.4.6 results)
                   (cons* crate results)))
 
+             (("crossbeam-epoch" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.9")
+                       (version>? "0.9.20" ver))
+                  (cons* rust-crossbeam-epoch-0.9.20 results)
+                  (cons* crate results)))
+
              (("crypto-bigint" (? string? ver) _ #f)
               (if (and (string=? (version-major+minor ver) "0.7")
                        (version>? "0.7.9" ver))
