@@ -1862,11 +1862,10 @@ can be used as backgrounds in the MATE Desktop environment.")
        (method git-fetch)
        (uri (git-reference
              (url "https://github.com/mate-desktop/engrampa")
-             (commit (string-append "v" version))
-             (recursive? #t)))
+             (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1kwwhgirm0fah4a044c9mf52ch7yiw4hljgpcnr9mbbzr4l1vl7z"))))
+        (base32 "0399jirj807rkc02fzbc2cmasv774yxh6x5czdfh7xbl58n6a9fa"))))
     (build-system glib-or-gtk-build-system)
     (arguments
      (list
@@ -1877,6 +1876,16 @@ can be used as backgrounds in the MATE Desktop environment.")
                              #$output "/lib/caja/extensions-2.0/"))
       #:phases
       #~(modify-phases %standard-phases
+          (add-after 'unpack 'use-libegg
+            (lambda _
+              (substitute* "src/Makefile.am"
+                (("^(engrampa.*)_LDADD =" next-line prog)
+                 (simple-format #f "~a_LDFLAGS = -legg~%~a" prog next-line)))
+              (substitute* '("Makefile.am"
+                             "configure.ac"
+                             "po/POTFILES.in"
+                             "src/Makefile.am")
+                ((".*mate-submodules[^.].*") ""))))
           (add-before 'install 'skip-gtk-update-icon-cache
             ;; Don't create 'icon-theme.cache'.
             (lambda _
@@ -1902,6 +1911,7 @@ can be used as backgrounds in the MATE Desktop environment.")
                   (librsvg-for-system)
                   json-glib
                   libcanberra
+                  libegg
                   libx11
                   libsm
                   packagekit
