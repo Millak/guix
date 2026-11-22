@@ -1439,6 +1439,11 @@
                 "14q65iyknk9h91nnc03yqb5b0y65hwzb845gm6vc85r7qqbkprsc"
                 #:snippet '(delete-file-recursively "tests")))
 
+(define rust-astral-tokio-tar-0.6.2
+  (crate-source "astral-tokio-tar" "0.6.2"
+                "0xq2p64x75zfmhz4vrlp1iwip5plfv1jp0v7n1avy0sax2mafl6b"
+                #:snippet '(delete-file-recursively "tests")))
+
 (define rust-astral-version-ranges-0.1.4
   (crate-source "astral-version-ranges" "0.1.4"
                 "1fyzk08kld0xh6sj52rvdr64bn0jg93667f0ibblc0k10p1rp5ri"))
@@ -45056,6 +45061,12 @@ vulnerabilities in crates."
                          (string-drop (package-version crate)
                                       (string-length dotted-version))
                          #f)))
+
+             (("astral-tokio-tar" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.6")
+                       (version>? "0.6.2" ver))
+                  (cons* rust-astral-tokio-tar-0.6.2 results)
+                  (cons* crate results)))
 
              (_ (cons* crate results))))
     '()
