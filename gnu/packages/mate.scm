@@ -1856,7 +1856,7 @@ can be used as backgrounds in the MATE Desktop environment.")
 (define-public engrampa
   (package
     (name "engrampa")
-    (version "1.28.3")
+    (version "1.28.5")
     (source
      (origin
        (method git-fetch)
@@ -1865,7 +1865,7 @@ can be used as backgrounds in the MATE Desktop environment.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1473a8j8ghkhykq68vrzmdpjiw8w1iz29zvd69rf56sk1zxmj264"))))
+        (base32 "0jjnrg1pd6kjaxxi48a60y9s98lbi4w16nffi01fqbcqy26vpnyq"))))
     (build-system glib-or-gtk-build-system)
     (arguments
      (list
