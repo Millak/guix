@@ -45068,6 +45068,13 @@ vulnerabilities in crates."
                   (cons* rust-astral-tokio-tar-0.6.2 results)
                   (cons* crate results)))
 
+             (("bytes" (? string? ver) _ _)
+              (if (and (string=? (version-major ver) "1")
+                       (version>=? ver "1.10.0")
+                       (version>? "1.11.1" ver))
+                  (cons* rust-bytes-1.11.1 results)
+                  (cons* crate results)))
+
              (("zstd" (? string? ver) _ _)
               (cond ((and (string=? (version-major+minor ver) "0.13")
                           (version>=? ver "0.13.2")
