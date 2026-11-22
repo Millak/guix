@@ -856,8 +856,18 @@ static void processConnection(bool trusted, uid_t userId)
 	if (userId != (uid_t) -1) {
             /* Create the user profile.  */
             struct passwd *pw = getpwuid(userId);
-            if (pw != NULL && pw->pw_name != NULL)
-                store->createUser(pw->pw_name, userId);
+            if (pw != NULL && pw->pw_name != NULL) {
+		try {
+		    store->createUser(pw->pw_name, userId);
+		} catch (SysError & e) {
+		    /* We may fail to create the user profile when the user is
+		       the 'guix-daemon' unprivileged user (this happens for
+		       instance when guix-daemon invokes 'guix offload', which
+		       in turn connects to guix-daemon).  In that case,
+		       silently swallow the error.  */
+		    if (getuid() != 0 && userId != getuid()) throw;
+		}
+	    }
             else
                 printMsg(lvlInfo, std::format("user with UID {} not found", userId));
 	}
