@@ -1363,7 +1363,7 @@ MATE desktop.")
 (define-public mate-control-center
   (package
     (name "mate-control-center")
-    (version "1.28.0")
+    (version "1.28.2")
     (source
      (origin
        (method git-fetch)
@@ -1372,7 +1372,7 @@ MATE desktop.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1dcg2slg1kbdcpy6q7gd2brr02vz548wbpd72kgnp8n1h5mdwm1r"))))
+        (base32 "0gqna44sm9islkg9l7sc761ip9977wl2841ihjsrk8nczvy3q5c0"))))
     (build-system glib-or-gtk-build-system)
     (arguments
      (list
@@ -1381,7 +1381,7 @@ MATE desktop.")
           (add-before 'configure 'use-elogind-as-systemd
             (lambda _
               (substitute* "configure"
-                (("systemd")
+                (("libsystemd")
                  "libelogind"))))
           (add-before 'build 'fix-polkit-action
             (lambda _
