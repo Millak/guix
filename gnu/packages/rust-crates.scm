@@ -7501,6 +7501,10 @@ fn main() {
   (crate-source "crypto-bigint" "0.7.5"
                 "0w829zgyjz7hfg80gzpqjqdp5m1m9lilyws8kwm31rm4rlzsllhs"))
 
+(define rust-crypto-bigint-0.7.9
+  (crate-source "crypto-bigint" "0.7.9"
+                "0ljya9q2xy9x7a4s15n43a88znxbf7a488qkspif5k7vzliyl4fq"))
+
 (define rust-crypto-box-0.10.0-pre.0
   (crate-source "crypto_box" "0.10.0-pre.0"
                 "1nbf98jp34h25xpy3lalrkprlw5n6phlsfbslbrhr0vhw3ilvnib"))
@@ -24494,6 +24498,10 @@ fn main() {
 (define rust-num-modular-0.6.5
   (crate-source "num-modular" "0.6.5"
                 "0i4z0zyflx8wi0zaayc9qmxc5kdfdimc4xz40cxn1kg6142513mx"))
+
+(define rust-num-modular-0.7.0
+  (crate-source "num-modular" "0.7.0"
+                "0vx0xlhfykmsfj1ccp1f3mz7ab1rqnhx6kb0k275y7a7775p05sm"))
 
 (define rust-num-order-1.2.0
   (crate-source "num-order" "1.2.0"
@@ -45083,6 +45091,15 @@ vulnerabilities in crates."
               (if (and (string=? (version-major ver) "3")
                        (version>? "3.4.6" ver))
                   (cons* rust-cap-primitives-3.4.6 results)
+                  (cons* crate results)))
+
+             (("crypto-bigint" (? string? ver) _ #f)
+              (if (and (string=? (version-major+minor ver) "0.7")
+                       (version>? "0.7.9" ver))
+                  (cons* rust-ctutils-0.4.5
+                         rust-num-bigint-0.5.1
+                         rust-num-modular-0.7.0
+                         rust-crypto-bigint-0.7.9 results)
                   (cons* crate results)))
 
              (("zstd" (? string? ver) _ _)
