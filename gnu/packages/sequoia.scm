@@ -172,7 +172,8 @@ This Guix package is built to use the nettle cryptographic library.")
                        "share/zsh/site-functions/"))
                     args))))))
     (inputs
-     (cons* nettle openssl pcsc-lite sqlite (cargo-inputs 'sequoia-sq)))
+     (cons* nettle openssl pcsc-lite sqlite
+            (cargo-inputs/adjusted 'sequoia-sq)))
     (native-inputs
      (list capnproto clang pkg-config))
     (home-page "https://sequoia-pgp.org/")
