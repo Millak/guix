@@ -55,7 +55,7 @@
        ;#:features '("system-clipboard")
        #:install-source? #f))
     (native-inputs (list pkg-config))
-    (inputs (cons* mimalloc openssl sqlite (cargo-inputs 'nushell)))
+    (inputs (cons* mimalloc openssl sqlite (cargo-inputs/adjusted 'nushell)))
     (home-page "https://www.nushell.sh")
     (synopsis "Shell with a structured approach to the command line")
     (description
