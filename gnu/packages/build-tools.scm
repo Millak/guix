@@ -1879,7 +1879,7 @@ package.")))
           (list this-package
                 (make-rust-sysroot (%current-target-system)))
           '())))
-    (inputs (cons* jemalloc xz `(,zstd "lib") (cargo-inputs 'uv)))
+    (inputs (cons* jemalloc xz `(,zstd "lib") (cargo-inputs/adjusted 'uv)))
     (home-page "https://docs.astral.sh/uv/")
     (synopsis "Python package and project manager written in Rust")
     (description
