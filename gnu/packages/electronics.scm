@@ -5176,7 +5176,7 @@ Abstract Syntax Trees} API.")
                    rust-egui-skia-renderer-source
                    python
                    wayland
-                   (cargo-inputs 'surfer)))
+                   (cargo-inputs/adjusted 'surfer)))
     (home-page "https://surfer-project.org")
     (synopsis "Waveform viewer")
     (description
