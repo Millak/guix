@@ -555,7 +555,7 @@ used for Rust development it also supports tools from other languages, like
                        ("target/assets/manual/bat.1" "share/man/man1/"))
                      args))))))
     (native-inputs (list pkg-config))
-    (inputs (cons* libgit2-1.9 oniguruma zlib (cargo-inputs 'bat)))
+    (inputs (cons* libgit2-1.9 oniguruma zlib (cargo-inputs/adjusted 'bat)))
     (home-page "https://github.com/sharkdp/bat")
     (synopsis "@command{cat} clone with syntax highlighting and git integration")
     (description
