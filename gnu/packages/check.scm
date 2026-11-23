@@ -282,8 +282,11 @@ like Jasmine or Mocha.")
     (build-system cargo-build-system)
     (arguments
      `(#:install-source? #f))
+    (native-inputs
+     (list pkg-config))
     (inputs
-     (cons* pkg-config zlib `(,zstd "lib") (cargo-inputs 'cargo-nextest)))
+     (cons* zlib `(,zstd "lib")
+            (cargo-inputs/adjusted 'cargo-nextest)))
     (home-page "https://github.com/nextest-rs/nextest")
     (synopsis "next-generation test runner for Rust")
     (description
