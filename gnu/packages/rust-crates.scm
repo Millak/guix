@@ -45108,6 +45108,12 @@ vulnerabilities in crates."
                          rust-crypto-bigint-0.7.9 results)
                   (cons* crate results)))
 
+             (("ctutils" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.4")
+                       (version>? "0.4.4" ver))
+                  (cons* rust-ctutils-0.4.5 results)
+                  (cons* crate results)))
+
              (("zstd" (? string? ver) _ _)
               (cond ((and (string=? (version-major+minor ver) "0.13")
                           (version>=? ver "0.13.2")
