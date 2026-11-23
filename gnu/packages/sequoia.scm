@@ -302,7 +302,7 @@ This Guix package is built to use the nettle cryptographic library.")
                                (string-append
                                  share "/zsh/site-functions"))))))))
     (inputs
-     (cons* nettle openssl sqlite (cargo-inputs 'sequoia-wot-tools)))
+     (cons* nettle openssl sqlite (cargo-inputs/adjusted 'sequoia-wot-tools)))
     (native-inputs
      (list clang gnupg libfaketime pkg-config))
     (home-page "https://sequoia-pgp.org/")
