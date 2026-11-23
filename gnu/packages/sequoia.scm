@@ -110,7 +110,8 @@
                          #:include-regexp ("^_gpg")))
                       args))))))
     (inputs
-     (cons* nettle openssl sqlite (cargo-inputs 'sequoia-chameleon-gnupg)))
+     (cons* nettle openssl sqlite
+            (cargo-inputs/adjusted 'sequoia-chameleon-gnupg)))
     (native-inputs
      (list capnproto clang gnupg pkg-config sequoia-sq))
     (home-page "https://sequoia-pgp.org/")
