@@ -2915,7 +2915,7 @@ for fetching the dependencies of poorly designed build systems.")
     (arguments
      '(#:install-source? #f
        #:tests? #f)) ; tests require internet
-    (inputs (cons* openssl sqlite (cargo-inputs 'mollysocket)))
+    (inputs (cons* openssl sqlite (cargo-inputs/adjusted 'mollysocket)))
     (native-inputs (list pkg-config))
     (home-page "https://github.com/mollyim/mollysocket")
     (synopsis "Signal push notifications through UnifiedPush")
