@@ -225,7 +225,7 @@ gpg-agent, openpgp-card and softkeys keystore backends.")
                        "share/zsh/site-functions/"))
                     args))))))
     (inputs
-     (cons* nettle (cargo-inputs 'sequoia-sqv)))
+     (cons* nettle (cargo-inputs/adjusted 'sequoia-sqv)))
     (native-inputs
      (list clang pkg-config))
     (home-page "https://sequoia-pgp.org/")
