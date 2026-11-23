@@ -2579,7 +2579,7 @@ protocol.")
       ;; The test needs a session bus of D-Bus.
       ''("--" "--skip=seed_password::keyring::tests::get_entry_succeeds")))
     (native-inputs (list pkg-config))
-    (inputs (cons* dbus openssl (cargo-inputs 'onepass)))
+    (inputs (cons* dbus openssl (cargo-inputs/adjusted 'onepass)))
     (home-page "https://github.com/mrdomino/onepass")
     (synopsis "Mostly stateless deterministic password manager")
     (description
