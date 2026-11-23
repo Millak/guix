@@ -45114,6 +45114,13 @@ vulnerabilities in crates."
                   (cons* rust-ctutils-0.4.5 results)
                   (cons* crate results)))
 
+             (("h2" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.4")
+                       (version>? "0.4.16" ver))
+                  (cons* rust-webpki-roots-1.0.10
+                         rust-h2-0.4.19 results)
+                  (cons* crate results)))
+
              (("zstd" (? string? ver) _ _)
               (cond ((and (string=? (version-major+minor ver) "0.13")
                           (version>=? ver "0.13.2")
