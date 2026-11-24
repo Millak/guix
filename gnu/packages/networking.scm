@@ -2961,6 +2961,52 @@ the bandwidth, loss, and other parameters.")
                    license:expat             ; src/{cjson,net}.[ch]
                    license:public-domain)))) ; src/portable_endian.h
 
+(define-public fireperf
+  (package
+    (name "fireperf")
+    (version "0.4.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://git.ipfire.org/pub/git/fireperf.git")
+             (commit version)))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0xl3wa6x6srrfwxhii7dmmn1a1jq6f3v5k77k7j361qk4z6y3bly"))))
+    (build-system gnu-build-system)
+    (arguments
+     (list
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'patch-source-shebangs 'patch-shell-paths
+            (lambda* (#:key inputs #:allow-other-keys)
+              (substitute* "tests/zerocopy.sh"
+                (("/bin/bash")
+                 (search-input-file inputs "/bin/bash"))))))))
+    (inputs (list ncurses liburing))
+    (native-inputs (list bash ;tests/iperf.sh needs net indirections.
+                         automake
+                         autoconf
+                         libtool
+                         pkg-config
+                         iperf
+                         python-minimal
+                         gettext-minimal
+                         intltool
+                         asciidoc
+                         libxslt
+                         docbook-xsl
+                         docbook-xml))
+    (home-page "https://www.ipfire.org/fireperf")
+    (synopsis "@code{iperf}-compatible network performance benchmarking tool")
+    (description
+     "@code{fireperf} is a @code{iperf3}-compatible network performance benchmarking
+tool, providing a TUI to view test progress and results.  It uses fewer resources than
+@code{iperf} to send the same amount of data, and the @code{fireperf} server can
+handle multiple client connections at once.")
+    (license license:gpl3+)))
+
 (define-public nethogs
   (package
     (name "nethogs")
