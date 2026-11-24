@@ -99,7 +99,7 @@
   #:use-module ((gnu build file-systems)
                 #:select (mount-flags->bit-mask
                           swap-space->flags-bit-mask))
-  #:autoload   (guix channels) (%default-channels channel->code)
+  #:autoload   (guix channels) (%default-guix-channel guix-channel? channel->code)
   #:use-module (guix gexp)
   #:use-module ((guix packages) #:select (package-version))
   #:use-module (guix records)
@@ -2104,8 +2104,10 @@ and data directories to ~a:~a...~%"
                     (default %default-substitute-urls))
   (generate-substitute-key? guix-configuration-generate-substitute-key?
                             (default #t))         ;Boolean
-  (channels         guix-configuration-channels ;file-like
-                    (default #f))
+  (channels         guix-configuration-channels   ;list of channels
+                    (default '())
+                    ;; Support the old default value `#f'.
+                    (sanitize (cut or <> '())))
   (chroot-directories guix-configuration-chroot-directories ;list of file-like/strings
                       (default '()))
   (max-silent-time  guix-configuration-max-silent-time ;integer
@@ -2430,7 +2432,9 @@ guix-daemon have the right ownership."))
               #~#f)
 
         ;; ... and /etc/guix/channels.scm...
-        #$(and channels (install-channels-file channels))
+        #$(if (null? channels)
+              #~#f
+              (install-channels-file channels))
 
         ;; ... and /etc/guix/machines.scm.
         #$(if (null? (guix-configuration-build-machines config))
@@ -2462,6 +2466,8 @@ guix-daemon have the right ownership."))
                     (default '()))
   (substitute-urls guix-extension-substitute-urls ;list of strings
                     (default '()))
+  (channels        guix-extension-channels        ;list of channels
+                   (default '()))
   (build-machines  guix-extension-build-machines  ;list of gexps
                    (default '()))
   (chroot-directories guix-extension-chroot-directories ;list of file-like/strings
@@ -2473,6 +2479,8 @@ guix-daemon have the right ownership."))
                             (guix-extension-authorized-keys b)))
    (substitute-urls (append (guix-extension-substitute-urls a)
                             (guix-extension-substitute-urls b)))
+   (channels (append (guix-extension-channels a)
+                     (guix-extension-channels b)))
    (build-machines (append (guix-extension-build-machines a)
                            (guix-extension-build-machines b)))
    (chroot-directories (append (guix-extension-chroot-directories a)
@@ -2498,6 +2506,17 @@ guix-daemon have the right ownership."))
                                        (guix-configuration-authorized-keys config)))
               (substitute-urls (append (guix-extension-substitute-urls extension)
                                        (guix-configuration-substitute-urls config)))
+              (channels
+               (let ((combined
+                      (append (guix-extension-channels extension)
+                              (guix-configuration-channels config))))
+                 (cond
+                  ((null? combined)
+                   '())
+                  ((find guix-channel? combined)
+                   combined)
+                  (else
+                   (cons %default-guix-channel combined)))))
               (build-machines
                (and (or (guix-configuration-build-machines config)
                         (pair? (guix-extension-build-machines extension)))

@@ -21809,7 +21809,7 @@ might want to turn it off for instance in a virtual machine that does
 not need it and where the extra boot time is a problem.
 
 @anchor{guix-configuration-channels}
-@item @code{channels} (default: @code{#f})
+@item @code{channels} (default: @code{'()})
 List of channels to be specified in @file{/etc/guix/channels.scm}, which
 is what @command{guix pull} uses by default (@pxref{Invoking guix
 pull}).
@@ -21919,6 +21919,10 @@ A list of file-like objects where each element contains a public key.
 
 @item @code{substitute-urls} (default: @code{'()})
 A list of strings where each element is a substitute URL.
+
+@item @code{channels} (default: @code{'()})
+List of channels to be specified in @file{/etc/guix/channels.scm}
+(@pxref{Channels}).
 
 @item @code{build-machines} (default: @code{'()})
 A list of gexps that evaluate to @code{build-machine} records or to a list of
