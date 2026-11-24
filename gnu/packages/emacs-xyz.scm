@@ -37154,6 +37154,43 @@ stories.  The default feed is top stories, which corresponds to the Hacker
 News homepage.")
     (license license:gpl3)))
 
+(define-public emacs-hackernews-modern
+  ;; No tag upstream.
+  (let ((commit "97b64f3ba1d3cce961c44b9fcc2c90ef2e7cb9ed")) ;version bump
+    (package
+      (name "emacs-hackernews-modern")
+      (version "1.4.1")
+      (source
+       (origin
+         (method git-fetch)
+         (uri (git-reference
+                (url "https://git.andros.dev/andros/hackernews-modern-el")
+                (commit commit)))
+         (file-name (git-file-name name version))
+         (sha256
+          (base32
+           "15r8d3a3ch8759cy9wbrahh38h9g64nbbb5nmjh3f9gz241gcxn3"))))
+      (build-system emacs-build-system)
+      (arguments (list #:tests? #f))      ; no tests
+      (propagated-inputs
+       (list emacs-async-http-queue emacs-visual-fill-column))
+      (home-page "https://git.andros.dev/andros/hackernews-modern-el")
+      (synopsis "Hacker News modern Emacs client")
+      (description "The @command{hackernews-modern} package is able to fetch
+stories from `@url{https://news.ycombinator.com/, Hacker News}.  It provides:
+@itemize
+@item Six story feeds: top, new, best, ask, show and job
+@item Threaded comments with indentation, collapsible threads and keyboard
+navigation
+@item Facilities to comment on stories, reply to comments, and edit or delete
+comments and stories
+@item Upvoting stories and comments, removal of votes
+@item Submission of links and questions from Emacs
+@item Asynchronous, non-blocking requests
+@item Content centered at a configurable width
+@end itemize")
+      (license license:gpl3+))))
+
 (define-public emacs-lobsters
   (package
     (name "emacs-lobsters")
