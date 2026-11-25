@@ -9223,12 +9223,33 @@ monsters in a quest to find the mystifyingly fabulous Orb of Zot.")
                           #$(this-package-input "font-dejavu")
                           "/share/fonts/truetype/DejaVuSansMono.ttf")
            "TILES=y"
+           ;; Users can provide their own sounds by setting 'sound_file_path'
+           ;; in their configuration file.
+           "SOUND=y"
            ;; Rename the executable to allow parallel installation with crawl.
            "GAME=crawl-tiles"
-           #$flags))))
+           #$flags))
+       ((#:phases phases)
+        #~(modify-phases #$phases
+            (add-after 'unpack 'fix-hardcoded-paths
+              (lambda* (#:key inputs #:allow-other-keys)
+                (substitute* "crawl-ref/source/sound.h"
+                  (("/usr/bin/play")
+                   (search-input-file inputs "/bin/play")))))
+            (add-after 'install 'install-desktop-file
+              (lambda* (#:key make-flags #:allow-other-keys)
+                (apply invoke "make" "-C" "crawl-ref/source"
+                       "install-xdg-data" make-flags)))))))
     (inputs
      (modify-inputs inputs
-       (prepend font-dejavu freetype glu libpng sdl2 sdl2-image sdl2-mixer)))
+       (prepend font-dejavu
+                freetype
+                glu
+                libpng
+                sdl2
+                sdl2-image
+                sdl2-mixer
+                sox)))
     (native-inputs
      (modify-inputs native-inputs
        (prepend pngcrush which)))
