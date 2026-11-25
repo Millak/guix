@@ -45024,10 +45024,10 @@ service, and connect it with Emacs via inter-process communication.")
       (license license:gpl3+))))
 
 (define-public emacs-telega
-  (let ((commit "20a2f0762743a1dc6effd767b9caaec7e4dff69c"))
+  (let ((commit "5c958f8361edfcd72c19a12ebef298dd8209374c"))
     (package
       (name "emacs-telega")
-      (version "0.8.680")               ; see telega-version in telega.el
+      (version "0.8.700")               ; see telega-version in telega.el
       (source
        (origin
          (method git-fetch)
@@ -45035,7 +45035,7 @@ service, and connect it with Emacs via inter-process communication.")
                (url "https://github.com/zevlg/telega.el")
                (commit commit)))
          (sha256
-          (base32 "1jnkwv25rzl445ssrk289vi0qnb3wf76gwwsgrkb3zix98q01l8v"))
+          (base32 "13gm7p53ds23qrkl9zdljk4hfhlzz4r5ask4d0fk9d4kl11vwqcz"))
          (file-name (git-file-name "emacs-telega" version))
          (patches
           (search-patches "emacs-telega-test-env.patch"))))
