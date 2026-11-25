@@ -490,10 +490,10 @@ and not propagated to upstream.")
      "1rl3zk7jpfcab4i25fibsfmxxic1p495lja0r2jpa7jccagzffba"))))
 
 (define-public tdlib
-  (let ((commit "c15d3f5a5de6e3ba5839822c451152e5e18bb700"))
+  (let ((commit "23383aef218a3123f02b744bfa91bde21056a814"))
     (package
       (name "tdlib")
-      (version "1.8.68")
+      (version "1.8.70")
       (source
        (origin
          (method git-fetch)
@@ -501,7 +501,7 @@ and not propagated to upstream.")
                (url "https://github.com/tdlib/td")
                (commit commit)))
          (sha256
-          (base32 "1i5hkzzdihw965xbyyldd023hsgcf2g0asqpjygwx85lr1wi6wis"))
+          (base32 "0vn6pyy2ivg73zzzxxy0cwchr3jwjhgbywrmxy7wgiy1i7s78173"))
          (file-name (git-file-name name version))))
       (build-system cmake-build-system)
       (arguments
