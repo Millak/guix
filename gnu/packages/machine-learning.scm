@@ -4899,7 +4899,7 @@ engine.  Features include:
 (define-public koboldcpp
   (package
     (name "koboldcpp")
-    (version "1.124")
+    (version "1.125.1")
     (source
      (origin
        (method git-fetch)
@@ -4912,9 +4912,12 @@ engine.  Features include:
             (use-modules (guix build utils)
                          (ice-9 ftw)
                          (srfi srfi-26))
+            ;; Delete pre built binaries.
+            (for-each delete-file-recursively
+                      (list "kcpp_src/bin" "kcpp_src/lib"))
             (for-each delete-file (find-files "." "\\.(dll|exe|bat)$"))))
        (sha256
-        (base32 "0z14yfn7k8m9m1s7r5m5pjlq024n70nic8i9lshpgxl3gpvzwjky"))))
+        (base32 "1y701a95wc4kaldxjgvwvdn1hnn7i47ws0ffk3d0aaxvgdczsv9l"))))
     (build-system gnu-build-system)
     (arguments
      (list
@@ -4922,34 +4925,26 @@ engine.  Features include:
       #:imported-modules %pyproject-build-system-modules
       #:modules '((guix build gnu-build-system)
                   ((guix build pyproject-build-system) #:prefix python:)
-                  (guix build utils))
+                  (guix build utils)
+                  (srfi srfi-26))
       #:make-flags
       #~(list (string-append "CC=" #$(cc-for-target))
+              (string-append "PREFIX=" #$output)
               "LLAMA_VULKAN=1"
               "LLAMA_PORTABLE=1"
-              "LLAMA_USE_BUNDLED_GLSLC=0")    ;; TODO: add CLBLAS
+              "LLAMA_USE_BUNDLED_GLSLC=0")
       #:phases
-        #~(modify-phases %standard-phases
-            (delete 'configure)
-            (replace 'install
-              (lambda _
-                (for-each
-                 (lambda (f)
-                   (install-file f (string-append #$output "/bin")))
-                 (append (list "koboldcpp.py"
-                               "vulkan-shaders-gen"
-                               "vulkan-shaders-gen-noext")
-                         ;; koboldcpp.py expects .so's
-                         ;; to be in the same directory
-                         (find-files "." "\\.so$")))))
-            (add-after 'install 'python-wrap
-              (lambda* (#:key inputs outputs #:allow-other-keys)
-                ;; Upstream removed the executable flag.
-                (chmod (search-input-file outputs "bin/koboldcpp.py") #o744)
-                (wrap-program (search-input-file outputs "bin/koboldcpp.py")
-                  `("GUIX_PYTHONPATH" =
-                    (,(getenv "GUIX_PYTHONPATH")
-                   ,(python:site-packages inputs outputs)))))))))
+      #~(modify-phases %standard-phases
+          (delete 'configure)
+          (add-after 'install 'python-wrap
+            (lambda* (#:key inputs outputs #:allow-other-keys)
+              (for-each
+               (cut wrap-program <>
+                    `("GUIX_PYTHONPATH" =
+                      (,(getenv "GUIX_PYTHONPATH")
+                       ,(python:site-packages inputs outputs))))
+               (filter executable-file?
+                       (find-files (string-append #$output "/bin")))))))))
     (inputs
      (list bash-minimal
            psutils
@@ -4959,11 +4954,11 @@ engine.  Features include:
            spirv-headers
            spirv-tools
            vulkan-headers
-           vulkan-loader)) ;TODO: add OpenCL
+           vulkan-loader))
     (native-inputs
      (list shaderc))
     (properties '((tunable? . #t)))
-    (home-page "https://github.com/lostruins/koboldcpp")
+    (home-page "https://koboldcpp.net")
     (synopsis "AI text-generation software for GGML and GGUF models")
     (description "KoboldCpp is an easy-to-use AI text-generation software for
 GGML and GGUF models, builds off llama.cpp and adds many additional features:
