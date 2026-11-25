@@ -1929,6 +1929,13 @@ them over HTTP for other modules to reference when serving web pages.")))
     (description "This module adds an API for sending and receiving XMPP
 stanzas.")))
 
+(define-public prosody-s2s-keepalive
+  (package
+    (inherit (prosody-module "mod_s2s_keepalive"))
+    (synopsis "XEP-0199: XMPP Ping")
+    (description "This module periodically sends XEP-0199 ping requests to
+remote servers to keep your connection alive.")))
+
 (define-public prosody-smacks
   (package
     (inherit (prosody-module "mod_smacks"))
