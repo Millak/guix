@@ -5047,6 +5047,30 @@ matching and globbing with support for \"doublestar\" patterns.")
 quantiles over an unbounded data stream within low memory and CPU bounds.")
     (license license:bsd-2)))
 
+(define-public go-github-com-bobusumisu-aho-corasick
+  (package
+    (name "go-github-com-bobusumisu-aho-corasick")
+    (version "1.0.3")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/BobuSumisu/aho-corasick")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0qzjzk6f04snhjw0150y0dvqp3hr21c7wijdff02yymyadkb6iw4"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:import-path "github.com/BobuSumisu/aho-corasick"))
+    (home-page "https://github.com/BobuSumisu/aho-corasick")
+    (synopsis "Aho-Corasick string-searching algorithm in Go")
+    (description "Implementation of the
+@code{https://en.wikipedia.org/wiki/Aho-Corasick_algorithm, Aho-Corasick}
+string-search algorithm in Go.")
+    (license license:expat)))
+
 (define-public go-github-com-bodgit-plumbing
   (package
     (name "go-github-com-bodgit-plumbing")
