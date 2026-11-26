@@ -1,0 +1,45 @@
+From 6cca68e194541b2cdcfa752294259367be3a0d99 Mon Sep 17 00:00:00 2001
+From: Olivia Lee <olivia@computer.surgery>
+Date: Wed, 25 Nov 2026 20:01:19 -0800
+Subject: [PATCH] load static connection profiles from
+ /etc/static-system-connections
+
+This is a bit of a weird choice. The normal location at
+$PREFIX/lib/system-connections isn't very useful for us if we want to
+configure declarative connections in a guix service, because it's part
+of the package store path, and so we wouldn't be able to add any configs
+without rebuilding network-manager. The next choice would be something
+like /run/current-system/etc/system-connections. However, we can't do
+that either because network-manager rejects keyfiles that are accessible
+by non-root users, so they can't be in the store.
+
+The main alternative to this design would be to ignore
+NM_KEYFILE_PATH_NAME_LIB and put the declarative connections in
+/run/NetworkManager/system-connections. This is what the
+networking.networkmanager.ensureProfiles option in nixos does. That
+approach has the disadvantage that the files must be recreated every
+boot, and because networkmanager creates and modifies files in
+/run/NetworkManager/system-connections at runtime, we can't clear out
+old declarative connections by wiping the directory at activation time.
+As a result, removing declarative connections in nixos only takes effect
+after a reboot.
+---
+ src/libnm-core-intern/nm-keyfile-internal.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/libnm-core-intern/nm-keyfile-internal.h b/src/libnm-core-intern/nm-keyfile-internal.h
+index 7419cc4291..b64846c219 100644
+--- a/src/libnm-core-intern/nm-keyfile-internal.h
++++ b/src/libnm-core-intern/nm-keyfile-internal.h
+@@ -107,7 +107,7 @@ gboolean _nm_keyfile_has_values(GKeyFile *keyfile);
+ #define NM_KEYFILE_KEY_NMMETA_SHADOWED_STORAGE "shadowed-storage"
+ #define NM_KEYFILE_KEY_NMMETA_SHADOWED_OWNED   "shadowed-owned"
+ 
+-#define NM_KEYFILE_PATH_NAME_LIB         NMLIBDIR "/system-connections"
++#define NM_KEYFILE_PATH_NAME_LIB         NMCONFDIR "/static-system-connections"
+ #define NM_KEYFILE_PATH_NAME_ETC_DEFAULT NMCONFDIR "/system-connections"
+ #define NM_KEYFILE_PATH_NAME_RUN         NMRUNDIR "/system-connections"
+ 
+-- 
+2.55.0
+

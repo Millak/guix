@@ -8508,7 +8508,8 @@ support for Microsoft 365 and Office 365 accounts via OAuth 2.0.")
               (file-name (git-file-name name version))
               (patches (search-patches
                         "network-manager-plugin-ownership.patch"
-                        "network-manager-plugin-path.patch"))
+                        "network-manager-plugin-path.patch"
+                        "network-manager-static-connections-path.patch"))
               (sha256
                (base32
                 "0dph39qb6c9gjg7yzl6bbfkndcz2lvvcssfq570r1kmw4xw8mf60"))))
