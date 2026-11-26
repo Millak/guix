@@ -824,9 +824,11 @@ compiler for the D programming language.")
     (build-system gnu-build-system)     ; not really, uses a custom build script
     (arguments
      (list
-      #:modules
-      `(,@%default-gnu-modules
-        (srfi srfi-26))
+      #:imported-modules (append %copy-build-system-modules
+                                 %default-gnu-imported-modules)
+      #:modules '((guix build gnu-build-system)
+                  ((guix build copy-build-system) #:prefix copy:)
+                  (guix build utils))
       #:phases
       #~(modify-phases %standard-phases
           (add-after 'unpack 'patch-tests
@@ -877,21 +879,19 @@ compiler for the D programming language.")
               (when tests?
                 (invoke "sh" "./test/run-unittest.sh"))))
           (replace 'install
-            (lambda* (#:key outputs #:allow-other-keys)
-              (let* ((out (assoc-ref outputs "out"))
-                     (bin (string-append out "/bin"))
-                     (man1 (string-append out "/share/man/man1"))
-                     (bash-comp (string-append out "/etc/bash_completion.d"))
-                     (fish-comp (string-append
-                                 out "/share/fish/vendor_completions.d"))
-                     (zsh-comp (string-append out "/share/zsh/site-functions")))
-                (install-file "bin/dub" bin)
-                (with-directory-excursion "scripts/man"
-                  (for-each (cut install-file <> man1)
-                            (find-files "." "\\.1$")))
-                (install-file "scripts/bash-completion/dub.bash" bash-comp)
-                (install-file "scripts/fish-completion/dub.fish" fish-comp)
-                (install-file "scripts/zsh-completion/_dub" zsh-comp))))
+            (lambda args
+              (apply (assoc-ref copy:%standard-phases 'install)
+                     #:install-plan
+                     '(("bin/dub" "bin/")
+                       ("scripts/bash-completion/dub.bash"
+                        "share/bash-completion/completions/dub")
+                       ("scripts/fish-completion/dub.fish"
+                        "share/fish/vendor_completions.d/")
+                       ("scripts/zsh-completion/_dub"
+                        "share/zsh/site-functions/")
+                       ("scripts/man" "share/man/man1/"
+                        #:include-regexp ("\\.1$")))
+                     args)))
           #$@(if (this-package-native-input "ldc")
                  #~((add-after 'install 'remove-d-include-references
                       #$(remove-d-include-references-phase
