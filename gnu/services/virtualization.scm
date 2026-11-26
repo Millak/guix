@@ -94,6 +94,7 @@
             hurd-vm-configuration-id
             hurd-vm-configuration-net-options
             hurd-vm-configuration-secrets
+            hurd-vm-configuration-auto-start?
 
             hurd-vm-disk-image
             hurd-vm-port
@@ -1893,7 +1894,9 @@ preventing password-based authentication as 'root'."
   (offloading? hurd-vm-configuration-offloading?        ;Boolean
                (default #t))
   (secret-root hurd-vm-configuration-secret-root        ;string
-               (default "/etc/childhurd")))
+               (default "/etc/childhurd"))
+  (auto-start? hurd-vm-configuration-auto-start?        ;Boolean
+               (default #t)))
 
 (define (hurd-vm-disk-image config)
   "Return a disk-image for the Hurd according to CONFIG.  The secret-service
@@ -1950,6 +1953,7 @@ is added to the OS specified in CONFIG."
         (options     (hurd-vm-configuration-options config))
         (id          (hurd-vm-configuration-id config))
         (net-options (hurd-vm-configuration-net-options config))
+        (auto-start? (hurd-vm-configuration-auto-start? config))
         (provisions  '(hurd-vm childhurd)))
 
     (define vm-command
@@ -2022,7 +2026,8 @@ is added to the OS specified in CONFIG."
       (modules `((gnu build secret-service)
                  (guix build utils)
                  ,@%default-modules))
-      (stop  #~(make-kill-destructor))))))
+      (stop  #~(make-kill-destructor))
+      (auto-start? auto-start?)))))
 
 (define %hurd-vm-accounts
   (list (user-group (name "childhurd") (system? #t))

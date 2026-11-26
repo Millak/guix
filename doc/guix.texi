@@ -44132,6 +44132,9 @@ with the following non-volatile secrets, unless they already exist:
 /etc/childhurd/etc/ssh/ssh_host_ecdsa_key.pub
 @end example
 
+@item @code{auto-start?} (default: @code{#t})
+Whether or not to start the childhurd when the system boots.
+
 @end table
 @end deftp
 
