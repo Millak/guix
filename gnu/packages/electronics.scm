@@ -11,7 +11,7 @@
 ;;; Copyright © 2025-2026 Sharlatan Hellseher <sharlatanus@gmail.com>
 ;;; Copyright © 2022 Konstantinos Agiannis <agiannis.kon@gmail.com>
 ;;; Copyright © 2015-2025 Ricardo Wurmus <rekado@elephly.net>
-;;; Copyright © 2022, 2024, 2025 Artyom V. Poptsov <poptsov.artyom@gmail.com>
+;;; Copyright © 2022, 2024-2026 Artyom V. Poptsov <poptsov.artyom@gmail.com>
 ;;; Copyright © 2016, 2018 Danny Milosavljevic <dannym@scratchpost.org>
 ;;; Copyright © 2019 Amin Bandali <bandali@gnu.org>
 ;;; Copyright © 2020-2025 Vinicius Monego <monego@posteo.net>
@@ -5486,6 +5486,65 @@ and coverage-analysis points.  It outputs single or multi-threaded
        (file-name (git-file-name name version))
        (sha256
         (base32 "1zcjzxgcm38sc70ciyh2zkpvyiw5dmczfx60nlmzg5qsp5sah5yz"))))))
+
+(define-public vsrtl
+  ;; No tags.
+  (let ((commit "8497dd14fe80e57efcff4c424a9a3b6363d93eb7")
+        (revision "0"))
+    (package
+      (name "vsrtl")
+      (version (git-version "0.0.0" revision commit))
+      (source
+       (origin
+         (method git-fetch)
+         (uri (git-reference
+               (url "https://github.com/mortbopet/VSRTL")
+               (commit commit)))
+         (file-name (git-file-name name version))
+         (sha256
+          (base32 "1bnfq9babzh15sbn938ssxi0mxyaqnnlriqy4y599xw206ww6hns"))))
+      (build-system qt-build-system)
+      (arguments
+       (list
+        #:tests? #f ;No target
+        #:qtbase qtbase
+        #:configure-flags
+        #~(list (string-append "-DCMAKE_CXX_FLAGS=-I"
+                               #$(this-package-native-input "cereal")
+                               "/include/cereal/"
+                               " -I"
+                               #$(this-package-native-input "signals")
+                               " -I"
+                               #$(this-package-native-input "magic-enum")
+                               "/include/"))
+        #:phases
+        #~(modify-phases %standard-phases
+            (add-after 'unpack 'unbundle-external-dependencies
+              (lambda _
+                (substitute* "CMakeLists.txt"
+                  (("FetchContent_MakeAvailable\\(cereal\\)") "")
+                  (("FetchContent_MakeAvailable\\(magic-enum\\)")
+                   "find_package(magic_enum REQUIRED)")
+                  (("FetchContent_Populate\\(signals\\)") ""))
+                (substitute* "src/graphics/CMakeLists.txt"
+                  (("cereal") ""))
+                (substitute* "CMakeLists.txt"
+                  ;; Honor the Guix-provided flags.
+                  (("set\\(CMAKE_CXX_FLAGS \"")
+                   "set(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} "))
+                (substitute* "include/VSRTL/interface/vsrtl_binutils.h"
+                  (("magic_enum/magic_enum\\.hpp") "magic_enum.hpp"))))
+            (replace 'install
+              (lambda _
+                (install-file "VSRTL" (string-append #$output "/bin/")))))))
+      (native-inputs (list cereal magic-enum perl signals))
+      (home-page "https://github.com/mortbopet/VSRTL/")
+      (synopsis
+       "@acronym{VSRTL, Visual Simulation of Register Transfer Logic}")
+      (description
+       "@acronym{VSRTL, Visual Simulation of Register Transfer Logic} is a
+framework for describing, visualizing and simulating digital circuits.")
+      (license license:expat))))
 
 (define-public xoscope
   (let ((revision "0.0.0")
