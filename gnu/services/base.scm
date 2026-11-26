@@ -24,6 +24,7 @@
 ;;; Copyright © 2024 Zheng Junjie <873216071@qq.com>
 ;;; Copyright © 2024 Andreas Enge <andreas@enge.fr>
 ;;; Copyright © 2026 Sughosha <sughosha@disroot.org>
+;;; Copyright © 2026 Stampede <stampede@tutamail.com>
 ;;;
 ;;; This file is part of GNU Guix.
 ;;;
@@ -96,6 +97,7 @@
   #:use-module ((gnu packages nwg-shell) #:select (nwg-hello))
   #:use-module (gnu packages terminals)
   #:use-module ((gnu packages window-management) #:select (sway))
+  #:use-module ((gnu packages display-managers) #:select (noctalia-greeter))
   #:use-module ((gnu build file-systems)
                 #:select (mount-flags->bit-mask
                           swap-space->flags-bit-mask))
@@ -327,6 +329,7 @@
             greetd-nwg-hello-sway-session-nwg-hello
             greetd-nwg-hello-sway-session-nwg-hello-config
             greetd-nwg-hello-sway-session-nwg-hello-style
+            greetd-noctalia-greeter-session
 
             %base-services))
 
@@ -4326,6 +4329,36 @@ greeter.")
      (make-greetd-sway-greeter-command
       sway
       (make-greetd-nwg-hello-sway-session-sway-config session)))))
+
+;; Noctalia Greeter
+(define-configuration/no-serialization greetd-noctalia-greeter-session
+  (package
+    (file-like noctalia-greeter)
+    "The @code{noctalia-greeter} package to use.")
+  (environment-variables
+   (list-of-strings '())
+   "List of environment variables to pass to the greeter.")
+  (extra-args
+   (list-of-strings '())
+   "List of extra arguments to pass to @code{noctalia-greeter-session}
+command.  For example, @code{'(\"--user\" \"alice\" \"--sesssion\" \"niri\")}.
+See @url{https://docs.noctalia.dev/greeter/configuration/} for more
+information."))
+
+(define-gexp-compiler (greetd-noctalia-greeter-session-compiler
+                       (session <greetd-noctalia-greeter-session>)
+                       system target)
+  (let ((command (file-append (greetd-noctalia-greeter-session-package session)
+                              "/bin/noctalia-greeter-session"))
+        (extra-args (greetd-noctalia-greeter-session-extra-args session))
+        (env (greetd-noctalia-greeter-session-environment-variables session)))
+
+    (lower-object
+     (program-file
+      "noctalia-greeter-wrapper"
+      #~(begin
+          (for-each putenv '#$env)
+          (execl #$command #$command "--" #$@extra-args))))))
 
 (define-record-type* <greetd-terminal-configuration>
   greetd-terminal-configuration make-greetd-terminal-configuration
