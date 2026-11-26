@@ -474,6 +474,14 @@ spell-checking library.")
                          #:home-page "https://cgit.freedesktop.org/libreoffice/dictionaries/tree/pt_PT"
                          #:license (list license:gpl2+))))
 
+(define-public hunspell-dict-nl-nl
+  (let ((synopsis identity))
+    (hunspell-dictionary "nl_NL" "Dutch (The Netherlands)"
+                         #:synopsis (synopsis "Hunspell dictionary for Dutch (The Netherlands)")
+                         #:home-page "https://github.com/OpenTaal/opentaal-hunspell"
+                         ;; Either license may be used.
+                         #:license (list license:bsd-3 license:cc-by3.0))))
+
 ;;;
 ;;; Hunspell packages made from the Aspell word lists.
 ;;;
