@@ -21793,6 +21793,29 @@ It stores colors in RGB and provides methods for converting these to various
 color spaces.")
     (license license:expat)))
 
+(define-public go-github-com-lucasjones-reggen
+  (package
+    (name "go-github-com-lucasjones-reggen")
+    (version "0.0.0-20200904144131-37ba4fa293bb")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/lucasjones/reggen")
+             (commit (go-version->git-ref version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0r66s2qsmgas8ij0yibz63v3rjn7sivgqadpldzaknzjl8nj4pdr"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:import-path "github.com/lucasjones/reggen"))
+    (home-page "https://github.com/lucasjones/reggen")
+    (synopsis "Go package to generate text from regex definitions")
+    (description
+     "Package @code{reggen} generates text based on regex definitions.")
+    (license license:expat)))
+
 (define-public go-github-com-lufia-iostat
   (package
     (name "go-github-com-lufia-iostat")
