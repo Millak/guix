@@ -24,6 +24,7 @@
 ;;; Copyright © 2025 dan <i@dan.games>
 ;;; Copyright © 2026 Noé Lopez <noelopez@free.fr>
 ;;; Copyright © 2026 Herman Rimm <herman@rimm.ee>
+;;; Copyright © 2026 Stampede <stampede@tutamail.com>
 ;;;
 ;;; This file is part of GNU Guix.
 ;;;
@@ -47,7 +48,9 @@
 ;;; Code:
 
 (define-module (gnu services desktop)
-  #:use-module ((gnu home services utils) #:select (object->camel-case-string))
+  #:use-module ((gnu home services utils)
+                #:select (object->camel-case-string
+                          object->snake-case-string))
   #:use-module (gnu services)
   #:use-module (gnu services shepherd)
   #:use-module (gnu services base)
@@ -71,6 +74,7 @@
   #:use-module (gnu packages admin)
   #:use-module (gnu packages bash)
   #:use-module (gnu packages cups)
+  #:use-module (gnu packages display-managers)
   #:use-module (gnu packages dns)
   #:use-module (gnu packages freedesktop)
   #:use-module (gnu packages gnome)
@@ -255,6 +259,10 @@
 
             seatd-configuration
             seatd-service-type
+
+            noctalia-greeter-configuration
+            noctalia-greeter-cursor-configuration
+            noctalia-greeter-service-type
 
             %desktop-services))
 
@@ -2660,6 +2668,157 @@ hardware files."
           (service-extension profile-service-type
                              (compose list
                                       plasma-package))))))
+
+
+;;;
+;;; Noctalia-greeter service.
+;;;
+
+;; Helpers
+(define (toml-field-name field-name)
+  (object->snake-case-string field-name))
+
+(define (noctalia-greeter-serialize-field field-name val)
+  (let* ((field-name-mapping '((package . path)))
+         (field-name* (or (assq-ref field-name-mapping field-name)
+                          field-name)))
+    #~(format #f "~a = ~s~%" #$(toml-field-name field-name*) #$val)))
+
+(define (noctalia-greeter-serialize-string field-name val)
+  (noctalia-greeter-serialize-field field-name val))
+(define (noctalia-greeter-serialize-integer field-name val)
+  (noctalia-greeter-serialize-field field-name val))
+(define (noctalia-greeter-serialize-file-like field-name val)
+  (noctalia-greeter-serialize-field field-name val))
+
+(define-maybe string (prefix noctalia-greeter-))
+(define-maybe integer (prefix noctalia-greeter-))
+(define-maybe file-like (prefix noctalia-greeter-))
+
+
+;; The [cursor] section of the Noctalia greeter toml config
+(define-configuration noctalia-greeter-cursor-configuration
+  (package
+    maybe-file-like
+    "Package providing the cursor theme.")
+  (theme
+   maybe-string
+   "Name of the cursor theme to use.")
+  (size
+   maybe-integer
+   "Cursor size in pixels.")
+  (prefix noctalia-greeter-))
+
+(define (serialize-noctalia-greeter-cursor-configuration _ fields)
+  #~(string-append
+     "[cursor]\n"
+     #$(serialize-configuration
+        fields
+        noctalia-greeter-cursor-configuration-fields)
+     "\n"))
+
+(define-maybe noctalia-greeter-cursor-configuration)
+
+;; Noctalia greeter service configuration
+(define-configuration noctalia-greeter-configuration
+  (package
+    (file-like noctalia-greeter)
+    "The Noctalia Greeter package to use."
+    (serializer empty-serializer))
+  (passwordless-sync-users
+   (list-of-strings '())
+   "List of users allowed to sync theme with noctalia-greeter without needing
+to input their password for authentication.  The @code{polkit-service-type} is
+required for this to work."
+   (serializer empty-serializer))
+  (cursor
+   maybe-noctalia-greeter-cursor-configuration
+   "The @code{[cursor]} section of the @file{greeter.toml} configuration file.
+Its value is a @code{noctalia-greeter-cursor-configuration} object."
+   (serializer serialize-maybe-noctalia-greeter-cursor-configuration))
+  (config-files
+   (text-config '())
+   "List of Noctalia Greeter TOML configuration files (file-like objects) to
+append to the @file{greeter.toml} configuration file.  See
+@uref{https://docs.noctalia.dev/greeter/configuration/}."))
+
+;; noctalia-greeter activation-service-type extension
+(define (noctalia-greeter-config-file config)
+  "Return a noctalia-greeter configuration file"
+  (mixed-text-file "greeter.toml"
+                   (serialize-configuration
+                    config
+                    noctalia-greeter-configuration-fields)))
+
+(define (noctalia-greeter-activation config)
+  "Set up the @file{/var/lib/noctalia-greeter} directory, and populate
+it with the @file{greeter.toml} config file."
+  #~(begin
+      (use-modules (guix build utils))
+
+      (let* ((dir "/var/lib/noctalia-greeter")
+             (target (string-append dir "/greeter.toml"))
+             (user (getpw "greeter")))
+
+        (mkdir-p dir)
+        (chown dir (passwd:uid user) (passwd:gid user))
+        (chmod dir #o750)
+
+        (false-if-exception (delete-file target))
+        (symlink #$(noctalia-greeter-config-file config) target))))
+
+;; noctalia-greeter polkit-service-type extension
+(define (noctalia-greeter-sync-rules users pkg)
+  "Return the polkit rule file for Noctalia Greeter passwordless sync"
+  (mixed-text-file
+   ;; Adapted from upstream repo's nixos module.
+   "49-noctalia-greeter-sync.rules"
+   "polkit.addRule(function(action, subject) {
+  var allowedUsers = ["
+   (string-join (map object->string users) ", ")
+   "];
+  if (action.id == 'org.noctalia.greeter.sync-appearance' &&
+      action.lookup('program') == '"
+   (file-append pkg "/bin/noctalia-greeter-apply-appearance")
+   "' &&
+      action.lookup('user') == 'root' &&
+      subject.local && subject.active &&
+      allowedUsers.indexOf(subject.user) >= 0) {
+    return polkit.Result.YES;
+  }
+});
+"))
+
+(define (noctalia-greeter-polkit config)
+  "Return a list of file-like objects to append to polkit-service-type"
+  (let ((pkg (noctalia-greeter-configuration-package config))
+        (users (noctalia-greeter-configuration-passwordless-sync-users config)))
+    (if (null? users)
+        (list pkg)
+        (list pkg (file-union
+                   "noctalia-greeter-sync-rules"
+                   `(("share/polkit-1/rules.d/49-noctalia-greeter-sync.rules"
+                      ,(noctalia-greeter-sync-rules users pkg))))))))
+
+;; Final service
+(define noctalia-greeter-service-type
+  (service-type
+   (name 'noctalia-greeter)
+   (description
+    "This service adds the @code{noctalia-greeter} package to the system
+profile, and sets up the @file{/var/lib/noctalia-greeter} directory to allow
+for syncing theme with Noctalia.  It also adds a Polkit rule to allow for
+passwordless syncing of Noctalia theme, and manages the @file{greeter.toml}
+configuration file.")
+   (extensions
+    (list
+     (service-extension profile-service-type
+                        (compose list noctalia-greeter-configuration-package))
+     (service-extension activation-service-type
+                        noctalia-greeter-activation)
+     (service-extension polkit-service-type
+                        noctalia-greeter-polkit)))
+   (default-value (noctalia-greeter-configuration))))
 
 
 ;;;

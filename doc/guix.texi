@@ -29400,6 +29400,78 @@ Package object for RTKit.
 @end table
 @end deftp
 
+@defvar noctalia-greeter-service-type
+This is the type of the service that adds the
+@uref{https://noctalia.dev/greeter, Noctalia Greeter}.  Its value is a
+@code{noctalia-greeter-configuration} object (see below).
+
+This service adds the @code{noctalia-greeter} package to the system profile,
+and sets up the @file{/var/lib/noctalia-greeter} directory to allow for syncing
+theme with Noctalia.  It also adds a Polkit rule to allow for passwordless
+syncing of Noctalia theme, and manages the @file{greeter.toml} configuration
+file.
+
+@end defvar
+
+@deftp {Data Type} noctalia-greeter-configuration
+Configuration record for @code{noctalia-greeter-service-type}. Example:
+
+@lisp
+(service noctalia-greeter-service-type
+         (noctalia-greeter-configuration
+          (cursor (noctalia-greeter-cursor-configuration
+                   (package bibata-cursor-theme)
+                   (theme "Bibata-Modern-Ice")
+                   (size 24)))
+          (passwordless-sync-users '("alice"))
+          ;; Given that the greeter.toml file is in a directory called
+          ;; "files" next to your system configuration file:
+          (config-files (list (local-file "./files/greeter.toml")))))
+@end lisp
+
+@table @asis
+@item @code{package} (default: @code{noctalia-greeter}) (type: file-like)
+The Noctalia Greeter package to use.
+
+@table @asis
+@item @code{passwordless-sync-users} (default: @code{'()}) (type: list-of-strings)
+List of users allowed to sync theme with noctalia-greeter without needing
+to input their password for authentication.  The @code{polkit-service-type} is
+required for this to work.
+
+@table @asis
+@item @code{cursor} (type: noctalia-greeter-cursor-configuration)
+The @code{[cursor]} section of the @file{greeter.toml} configuration file.
+Its value is a @code{noctalia-greeter-cursor-configuration} object (see below).
+
+@table @asis
+@item @code{config-files} (default: @code{'()}) (type: text-config)
+List of Noctalia Greeter TOML configuration files (file-like objects) to
+append to the @file{greeter.toml} configuration file.  See
+@uref{https://docs.noctalia.dev/greeter/configuration/}.
+
+@end table
+@end deftp
+
+@deftp {Data Type} noctalia-greeter-cursor-configuration
+Configuration record for the @code{[cursor]} section of the Noctalia Greeter
+configuration.
+
+@table @asis
+@item @code{package} (type: file-like)
+Package providing the cursor theme.
+
+@table @asis
+@item @code{theme} (type: string)
+Name of the cursor theme to use.
+
+@table @asis
+@item @code{size} (type: integer)
+Cursor size in pixels.
+
+@end table
+@end deftp
+
 @node Sound Services
 @subsection Sound Services
 
