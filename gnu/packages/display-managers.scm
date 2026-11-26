@@ -15,6 +15,7 @@
 ;;; Copyright © 2022-2023, 2026 Maxim Cournoyer <maxim@guixotic.coop>
 ;;; Copyright © 2024 Janneke Nieuwenhuizen <janneke@gnu.org>
 ;;; Copyright © 2026 Anderson Torres <anderson.torres.8519@gmail.com>
+;;; Copyright © 2026 Stampede <stampede@tutamail.com>
 ;;;
 ;;; This file is part of GNU Guix.
 ;;;
@@ -44,6 +45,7 @@
   #:use-module (guix build-system gnu)
   #:use-module (guix build-system glib-or-gtk)
   #:use-module (guix build-system trivial)
+  #:use-module (guix build-system meson)
   #:use-module (guix packages)
   #:use-module (guix utils)
   #:use-module (guix gexp)
@@ -52,6 +54,7 @@
   #:use-module (gnu packages admin)
   #:use-module (gnu packages base)
   #:use-module (gnu packages bash)
+  #:use-module (gnu packages cpp)
   #:use-module (gnu packages crypto)
   #:use-module (gnu packages fontutils)
   #:use-module (gnu packages freedesktop)
@@ -68,8 +71,11 @@
   #:use-module (gnu packages pkg-config)
   #:use-module (gnu packages python)
   #:use-module (gnu packages qt)
+  #:use-module (gnu packages stb)
+  #:use-module (gnu packages window-management)
   #:use-module (gnu packages xdisorg)
   #:use-module (gnu packages xfce)
+  #:use-module (gnu packages xml)
   #:use-module (gnu packages xorg)
   #:export (customize-lightdm-tiny-greeter))
 
@@ -850,5 +856,70 @@ login / shutdown / reboot commands, Single (GDM-like) or double (XDM-like)
 input control, Can load predefined user at startup, Configurable welcome /
 shutdown messages, Random theme selection.")
     (license license:gpl2)))
+
+(define-public noctalia-greeter
+  (package
+    (name "noctalia-greeter")
+    (version "1.7.1")
+    (source (origin
+              (method git-fetch)
+              (uri (git-reference
+                    (url "https://github.com/noctalia-dev/noctalia-greeter")
+                    (commit (string-append "v" version))))
+              (file-name (git-file-name name version))
+              (sha256
+               (base32
+                "0c0sa37bs5m05mbdwmfaqq46yv73iyhd1incinz96sbjs7vc127a"))
+              (modules '((guix build utils)))
+              (snippet
+               #~(begin
+                   (delete-file-recursively "third_party")
+                   (substitute* "meson.build"
+                     ((".*third_party.*" all) (string-append "#" all)))))))
+    (build-system meson-build-system)
+    (arguments
+     (list
+      #:build-type "plain" ; as per upstream PACKAGING.md
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'unpack 'patch-shell-paths
+            (lambda* (#:key inputs #:allow-other-keys)
+              (substitute* (append (find-files "src" "\\.(sh|cpp)$")
+                                   (find-files "tests" "\\.(sh|cpp|py)$"))
+                (("/bin/sh") (search-input-file inputs "bin/sh")))))
+          (add-after 'unpack 'fix-stb-header-path
+            (lambda _
+              (substitute* "meson.build"
+                (("stb/stb_image_resize2.h")
+                 "stb_image_resize2.h"))
+              (substitute* (find-files "." "\\.(cpp|c|h|hpp)$")
+                (("#include <stb/stb_image_resize2.h>")
+                 "#include <stb_image_resize2.h>")))))))
+    (native-inputs (list pkg-config wayland-protocols))
+    (inputs (list cairo
+                  fontconfig
+                  freetype
+                  glib
+                  harfbuzz
+                  libinput
+                  libjxl
+                  (librsvg-for-system)
+                  libwebp
+                  libxkbcommon
+                  libxml2
+                  mesa
+                  nlohmann-json
+                  pango
+                  stb-image-resize2
+                  tomlplusplus
+                  wayland
+                  wlroots
+                  wuffs))
+    (home-page "https://noctalia.dev/greeter")
+    (synopsis "Noctalia-coupled greetd greeter")
+    (description
+     "A minimal login greeter for greetd that matches the look and feel of
+Noctalia Shell.")
+    (license license:expat)))
 
 ;;; display-managers.scm ends here
