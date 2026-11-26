@@ -847,22 +847,30 @@ compiler for the D programming language.")
                           "test/issue2698-cimportpaths-broken-with-dmd-ldc"
                           "test/pr2642-cache-db"
                           "test/pr2644-describe-artifact-path"
-                          "test/pr2647-build-deep"))))
+                          "test/pr2647-build-deep"))
+              (when #$(this-package-native-input "gdmd")
+                (for-each delete-file-recursively
+                          '("test/depen-build-settings"
+                            "test/issue3029_subpack_exe_default_conf"
+                            "test/use-c-sources")))))
           (replace 'configure
             (lambda _
               (setenv "CC" #$(cc-for-target))))
           (replace 'build
             (lambda _
-              (invoke "ldmd2" "-run" "build.d")))
+              (invoke (or (which "ldmd2") (which "gdmd"))
+                      "-run" "build.d")))
           (add-after 'build 'prepare-post-build
             (lambda _
-              (setenv "DC" "ldc2")
+              (setenv "DC" (or (which "ldc2") (which "gdmd")))
               (setenv "DUB" "bin/dub")
               ;; Don't store cache in $HOME, we have no home.
               (setenv "DUB_HOME" "/tmp/dub-test-home")))
           (add-after 'prepare-post-build 'generate-man
             (lambda _
               (setenv "DIFFABLE" "1")   ; replaces currentTime with a static one
+              (when #$(this-package-native-input "gdmd")
+                (setenv "DFLAGS" "-fall-instantiations"))
               (invoke "bin/dub"  "--single" "./scripts/man/gen_man.d")))
           (replace 'check
             (lambda* (#:key tests? #:allow-other-keys)
@@ -884,13 +892,17 @@ compiler for the D programming language.")
                 (install-file "scripts/bash-completion/dub.bash" bash-comp)
                 (install-file "scripts/fish-completion/dub.fish" fish-comp)
                 (install-file "scripts/zsh-completion/_dub" zsh-comp))))
-          (add-after 'install 'remove-d-include-references
-            #$(remove-d-include-references-phase
-               (this-package-native-input "ldc"))))))
+          #$@(if (this-package-native-input "ldc")
+                 #~((add-after 'install 'remove-d-include-references
+                      #$(remove-d-include-references-phase
+                          (this-package-native-input "ldc"))))
+                 #~()))))
     (inputs
      (list curl))
     (native-inputs
-     (list ldc))
+     (if (supported-package? ldc)
+         (list ldc)
+         (list gdmd)))
     (home-page "https://dub.pm/")
     (synopsis "Package and build manager for D projects")
     (description
