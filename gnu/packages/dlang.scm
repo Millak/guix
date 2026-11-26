@@ -5,7 +5,7 @@
 ;;; Copyright © 2017 Ricardo Wurmus <rekado@elephly.net>
 ;;; Copyright © 2017, 2019, 2022 Tobias Geerinckx-Rice <me@tobias.gr>
 ;;; Copyright © 2020 Guy Fleury Iteriteka <gfleury@disroot.org>
-;;; Copyright © 2021-2024 Efraim Flashner <efraim@flashner.co.il>
+;;; Copyright © 2021-2024, 2026 Efraim Flashner <efraim@flashner.co.il>
 ;;; Copyright © 2021, 2024 Maxim Cournoyer <maxim@guixotic.coop>
 ;;; Copyright © 2022 ( <paren@disroot.org>
 ;;; Copyright © 2022 Esther Flashner <esther@flashner.co.il>
@@ -309,6 +309,11 @@
                             "tests/sanitizers/msan_noerror.d"
                             "tests/sanitizers/msan_uninitialized.d")
                          #~())
+                  #$@(if (target-aarch64?)
+                         ;; See: .github/actions/4b-test-lit/action.yml
+                         #~("tests/debuginfo/nested_gdb.d"
+                            "tests/sanitizers/fuzz_basic.d")
+                         #~())
                   #$@(if (target-riscv64?)
                          #~("tests/dmd/codegen/simd_alignment.d"
                             "tests/dmd/compilable/test23705.d"
@@ -370,10 +375,7 @@
                                           #~())))
                   (run-tests "druntime integration tests"
                              (list "druntime-test")
-                             (list "druntime-test-runner"
-                                   #$@(if (target-aarch64?)
-                                          #~("druntime-test-exceptions-debug")
-                                          #~())))
+                             (list "druntime-test-runner"))
                   ;; Building these tests is very resource intensive, so
                   ;; limit the job count.
                   (run-tests
@@ -381,11 +383,7 @@
                    (list "phobos"
                          "etc\\.c\\."
                          "^std")
-                   (list #$@(if (target-aarch64?)
-                                #~("std.internal.math.gammafunction-.*shared"
-                                   "std.math.exponential-shared")
-                                #~())
-                         #$@(if (target-riscv64?)
+                   (list #$@(if (target-riscv64?)
                                 #~("std.internal.math.errorfunction-.*shared"
                                    "std.internal.math.gammafunction-.*shared"
                                    "std.math.exponential-.*shared"
