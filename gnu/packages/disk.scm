@@ -1742,7 +1742,7 @@ are better handled by external tools.")
                    jemalloc
                    lua-5.5
                    oniguruma
-                   (cargo-inputs 'yazi)))
+                   (cargo-inputs/adjusted 'yazi)))
     (home-page "https://yazi-rs.github.io")
     (synopsis "Terminal file manager based on async I/O")
     (description
