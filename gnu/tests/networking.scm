@@ -50,6 +50,7 @@
             %test-static-networking-advanced
             %test-network-manager
             %test-network-manager-dnsmasq
+            %test-network-manager-declarative-connections
             %test-inetd
             %test-openvswitch
             %test-dhcpd
@@ -502,6 +503,91 @@ passed an invalid device.")
                    #:imported-modules '((gnu services herd)
                                     (guix combinators)))))
        (run-network-manager-dnsmasq-test (virtual-machine os))))))
+
+(define (run-network-manager-declarative-connections-test vm)
+  (define test
+    (with-imported-modules '((gnu build marionette)
+                             (guix build syscalls))
+      #~(begin
+          (use-modules (gnu build marionette)
+                       (guix build syscalls)
+                       (srfi srfi-64))
+
+          (define marionette
+            (make-marionette
+             '(#$vm "-nic" "user,model=virtio-net-pci")))
+
+          (test-runner-current (system-test-runner #$output))
+          (test-begin "network-manager-declarative-connections")
+
+          (test-assert "service is up"
+            (marionette-eval
+             '(begin
+                (use-modules (gnu services herd))
+                (start-service 'NetworkManager))
+             marionette))
+
+          (test-assert "network interfaces"
+            (marionette-eval
+             '(begin
+                (use-modules (guix build syscalls))
+                (network-interface-names))
+             marionette))
+
+          (test-equal "address of eth0"
+            "10.0.2.123"
+            (marionette-eval
+             '(let* ((sock (socket AF_INET SOCK_STREAM 0))
+                     (addr (network-interface-address sock "eth0")))
+                (close-port sock)
+                (inet-ntop (sockaddr:fam addr) (sockaddr:addr addr)))
+             marionette))
+
+          (test-equal "netmask of eth0"
+            "255.255.255.0"
+            (marionette-eval
+             '(let* ((sock (socket AF_INET SOCK_STREAM 0))
+                     (mask (network-interface-netmask sock "eth0")))
+                (close-port sock)
+                (inet-ntop (sockaddr:fam mask) (sockaddr:addr mask)))
+             marionette))
+
+          (test-equal "eth0 is up"
+            IFF_UP
+            (marionette-eval
+             '(let* ((sock  (socket AF_INET SOCK_STREAM 0))
+                     (flags (network-interface-flags sock "eth0")))
+                (logand flags IFF_UP))
+             marionette))
+
+          (test-end))))
+
+  (gexp->derivation "network-manager-declarative-connections" test))
+
+(define %test-network-manager-declarative-connections
+  (system-test
+   (name "network-manager-declarative-connections")
+   (description "Test the 'network-manager' service connections option.")
+   (value
+    (let ((os (marionette-operating-system
+               (simple-operating-system
+                (service network-manager-service-type
+                         (network-manager-configuration
+                           (connections
+                            `(("static-connection.nmconnection" .
+                               ,(string-append "[connection]\n"
+                                               "id=static-connection\n"
+                                               "interface-name=eth0\n"
+                                               "type=ethernet\n"
+                                               "[ipv4]\n"
+                                               "method=manual\n"
+                                               "address=10.0.2.123\n"
+                                               "gateway=10.0.2.2\n"))))))
+                (service wpa-supplicant-service-type))
+               #:imported-modules '((gnu services herd)
+                                    (guix combinators)))))
+      (run-network-manager-declarative-connections-test
+       (virtual-machine os))))))
 
 
 ;;;
