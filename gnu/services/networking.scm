@@ -1492,14 +1492,25 @@ project's documentation} for more information."
    (default '()))                 ;'((file-name-string file-like-object) ...)
   (dnsmasq-configuration-files
    network-manager-configuration-dnsmasq-configuration-files
-   (default '())))
+   (default '()))
+  ;; '((file-name-string . file-content-string) ...)
+  ;;
+  ;; We need to use content strings rather than file-like objects because
+  ;; NetworkManager is picky about permissions so we need to create the files
+  ;; in the activation script instead of symlinking to the store.
+  (connections network-manager-configuration-connections
+               (default '())))
 
 (define (network-manager-activation config)
   ;; Activation gexp for NetworkManager
   (match-record config <network-manager-configuration>
-                (network-manager dns vpn-plugins extra-configuration-files dnsmasq-configuration-files)
+                (network-manager dns vpn-plugins extra-configuration-files
+                 connections dnsmasq-configuration-files)
     #~(begin
-        (use-modules (guix build utils))
+        (use-modules (guix build utils)
+                     (srfi srfi-34)
+                     (srfi srfi-35))
+
         (mkdir-p "/etc/NetworkManager/system-connections")
         #$@(if (equal? dns "dnsmasq")
                ;; create directory to store dnsmasq lease file
@@ -1531,6 +1542,33 @@ project's documentation} for more information."
                                extra-configuration-files)
                   "/etc/NetworkManager/conf.d"))
                '())
+        ;; This is not the standard read-only connections path from upstream
+        ;; NetworkManager. see network-manager-static-connections-path.patch
+        ;; for details.
+        (when (directory-exists?
+               "/etc/NetworkManager/static-system-connections")
+          (delete-file-recursively
+           "/etc/NetworkManager/static-system-connections"))
+        #$@(if (pair? connections)
+               `((mkdir-p "/etc/NetworkManager/static-system-connections")
+                 ;; NetworkManager rejects connection profiles accessible to
+                 ;; non-root users.
+                 (let ((old-umask (umask #o077)))
+                   (with-throw-handler #t
+                     (lambda ()
+                       (for-each
+                        (lambda (connection)
+                          (with-output-to-file
+                              (string-append
+                               "/etc/NetworkManager/static-system-connections/"
+                               (car connection))
+                            (lambda () (display (cdr connection)))))
+                        ',connections)
+                       (umask old-umask))
+                     (lambda (key . args)
+                       (false-if-exception (umask old-umask))))))
+               '())
+
         ;; Ensure "/etc/ipsec.secrets" exists, which is required by the
         ;; nm-l2tp plugin.
         (mkdir-p "/etc/ipsec.secrets"))))
@@ -1625,6 +1663,12 @@ project's documentation} for more information."
                     pid)))
              (stop #~(make-kill-destructor)))))))
 
+(define (extend-network-manager-connections config connections)
+  (network-manager-configuration
+    (inherit config)
+    (connections (append (network-manager-configuration-connections config)
+                         connections))))
+
 (define network-manager-service-type
   (let ((config->packages
          (lambda (config)
@@ -1650,6 +1694,8 @@ project's documentation} for more information."
                                network-manager-environment)
             ;; Add network-manager to the system profile.
             (service-extension profile-service-type config->packages)))
+     (compose concatenate)
+     (extend extend-network-manager-connections)
      (default-value (network-manager-configuration))
      (description
       "Run @uref{https://wiki.gnome.org/Projects/NetworkManager,

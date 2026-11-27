@@ -23644,7 +23644,17 @@ will depend on.
 This is the service type for the
 @uref{https://wiki.gnome.org/Projects/NetworkManager, NetworkManager}
 service. The value for this service type is a
-@code{network-manager-configuration} record.
+@code{network-manager-configuration} record.  This service can be
+extended with additional connection profiles, as in this example:
+
+@lisp
+(simple-service 'my-extra-network-manager-connection
+                network-manager-service-type
+                `(("static-connection.nmconnection" .
+                   ,(string-append "[connection]\n"
+                                   "id=static-connection\n"
+                                   "type=ethernet\n"))))
+@end lisp
 
 This service is part of @code{%desktop-services} (@pxref{Desktop
 Services}).
@@ -23744,6 +23754,40 @@ DNS processing mode, NetworkManager will read configuration from
 this directory when it starts @code{dnsmasq}.  The configuration files
 specify command line arguments without the leading @code{--}.  See
 @samp{man 8 dnsmasq} for further details.
+
+@item @code{connections} (default: @code{'()})
+A list of two-element lists; the first element of each list is a file
+name string, and the second is file contents string.  Used to
+declaratively specify connection profiles which will be added to
+@file{/etc/NetworkManager/static-system-connections}.  NetworkManager
+will load connection profiles from this directory.  If the corresponding
+connections are modified with @code{nmcli} or similar, the modified
+connection profile will be written to
+@file{/etc/NetworkManager/system-connections}, which will take precence
+over the original declarative connection.  See @samp{man 5
+nm-settings-keyfile} for further details.
+
+Note that, unlike other configuration file options, the file contents
+are specified as strings instead of file-like objects.  Also note that
+the @file{/etc/NetworkManager/static-system-connections} path that guix
+uses for persistent immutable connections is different from the standard
+NetworkManager path @file{/usr/lib/NetworkManager/system-connections}.
+
+An example configuring an ethernet connection with a static IP address:
+
+@lisp
+(service network-manager-service-type
+         (network-manager-configuration
+           (connections
+            `(("static-connection.nmconnection" .
+               ,(string-append "[connection]\n"
+                               "id=static-connection\n"
+                               "type=ethernet\n"
+                               "[ipv4]\n"
+                               "method=manual\n"
+                               "address=10.0.2.123\n"
+                               "gateway=10.0.2.2\n"))))))
+@end lisp
 
 @end table
 @end deftp
