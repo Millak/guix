@@ -26435,6 +26435,9 @@ rendering the machine unavailable.
 @item @code{debug?} (default: @code{#f})
 When true, GDM writes debug messages to its log.
 
+@item @code{gnome-shell} (default: @code{gnome-shell})
+The GNOME Shell package to use.
+
 @item @code{gnome-shell-assets} (default: ...)
 List of GNOME Shell assets needed by GDM: icon theme, fonts, etc.
 

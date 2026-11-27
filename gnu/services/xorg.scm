@@ -1222,6 +1222,7 @@ argument.")))
   (dbus-daemon gdm-configuration-dbus-daemon (default dbus-daemon-wrapper))
   (debug? gdm-configuration-debug? (default #f))
   (default-user gdm-configuration-default-user (default #f))
+  (gnome-shell gdm-configuration-gnome-shell (default gnome-shell))
   (gnome-shell-assets gdm-configuration-gnome-shell-assets
                       (default (list adwaita-icon-theme font-abattis-cantarell)))
   (xorg-configuration gdm-configuration-xorg
@@ -1354,7 +1355,7 @@ argument.")))
                                 ;; XXX: Remove gnome-shell below when GDM
                                 ;; can depend on GNOME Shell directly.
                                 (cons* "/run/current-system/profile"
-                                       #$gnome-shell
+                                       #$(gdm-configuration-gnome-shell config)
                                        '#$(gdm-configuration-gnome-shell-assets
                                            config)))))
                          ;; Add XCURSOR_PATH so that mutter can find its
@@ -1363,7 +1364,8 @@ argument.")))
                          "XCURSOR_PATH=/run/current-system/profile/share/icons"
                          (string-append
                           "GUIX_GDK_PIXBUF_MODULE_FILES="
-                          #$gnome-shell "/" #$%gdk-pixbuf-loaders-cache-file)
+                          #$(gdm-configuration-gnome-shell config)
+                          "/" #$%gdk-pixbuf-loaders-cache-file)
                          (string-append
                           "GDM_WAYLAND_SESSION="
                           #$(gdm-configuration-wayland-session config)))))
@@ -1407,8 +1409,8 @@ polkit.addRule(function(action, subject) {
         '())))
 
 (define (gdm-profile config)
-  (cons* gnome-shell
-         (gdm-configuration-gdm config)
+  (cons* (gdm-configuration-gdm config)
+         (gdm-configuration-gnome-shell config)
          (gdm-configuration-gnome-shell-assets config)))
 
 (define gdm-service-type
