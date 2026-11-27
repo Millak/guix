@@ -31,6 +31,7 @@
   #:use-module (guix build-system gnu)
   #:use-module (guix build-system pyproject)
   #:use-module (guix build-system trivial)
+  #:use-module (guix deprecation)
   #:use-module (guix download)
   #:use-module (guix git-download)
   #:use-module (guix gexp)
@@ -111,7 +112,7 @@
 MATE applications.")
     (license license:gpl3+)))
 
-(define-public libegg-for-mate
+(define-public libegg
   ; Upstream never published a release tag for this package,
   ; we use the latest stable commit on the repository.
   (let ((commit "4074560e3642a53ace07b31baaf3f04c060dcd0b")
@@ -152,6 +153,9 @@ MATE applications.")
 MATE's @file{mate-submodules} repository, used by MATE packages for X session
 management and tree view drag-and-drop.")
        (license license:lgpl2.0+)))))
+
+;; Deprecated on 2026-11-27.
+(define-deprecated/public libegg-for-mate #f libegg)
 
 (define-public mate-power-manager
   (package
