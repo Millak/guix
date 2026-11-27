@@ -1569,6 +1569,21 @@ project's documentation} for more information."
                        (false-if-exception (umask old-umask))))))
                '())
 
+        ;; If NetworkManager is already running, we need to reload
+        ;; connections in order for changes to take effect. The activation
+        ;; script may run before NetworkManager is started, so we should
+        ;; ignore the "NetworkManager is not running" error. 'nmcli
+        ;; connection reload' fails to report accurate exit codes, so we use
+        ;; nm-online to check this instead.
+        ;;
+        ;; <https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/work_items/2078>
+        (when (guard (c ((message-condition? c) #f))
+                (invoke/quiet #$(file-append network-manager "/bin/nm-online")
+                              "--wait-for-startup" "--exit")
+                #t)
+          (invoke #$(file-append network-manager "/bin/nmcli")
+                  "connection" "reload"))
+
         ;; Ensure "/etc/ipsec.secrets" exists, which is required by the
         ;; nm-l2tp plugin.
         (mkdir-p "/etc/ipsec.secrets"))))

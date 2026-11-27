@@ -36,6 +36,7 @@
   #:use-module (guix store)
   #:use-module (guix monads)
   #:use-module (guix modules)
+  #:use-module (guix scripts system reconfigure)
   #:use-module (gnu packages admin)
   #:use-module (gnu packages bash)
   #:use-module (gnu packages dns)
@@ -504,7 +505,31 @@ passed an invalid device.")
                                     (guix combinators)))))
        (run-network-manager-dnsmasq-test (virtual-machine os))))))
 
-(define (run-network-manager-declarative-connections-test vm)
+(define (run-network-manager-declarative-connections-test)
+  (define (make-os ip)
+    (marionette-operating-system
+     (simple-operating-system
+      (service network-manager-service-type
+               (network-manager-configuration
+                 (connections
+                  `(("static-connection.nmconnection" .
+                     ,(string-append "[connection]\n"
+                                     "id=static-connection\n"
+                                     "interface-name=eth0\n"
+                                     "type=ethernet\n"
+                                     "[ipv4]\n"
+                                     "method=manual\n"
+                                     "address=" ip "\n"
+                                     "gateway=10.0.2.2\n"))))))
+      (service wpa-supplicant-service-type))
+     #:imported-modules '((gnu services herd)
+                          (guix combinators))))
+
+  (define os (make-os "10.0.2.123"))
+  (define alternate-os (make-os "10.0.2.234"))
+
+  (define vm (virtual-machine os))
+
   (define test
     (with-imported-modules '((gnu build marionette)
                              (guix build syscalls))
@@ -560,6 +585,35 @@ passed an invalid device.")
                 (logand flags IFF_UP))
              marionette))
 
+          (test-assert "reconfigure"
+            (marionette-eval
+             '(primitive-load #$(switch-system-program alternate-os))
+             marionette))
+
+          (test-assert "reset connection"
+            (marionette-eval
+             '(zero? (system* "nmcli" "connection" "up" "static-connection"))
+             marionette))
+
+          (test-equal "updated address of eth0"
+            "10.0.2.234"
+            (marionette-eval
+             '(let* ((sock (socket AF_INET SOCK_STREAM 0))
+                     (addr (network-interface-address sock "eth0")))
+                (close-port sock)
+                (inet-ntop (sockaddr:fam addr) (sockaddr:addr addr)))
+             marionette))
+
+          (test-assert "service is down"
+            (marionette-eval
+             '(stop-service 'NetworkManager)
+             marionette))
+
+          (test-assert "reconfigure while service is down"
+            (marionette-eval
+             '(primitive-load #$(switch-system-program os))
+             marionette))
+
           (test-end))))
 
   (gexp->derivation "network-manager-declarative-connections" test))
@@ -568,26 +622,7 @@ passed an invalid device.")
   (system-test
    (name "network-manager-declarative-connections")
    (description "Test the 'network-manager' service connections option.")
-   (value
-    (let ((os (marionette-operating-system
-               (simple-operating-system
-                (service network-manager-service-type
-                         (network-manager-configuration
-                           (connections
-                            `(("static-connection.nmconnection" .
-                               ,(string-append "[connection]\n"
-                                               "id=static-connection\n"
-                                               "interface-name=eth0\n"
-                                               "type=ethernet\n"
-                                               "[ipv4]\n"
-                                               "method=manual\n"
-                                               "address=10.0.2.123\n"
-                                               "gateway=10.0.2.2\n"))))))
-                (service wpa-supplicant-service-type))
-               #:imported-modules '((gnu services herd)
-                                    (guix combinators)))))
-      (run-network-manager-declarative-connections-test
-       (virtual-machine os))))))
+   (value (run-network-manager-declarative-connections-test))))
 
 
 ;;;
