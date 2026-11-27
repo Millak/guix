@@ -132,6 +132,18 @@ MATE applications.")
       (build-system gnu-build-system)
       (arguments
        (list
+        #:phases #~(modify-phases %standard-phases
+                     (add-after 'unpack 'enable-installation
+                       (lambda _
+                         (substitute* "libegg/Makefile.am"
+                           (("^noinst_")
+                            (string-join
+                             '("include_HEADERS = \t\\"
+                               "\teggtreemultidnd.h\t\\"
+                               "\teggdesktopfile.h\t\\"
+                               "\teggsmclient.h"
+                               "lib_")
+                             "\n"))))))
         #:tests? #f))  ;no test suite
       (native-inputs
        (list autoconf
