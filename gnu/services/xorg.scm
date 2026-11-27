@@ -1407,8 +1407,9 @@ polkit.addRule(function(action, subject) {
         '())))
 
 (define (gdm-profile config)
-  (cons gnome-shell
-        (gdm-configuration-gnome-shell-assets config)))
+  (cons* gnome-shell
+         (gdm-configuration-gdm config)
+         (gdm-configuration-gnome-shell-assets config)))
 
 (define gdm-service-type
   (handle-xorg-configuration gdm-configuration
