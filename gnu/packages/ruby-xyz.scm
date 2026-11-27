@@ -412,15 +412,29 @@ for Ruby Gems or other Ruby applications.")
     (version "0.1.0")
     (source
      (origin
-       (method url-fetch)
-       (uri (rubygems-uri "module_methods" version))
+       (method git-fetch) ;for tests
+       (uri (git-reference
+             (url "https://github.com/AlexWayfer/module_methods")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
        (sha256
-        (base32 "1886wjscfripgzlmyvcd0jmlzwr6hxvklm2a5rm32dw5bf7bvjki"))))
+        (base32 "0s3q21341jz1vq7haj4pxvilbhyjz2ai5dwnjfaajkcw4g6yq088"))))
     (build-system ruby-build-system)
     (arguments
      (list
-       #:tests? #f)) ;no tests
-    (native-inputs (list ruby-rspec))
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'check 'drop-unnecessary-gems
+            (lambda _
+              (substitute* "spec/spec_helper.rb"
+                (("require 'pry-byebug'") "")
+                (("require 'simplecov'") "")
+                (("SimpleCov\\.start") ""))))
+          (replace 'check ;no Rakefile
+            (lambda* (#:key tests? #:allow-other-keys)
+              (when tests?
+                (invoke "rspec")))))))
+    (native-inputs (list ruby-activesupport ruby-rspec))
     (synopsis "Extendable module for modules with instance and class methods")
     (description
      "Extendable module for modules with instance and class methods. These
