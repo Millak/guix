@@ -1361,7 +1361,7 @@ provides an integration with GitHub and GitLab.")
 (define-public got
   (package
     (name "got")
-    (version "0.130.1")
+    (version "0.131")
     (source (origin
               (method url-fetch)
               (uri
@@ -1370,7 +1370,7 @@ provides an integration with GitHub and GitLab.")
                 version ".tar.gz"))
               (sha256
                (base32
-                "1d5y8fjcc1ifb289zy519cycaagx36lbl0r843pkq7kryfigpia3"))))
+                "1waikfqz285fkxyk2nm0zcnrpcvvd6xsiy4v3s6kkapy051dw33w"))))
     (inputs
      (list libevent
            `(,util-linux "lib")
