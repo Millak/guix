@@ -490,7 +490,7 @@ LISP-1 dialect.")
 (define-public shfmt
   (package
     (name "shfmt")
-    (version "3.14.0")
+    (version "3.14.1")
     (source
      (origin
        (method git-fetch)
@@ -499,7 +499,7 @@ LISP-1 dialect.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0lbj5wkm64pc69d5ybk02py5r1agywxwwl46fjn147zaaz8zhksv"))
+        (base32 "0kwgba0d15sgz59q24qfmvqcg8bx0mivbfrm8vxadw12bxf5z9mm"))
        (modules '((guix build utils)))
        (snippet
         #~(begin
@@ -512,7 +512,7 @@ LISP-1 dialect.")
     (arguments
      (list
       #:install-source? #f
-      #:import-path "mvdan.cc/sh/v3/cmd/shfmt"
+      #:import-path "mvdan.cc/sh/v3/..."
       #:unpack-path "mvdan.cc/sh/v3"
       #:test-flags
       ;; Tests fail for these groups unable to set locale.
@@ -526,7 +526,6 @@ LISP-1 dialect.")
                              "TestScript/flags"
                              "TestRunnerRunConfirm")
                        "|"))
-      #:test-subdirs #~(list "../../...")       ;test the whole library
       #:phases
       #~(modify-phases %standard-phases
           (add-after 'unpack 'set-version
