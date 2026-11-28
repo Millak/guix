@@ -5125,37 +5125,8 @@ UnionFS-FUSE additionally supports copy-on-write.")
                 (delete-file (string-append #$output "/bin/unionfsctl"))))))))
     (inputs (list fuse-static))))
 
-(define-public sshfs
-  (package
-    (name "sshfs")
-    (version "3.7.7")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-             (url "https://github.com/libfuse/sshfs")
-             (commit (string-append "sshfs-" version))))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32 "1k1n47mm2v60lv7bp8qgjzndf2z81msf40d27qdqyrsaa01ysl5v"))))
-    (build-system meson-build-system)
-    (arguments
-     ;; XXX: tests are skipped: FUSE kernel module does not seem to be loaded
-     '(#:tests? #f))
-    (inputs
-     (list fuse glib))
-    (native-inputs
-     (list pkg-config
-           ;; man page
-           python-docutils))
-    (home-page "https://github.com/libfuse/sshfs")
-    (synopsis "Mount remote file systems over SSH")
-    (description
-     "This is a file system client based on the SSH File Transfer Protocol.
-Since most SSH servers already support this protocol it is very easy to set
-up: on the server side there's nothing to do; on the client side mounting the
-file system is as easy as logging into the server with an SSH client.")
-    (license license:gpl2+)))
+;; Deprecated on 2026-11-29
+(define-deprecated/public-alias sshfs (@ (gnu packages ssh) sshfs))
 
 (define-public archivemount
   (package
