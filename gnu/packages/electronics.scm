@@ -2810,14 +2810,14 @@ window, for hardware engineers, students, and FPGA hobbyists alike.")
 (define-public pcb-rnd
   (package
     (name "pcb-rnd")
-    (version "3.1.9")
+    (version "3.1.10")
     (source (origin
               (method url-fetch)
               (uri (string-append "http://repo.hu/projects/pcb-rnd/"
                                   "releases/pcb-rnd-" version ".tar.gz"))
               (sha256
                (base32
-                "0qr2hw17mld9ngi839qqqzglk9pvv9sv7z0xicnhz5ckaryhdb2c"))))
+                "0nbmqm8zr86x0hamws5qnpqmyav3wqp5y905zry4rsm494xsvx1c"))))
     (build-system glib-or-gtk-build-system)
     (arguments
      (list
