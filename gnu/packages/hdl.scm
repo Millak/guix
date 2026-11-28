@@ -30,7 +30,7 @@
 (define-public colibri
   (package
     (name "colibri")
-    (version "2026.07")
+    (version "2026.10")
     (source
      (origin
        (method git-fetch)
@@ -42,7 +42,7 @@
        (file-name (git-file-name name version))
        (sha256
         (base32
-         "0vh4ynm0gfw3274xbj5yhkz0lgqwwh99fndjyb5ddc1l12639spn"))))
+         "1xk0n7bm6f7dz2q8g4xkzys6f3dz2zzkjs5bghv53qxg3vsacp93"))))
     (outputs
      '("out" "colibri"))
     (properties
