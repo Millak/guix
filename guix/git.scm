@@ -843,7 +843,7 @@ be pressent accross the checkout history."
        ;; will go back to normal outside of the body.  This is required since
        ;; 'build-aux/build-self.scm' will be needed for computing the Guix
        ;; derivation later on.
-       (unless full?
+       (unless (or full? (null? files-with-history))
          (with-sparse-checkout repository files-with-history
            #:cone? #f
            (backfill repository)))
