@@ -79,7 +79,7 @@
 (define-public diffoscope
   (package
     (name "diffoscope")
-    (version "338")
+    (version "340")
     (source
      (origin
        (method git-fetch)
@@ -88,7 +88,7 @@
              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "086sggg96hd4vc4ff12j2kwwgbjqpaviwbmrkp34gy20hwv6ljs3"))))
+        (base32 "0wbmrin4qknp9g9k6hrhylcsw2ll3jjwp2pd1wja964q81lvfxqa"))))
     (build-system pyproject-build-system)
     (arguments
      (list
