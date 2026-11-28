@@ -944,6 +944,44 @@ expectations and mocks frameworks.")
     (propagated-inputs
      (list ruby-rspec-core-2 ruby-rspec-mocks-2 ruby-rspec-expectations-2))))
 
+(define-public ruby-rspec-approvals
+  (package
+    (name "ruby-rspec-approvals")
+    (version "0.9.4")
+    (source
+     (origin
+       (method git-fetch) ;for tests
+       (uri (git-reference
+             (url "https://github.com/DannyBen/rspec_approvals")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0lmdripsdccw8krcgrcha67k2cynb6p0wn0rsp0z1q60649zr1b0"))))
+    (build-system ruby-build-system)
+    (arguments
+     (list
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'check 'drop-unnecessary-gems
+            (lambda _
+              (substitute* "spec/spec_helper.rb"
+                (("require 'simplecov'") "")
+                (("SimpleCov\\.start") "")
+                (("require 'bundler'") "")
+                (("Bundler\\.require .*") ""))))
+          (replace 'check ;no Rakefile
+            (lambda* (#:key tests? #:allow-other-keys)
+              (when tests?
+                (invoke "rspec")))))))
+    (native-inputs (list ruby-rspec))
+    (propagated-inputs (list ruby-colsole ruby-diffy ruby-strings-ansi))
+    (synopsis "Automatic interactive approvals for RSpec")
+    (description
+     "This gem allows you to interactively review and approve testable
+content while running the RSpec test runner.")
+    (home-page "https://github.com/DannyBen/rspec_approvals")
+    (license license:expat)))
+
 (define-public ruby-rspec-core
   (package
     (name "ruby-rspec-core")
