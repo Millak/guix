@@ -1156,7 +1156,7 @@ files.")
 (define-public klayout
   (package
     (name "klayout")
-    (version "0.30.13")
+    (version "0.30.14")
     (source
      (origin (method git-fetch)
              (uri (git-reference
@@ -1165,7 +1165,7 @@ files.")
              (file-name (git-file-name name version))
              (sha256
               (base32
-               "1jqqbjrp74dh7pqx5pgncdm6n8hp1yy18ff5kjq1p7f7jz9dbwaw"))))
+               "1cmzibsx3n56pbw8hxjxwi16yrg663m497sfpdijjs3pbwp5bm1w"))))
     (build-system copy-build-system)
     (arguments
      (list
