@@ -2433,7 +2433,7 @@ coverage.")
 (define-public netgen
   (package
     (name "netgen")
-    (version "1.5.327")
+    (version "1.5.334")
     (source
      (origin
        (method git-fetch)
@@ -2442,7 +2442,7 @@ coverage.")
              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0131rq2pvpjidyrh3iw2c4fwpnyzam9dl1ph19na86hm9hqpn6yq"))))
+        (base32 "0pjcssk3np29crwmr3mv788gq0ag26zfmxbrcli7f05mn2a923ac"))))
     (build-system gnu-build-system)
     (arguments
      (list
