@@ -2329,7 +2329,7 @@ which allows one to install the M8 firmware on any Teensy.")
 (define-public magic
   (package
     (name "magic")
-    (version "8.3.700")
+    (version "8.3.709")
     (source
      (origin
        (method git-fetch)
@@ -2338,7 +2338,7 @@ which allows one to install the M8 firmware on any Teensy.")
              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "08wnppgmyl4w92hzxswpa5zlwafqvwc273bj1qknl27xvan9ahqs"))))
+        (base32 "1x1zgndxkq176bl921xkz5dy37j81mmzni65dfd86rd3m0gsw400"))))
     (build-system gnu-build-system)
     (arguments
      (list
