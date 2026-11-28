@@ -8108,35 +8108,69 @@ object graph to and from JSON.")
 (define-public python-mcp
   (package
     (name "python-mcp")
-    (version "1.25.0")
+    (version "1.30.0")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "mcp" version))
        (sha256
-        (base32 "00k87bl4jvnh7hrmicwb2m715fwccvvlanwf8cnlwdphxdhh6can"))))
+        (base32 "1r53nwh7idaxjdydaa20dymn3rpcmhdv2nshm9gjjp6fbxi18m24"))))
     (build-system pyproject-build-system)
     (arguments
      (list
-      ;; XXX: 186 failed, 648 passed, 94 skipped, 54 errors
-      ;; A lot of tests fail for unclear reasons.
-      #:tests? #f))
-    (propagated-inputs
-     (list python-httpx
-           python-httpx-sse
-           python-pydantic
-           python-sse-starlette))
+      ;; tests: 1327 passed, 95 skipped, 3 deselected, 1 xfailed
+      #:test-flags
+      #~(list "--numprocesses" (number->string (min 8 (parallel-job-count)))
+              ;; No such file or directory: 'uv'
+              "--deselect=tests/client/test_config.py::test_command_execution"
+              ;; McpError('Connection closed')
+              (string-append "--deselect=tests/issues/test_1027"
+                             "_win_unreachable_cleanup.py"
+                             "::test_lifespan_cleanup_executed")
+              ;; No such file or directory: 'ruff'
+              (string-append "--deselect=tests/test_examples.py"
+                             "::test_docs_examples[README.md:92-136]"))
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'unpack 'fix-pytest-config
+            (lambda _
+              (substitute* "pyproject.toml"
+                (("--numprocesses auto") ""))))
+          (add-before 'build 'set-version
+            (lambda _
+              (substitute* "pyproject.toml"
+                ((".*uv-dynamic-versioning>.*") "")
+                (("source.*uv-dynamic-versioning.*") "source = 'vcs'")))))))
     (native-inputs
-     (list python-hatchling
-           python-jsonschema
-           python-pydantic-settings
+     (list nss-certs-for-test
+           python-dirty-equals
+           python-hatch-vcs
+           python-hatchling
+           python-inline-snapshot
            python-pytest
            python-pytest-examples
            python-pytest-xdist
+           python-requests
+           python-trio))
+    (propagated-inputs
+     (list python-anyio
+           python-httpx
+           python-httpx-sse
+           python-jsonschema
+           python-multipart
+           python-pydantic
+           python-pydantic-settings
+           python-pyjwt
+           python-sse-starlette
            python-starlette
-           python-typer
+           python-typing-extensions
            python-typing-inspection
-           python-uvicorn))
+           python-uvicorn
+           ;; [optional]
+           python-dotenv
+           python-rich
+           python-typer
+           python-websockets))
     (home-page "https://modelcontextprotocol.io")
     (synopsis "Model Context Protocol SDK")
     (description
