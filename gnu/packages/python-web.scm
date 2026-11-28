@@ -2052,6 +2052,43 @@ Client Library for Python.")
 communicate with Microsoft Azure Storage services.")
     (license license:expat)))
 
+(define-public python-baize
+  (package
+    (name "python-baize")
+    (version "0.23.1")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/abersheeran/baize")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0785ysbwpnbqj5ms27kzrby665c659mq558flr9bzyl9p9675jad"))))
+    (build-system pyproject-build-system)
+    (native-inputs
+     (list python-pdm-backend
+           python-pytest
+           python-pytest-asyncio
+           python-setuptools
+           ;; Test with minimal variants of Web frameworks.
+           python-httpx-minimal
+           python-starlette-minimal))
+    (home-page "https://baize.aber.sh/")
+    (synopsis "Powerful and exquisite WSGI/ASGI framework/toolkit")
+    (description
+     "This package provides a minimalistic WSGI/ASGI framework/toolkit.
+
+Features:
+@itemize
+@item Support range file response, server-sent event response
+@item Support WebSocket (only ASGI)
+@item WSGI, ASGI routing to combine any application like
+Django(wsgi)/Pyramid/Bottle/Flask or
+Django(asgi)/Index.py/Starlette/FastAPI/Sanic/Quart
+@end itemize")
+    (license license:asl2.0)))
+
 (define-public python-behave-web-api
   (package
     (name "python-behave-web-api")
