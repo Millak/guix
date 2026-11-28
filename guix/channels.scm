@@ -51,7 +51,7 @@
                            commit-short-id
                            tag->commit
                            with-repository
-                           ensure-reference-available)
+                           ensure-branch-available)
   #:autoload   (guix git-authenticate) (authenticate-repository)
   #:autoload   (guix openpgp) (openpgp-fingerprint->bytevector
                                openpgp-format-fingerprint)
@@ -486,7 +486,7 @@ commits)...~%"
   (with-repository checkout repository
     ;; This might be a checkout with filtered blobs, explicitly ask for the
     ;; keyring branch contents.
-    (ensure-reference-available repository keyring-reference)
+    (ensure-branch-available repository keyring-reference)
 
     (authenticate-repository repository
                              (string->oid

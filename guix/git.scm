@@ -65,7 +65,7 @@
             repository-info
             update-cached-checkout
             url+commit->name
-            ensure-reference-available
+            ensure-branch-available
             latest-repository-commit
             commit-difference
             commit-relation
@@ -478,9 +478,11 @@ corresponding Git object."
                        (in-vicinity workdir (diff-file-path new)))))))
               (status-list->status-entries status))))
 
-(define (switch-to-ref repository ref)
+(define* (switch-to-ref repository ref #:key (full? #t))
   "Switch to REPOSITORY's branch, commit or tag specified by REF.  Return the
-OID (roughly the commit hash) corresponding to REF."
+OID (roughly the commit hash) corresponding to REF.
+
+If FULL? is true, assume file contents, and history are present."
   (define obj
     (resolve-reference repository ref))
 
@@ -488,7 +490,9 @@ OID (roughly the commit hash) corresponding to REF."
   ;; use Git from the shell. This is because 'libgit2' does not support lazily
   ;; fetching Git blobs, so we need to use the CLI to fetch those missing
   ;; blobs for us.
-  (reset* repository obj RESET_HARD)
+  (if full?
+      (reset repository obj RESET_HARD)
+      (reset* repository obj RESET_HARD))
 
   ;; There might still be untracked files in REPOSITORY due to an interrupted
   ;; checkout for example; delete them.
@@ -808,7 +812,8 @@ be pressent accross the checkout history."
      ;; Note: call 'commit-relation' from here because it's more efficient
      ;; than letting users re-open the checkout later on.
      (let* ((oid      (if check-out?
-                          (switch-to-ref repository canonical-ref)
+                          (switch-to-ref repository canonical-ref
+                                         #:full? full?)
                           (object-id
                            (resolve-reference repository canonical-ref))))
             (new      (and starting-commit
@@ -838,9 +843,10 @@ be pressent accross the checkout history."
        ;; will go back to normal outside of the body.  This is required since
        ;; 'build-aux/build-self.scm' will be needed for computing the Guix
        ;; derivation later on.
-       (with-sparse-checkout repository files-with-history
-         #:cone? #f
-         (backfill repository))
+       (unless full?
+         (with-sparse-checkout repository files-with-history
+           #:cone? #f
+           (backfill repository)))
 
        ;; Reclaim file descriptors and memory mappings associated with
        ;; REPOSITORY as soon as possible.
@@ -883,11 +889,26 @@ be pressent accross the checkout history."
 ;; XXX: Guile git is not able to lazily fetch blobs filtered through a clone
 ;; using '--filter=blob:none', 'guix pull' filters those blobs to speedup the
 ;; process.
-(define (ensure-reference-available repository reference)
-  "Ensure all blobs in the tree of REFERENCE, a string such as
-\"origin/master\", are present in REPOSITORY."
-  (invoke-git "-C" (repository-working-directory repository)
-              "backfill" "--max-count=1" "--no-sparse" reference))
+(define (ensure-branch-available repository branch)
+  "Ensure all blobs in the tree of BRANCH, a string such as \"origin/master\",
+are present in REPOSITORY."
+  (define missing-blobs?
+    (let ((tree
+           (commit-tree
+            (commit-lookup
+             repository
+             (reference-target (branch-lookup repository branch BRANCH-ALL))))))
+      (find
+       (lambda (entry)
+         (not (false-if-exception
+               (blob-lookup
+                repository
+                (tree-entry-id
+                 (tree-entry-bypath tree entry))))))
+       (tree-list tree))))
+  (when missing-blobs?
+    (invoke-git "-C" (repository-working-directory repository)
+                "backfill" "--max-count=1" "--no-sparse" branch)))
 
 (define* (sparse-set repository patterns #:key (cone? #t))
   "Enable and configure REPOSITORY as a sparse checkout described by the list
