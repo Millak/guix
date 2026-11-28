@@ -1661,6 +1661,14 @@ glyphs from @code{font-nerd-symbols}."))
    "This package provides the Iosevka font with the extra
 glyphs from @code{font-nerd-symbols}."))
 
+(define-public font-nerd-iosevka-term
+  (make-nerd-fonts-package
+   "font-nerd-iosevka-term" "IosevkaTerm"
+   #:synopsis "Iosevka Term patched with nerd icons"
+   #:description
+   "This package provides the Iosevka Term font with the extra
+glyphs from @code{font-nerd-symbols}."))
+
 (define-public font-nerd-jetbrains-mono
   (make-nerd-fonts-package
    "font-nerd-jetbrains-mono" "JetBrainsMono"
