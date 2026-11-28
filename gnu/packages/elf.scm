@@ -49,6 +49,7 @@
   #:use-module (gnu packages compression)
   #:use-module (gnu packages base)
   #:use-module (gnu packages bash)
+  #:use-module (gnu packages check)
   #:use-module (gnu packages cpp)
   #:use-module (gnu packages digest)
   #:use-module (gnu packages docbook)
@@ -89,6 +90,37 @@
 dynamic library load path (RPATH and RUNPATH) of compiled programs and
 libraries.")
     (license license:gpl2+)))
+
+(define-public elfio
+  ;; Version 3.12 was released in in 2023 and the upstream has a lot of
+  ;; changes (including bug fixes) since then.
+  (let ((commit "660e90514a2e80fba1c55f2cee07bbeda3d1c601")
+        (revision "0"))
+    (package
+      (name "elfio")
+      (version (git-version "3.12" revision commit))
+      (source (origin
+                (method git-fetch)
+                (uri (git-reference
+                       (url "https://github.com/serge1/ELFIO")
+                       (commit commit)))
+                (file-name (git-file-name name version))
+                (sha256
+                 (base32
+                  "003yi02bnv02083ygq5s2swnq5drw2ablm0vkya3qnf9bqn8x8ky"))))
+      (build-system cmake-build-system)
+      (arguments
+       (list
+        #:configure-flags #~(list "-DELFIO_BUILD_TESTS=ON")))
+      (native-inputs (list googletest))
+      (home-page "https://elfio.sourceforge.net/")
+      (synopsis "Header-only C++ library for reading and generating ELF files")
+      (description "@code{elfio} and @code{ario} are robust, header-only C++
+libraries designed to make binary file and archive manipulation effortless,
+efficient, and portable.  Allows listing, changing or removing the dynamic
+library load path (@code{RPATH} and @code{RUNPATH}) of compiled programs and
+libraries.")
+      (license license:expat))))
 
 (define-public elfutils
   (package
