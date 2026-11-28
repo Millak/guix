@@ -12719,6 +12719,24 @@ Plus all the standard features of requests:
       (modify-inputs propagated-inputs
         (replace "python-httpcore"  python-httpcore-bootstrap))))))
 
+;; A bare minimal package, mainly to use in tests and reduce closure size.
+;; Tests are left out in the main package to slim down native-inputs and
+;; propagated-inputs.
+(define-public python-httpx-minimal
+  (package/inherit python-httpx
+    (name "python-httpx-minimal")
+    (arguments
+     (substitute-keyword-arguments arguments
+       ((#:tests? _ #t) #f)))
+    (native-inputs
+     (list python-hatch-fancy-pypi-readme
+           python-hatchling))
+    (propagated-inputs
+     (list python-anyio
+           python-certifi
+           python-httpcore
+           python-idna))))
+
 (define-public python-httpx-sse
   (package
     (name "python-httpx-sse")
