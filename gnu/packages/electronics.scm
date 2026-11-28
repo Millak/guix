@@ -4419,7 +4419,7 @@ design.")
 (define-public python-vsg
   (package
     (name "python-vsg")
-    (version "3.35.0")
+    (version "3.36.0")
     (source
      (origin
        (method git-fetch)
@@ -4428,7 +4428,7 @@ design.")
              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "01hwida51bdyzv6wy71nby9cllf6nbvin5a0lhl4dizvnp3h4mb4"))))
+        (base32 "152asll6jphzm15i4k4h7q6qwlirzx9l0dy31iap96d0122y5lnq"))))
     (build-system pyproject-build-system)
     (arguments
      (list
