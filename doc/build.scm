@@ -962,7 +962,7 @@ makeinfo OPTIONS."
                              (opts `("--html"
                                      "-c" ,(string-append "TOP_NODE_UP_URL=/manual/"
                                                           #$%latest-guix-version
-                                                          "/" language)
+                                                          "/" (normalize language))
                                      #$@options
                                      ,texi)))
                         (format #t "building HTML manual for language '~a'...~%"
