@@ -215,7 +215,7 @@ representations and sentence classification.")
 (define-public ggml
   (package
     (name "ggml")
-    (version "1.0.0")                  ;sync with llama.cpp
+    (version "1.2.0")                  ;sync with llama.cpp
     (source
      (origin
        (method git-fetch)
@@ -224,7 +224,7 @@ representations and sentence classification.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "08g9vy934dawskkjw3cbgznz191lwy49hzpphyy9yg39adbm48ai"))))
+        (base32 "0xdww0q1kymamvrbvzw237wami39ipx79kkid0fydnwz2jvznp1d"))))
     (build-system cmake-build-system)
     (arguments
      (list
@@ -959,73 +959,49 @@ NumPy @code{dtype} extensions used in machine learning libraries, including:
     (license license:asl2.0)))
 
 (define-public llama-cpp
-  ;; llama.cpp itself now tags real semantic-version releases (unlike the
-  ;; old "b<N>" raw-build-number scheme this package used to track), but
-  ;; those releases carry no binary assets of their own -- only a
-  ;; "nightly-tag.txt" pointing at the "b<N>"-tagged nightly build they
-  ;; correspond to, which is where the prebuilt web UI tarball (below)
-  ;; actually lives.
-  (let ((ui-build "12359"))            ;from that tag's nightly-tag.txt
-    (package
-      (name "llama-cpp")
-      (version "1.0.0")
-      (source
-       (origin
-         (method git-fetch)
-         (uri (git-reference
-               (url "https://github.com/ggml-org/llama.cpp")
-               (commit (string-append "v" version))))
-         (file-name (git-file-name name version))
-         (sha256
-          (base32 "0c641dk1mhn0s6h5vl2fh2rhc4rnq3514h4anbxrixfaik0y5339"))))
-      (build-system cmake-build-system)
-      (arguments
-       (list
-        ;; ctest includes a fast-growing set of network-dependent tests
-        ;; (test-download-model and everything that depends on its
-        ;; FIXTURES_REQUIRED, several test-recurrent-state-rollback-*
-        ;; variants, test-jinja-py, ...); the previous approach of
-        ;; patching each one out by name (llama-cpp-disable-tests.patch)
-        ;; already stopped applying cleanly after upstream added more of
-        ;; them, so just skip ctest entirely instead of re-patching it
-        ;; again every version bump.
-        #:tests? #f
-        #:configure-flags
-        #~(list "-DBUILD_SHARED_LIBS=ON"
-                "-DLLAMA_USE_SYSTEM_GGML=ON")
-        #:phases
-        #~(modify-phases %standard-phases
-            ;; See :
-            ;; llama.cpp/issues/23105#issuecomment-4531264818
-            (add-before 'build 'get-ui
-              (lambda _
-                (with-directory-excursion "tools/ui"
-                  (copy-file #$(this-package-input "ui.tar.gz") "ui.tar.gz")
-                  (invoke "tar" "xvf" "ui.tar.gz")
-                  (rename-file #$(string-append "llama-b" ui-build) "dist"))))
-            (add-after 'install 'remove-tests
-              (lambda _
-                (for-each delete-file
-                          (find-files (string-append #$output "/bin")
-                                      "^test-")))))))
-      (inputs
-       (list ggml openssl
-             (origin
-               (method url-fetch)
-               (uri
-                (format #f "~a/releases/download/b~a/llama-b~a-ui.tar.gz"
-                        "https://github.com/ggml-org/llama.cpp"
-                        ui-build ui-build))
-               (file-name "ui.tar.gz")
-               (sha256
-                (base32 "10w6syfsg2fwqx9xvn0qbgmnscdc3amijfsnfy8l3nq8db4d0wp4")))))
-      (properties '((tunable? . #true))) ;use AVX512, FMA, etc. when available
-      (home-page "https://github.com/ggml-org/llama.cpp")
-      (synopsis "Port of Facebook's LLaMA model in C/C++")
-      (description "This package provides a port to Facebook's LLaMA collection
+  (package
+    (name "llama-cpp")
+    (version "1.1.1")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/ggml-org/llama.cpp")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1g40wdy24mk6p4x1a3fn66xi93ngxl7h278vvh64w300kjsb7djd"))))
+    (build-system cmake-build-system)
+    (arguments
+     (list
+      ;; ctest includes a fast-growing set of network-dependent tests
+      ;; (test-download-model and everything that depends on its
+      ;; FIXTURES_REQUIRED, several test-recurrent-state-rollback-*
+      ;; variants, test-jinja-py, ...); the previous approach of
+      ;; patching each one out by name (llama-cpp-disable-tests.patch)
+      ;; already stopped applying cleanly after upstream added more of
+      ;; them, so just skip ctest entirely instead of re-patching it
+      ;; again every version bump.
+      #:tests? #f
+      #:configure-flags
+      #~(list "-DBUILD_SHARED_LIBS=ON"
+              "-DLLAMA_USE_SYSTEM_GGML=ON")
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'install 'remove-tests
+            (lambda _
+              (for-each delete-file
+                        (find-files (string-append #$output "/bin")
+                                    "^test-")))))))
+    (inputs
+     (list ggml openssl))
+    (properties '((tunable? . #true))) ;use AVX512, FMA, etc. when available
+    (home-page "https://github.com/ggml-org/llama.cpp")
+    (synopsis "Port of Facebook's LLaMA model in C/C++")
+    (description "This package provides a port to Facebook's LLaMA collection
 of foundation language models.  It requires models parameters to be downloaded
 independently to be able to run a LLaMA model.")
-      (license license:expat))))
+    (license license:expat)))
 
 (define-public llama-cpp-scripts
   (package
