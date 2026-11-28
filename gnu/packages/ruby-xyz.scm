@@ -84,6 +84,7 @@
   #:use-module (gnu packages autotools)
   #:use-module (gnu packages graphviz)
   #:use-module (gnu packages groff)
+  #:use-module (gnu packages haskell-apps)
   #:use-module (gnu packages haskell-xyz)
   #:use-module (gnu packages java)
   #:use-module (gnu packages libffi)
@@ -104,6 +105,7 @@
   #:use-module (gnu packages python-xyz)
   #:use-module (gnu packages ragel)
   #:use-module (gnu packages rsync)
+  #:use-module (gnu packages shells)
   #:use-module (gnu packages sqlite)
   #:use-module (gnu packages tls)
   #:use-module (gnu packages valgrind)
@@ -195,16 +197,59 @@ elegant API.")
     (version "0.7.5")
     (source
      (origin
-       (method url-fetch)
-       (uri (rubygems-uri "completely" version))
+       (method git-fetch) ;for tests
+       (uri (git-reference
+             (url "https://github.com/bashly-framework/completely")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
        (sha256
-        (base32 "00nakfa4yg4qj8m4ircg5mkr99xjzynrkisr5ihpbdpylsqgbf2f"))))
+        (base32 "0xnfclhvmsdnyg4fyd46z1qj2xwhvxzn0f9sb7ffhyjd9shh594p"))))
     (build-system ruby-build-system)
     (propagated-inputs (list ruby-colsole ruby-mister-bin))
     (arguments
      (list
-       #:tests? #f)) ; no tests
-    (native-inputs (list ruby-rspec))
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'check 'drop-unnecessary-gems
+            (lambda _
+              (substitute* "spec/spec_helper.rb"
+                (("require 'simplecov'") "")
+                (("SimpleCov\\.start") "")
+                (("require 'bundler'") "")
+                (("Bundler\\.require .*") "require 'rspec_approvals'"))))
+          (add-before 'check 'skip-failing-cases
+            (lambda _
+              (substitute* "spec/completely/commands/generate_spec.rb"
+                ;; Incompatible outputs with the packaged shfmt:
+                ;;
+                ;;   diff completely.bash.orig completely.bash
+                ;;   --- completely.bash.orig
+                ;;   +++ completely.bash
+                ;;   @@ -32,7 +...+=("$word")
+                ;;   +      ((! seen)) && result+=("$word")
+                ;;        done
+                ;;
+                ;;        echo "${result[*]}"
+                (("it 'generates a shfmt compliant script'" it)
+                 (string-append it ", skip: true")))
+              ;; The cases which match these patterns assume the home
+              ;; directory is located under the /home/ directory.
+              (substitute* "spec/completely/commands/install_spec.rb"
+                (("it 'shows the command and does not install anything'" it)
+                 (string-append it ", skip: true")))
+              (substitute* "spec/completely/commands/uninstall_spec.rb"
+                (("it 'shows the command and does not install anything'" it)
+                 (string-append it ", skip: true")))))
+          (replace 'check ;no Rakefile
+            (lambda* (#:key inputs tests? #:allow-other-keys)
+              (when tests?
+                (setenv "RUBYLIB" "lib") ;requires completely itself
+                (invoke "rspec")))))))
+    (native-inputs (list bash ;requires full completion features
+                         ruby-rspec
+                         ruby-rspec-approvals
+                         shellcheck
+                         zsh))
     (synopsis
      "Generate Bash completion scripts using simple YAML configuration")
     (description
