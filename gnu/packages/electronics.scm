@@ -5225,7 +5225,7 @@ tools, simulators, linters, code editors, and refactoring tools.")
 (define-public systemc
   (package
     (name "systemc")
-    (version "3.0.2")
+    (version "3.0.3")
     (source
      (origin
        (method git-fetch)
@@ -5234,7 +5234,7 @@ tools, simulators, linters, code editors, and refactoring tools.")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0gbk8ma0nhaf02alcxk808isvk74b5wadaazdvzwbmj0ybx06ml1"))))
+        (base32 "1cna7v5ns75c39yycxc8lr70na4yz5bslqv0h8v684gbs61j05sl"))))
     (native-inputs (list perl))
     (build-system cmake-build-system)
     (arguments
