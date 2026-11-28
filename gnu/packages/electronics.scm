@@ -5263,7 +5263,7 @@ using different abstraction levels.")
 (define-public uhdm
   (package
     (name "uhdm")
-    (version "1.87")
+    (version "1.92")
     (source
      (origin
        (method git-fetch)
@@ -5272,7 +5272,7 @@ using different abstraction levels.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "18lf9mxk41092pimrfad4z2878y0f7sbd063fcqq2rm5axxqs84h"))))
+        (base32 "0n4i3pw6lgwa9c7yf3qw5x1alich3wkzbxn229rxvmw2v21c4hdp"))))
     (build-system cmake-build-system)
     (arguments
      (list
