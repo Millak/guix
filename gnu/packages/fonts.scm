@@ -35,7 +35,7 @@
 ;;; Copyright © 2020 Raghav Gururajan <raghavgururajan@disroot.org>
 ;;; Copyright © 2020, 2021 Julien Lepiller <julien@lepiller.eu>
 ;;; Copyright © 2020, 2024, 2025 Zhu Zihao <all_but_last@163.com>
-;;; Copyright © 2020-2022, 2025 Simen Endsjø <contact@simendsjo.me>
+;;; Copyright © 2020-2022, 2025-2026 Simen Endsjø <contact@simendsjo.me>
 ;;; Copyright © 2020 Tim Van den Langenbergh <tmt_vdl@gmx.com>
 ;;; Copyright © 2020 Nicolò Balzarotti <nicolo@nixo.xyz>
 ;;; Copyright © 2021 Antoine Côté <antoine.cote@posteo.net>
@@ -1651,6 +1651,14 @@ glyphs from @code{font-nerd-symbols}."))
    #:synopsis "Fira Code patched with nerd icons"
    #:description
    "This package provides the Fira Code font with the extra
+glyphs from @code{font-nerd-symbols}."))
+
+(define-public font-nerd-iosevka
+  (make-nerd-fonts-package
+   "font-nerd-iosevka" "Iosevka"
+   #:synopsis "Iosevka patched with nerd icons"
+   #:description
+   "This package provides the Iosevka font with the extra
 glyphs from @code{font-nerd-symbols}."))
 
 (define-public font-nerd-jetbrains-mono
