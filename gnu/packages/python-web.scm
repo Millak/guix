@@ -12427,6 +12427,21 @@ and @code{httptools}.  It currently supports HTTP/1.1 and WebSockets.  Support
 for HTTP/2 is planned.")
     (license license:bsd-3)))
 
+;; A bare minimal package, mainly to use in tests and reduce closure size.
+;; Tests are left out in the main package to slim down native-inputs and
+;; propagated-inputs.
+(define-public python-uvicorn-minimal
+  (package/inherit python-uvicorn
+    (name "python-uvicorn-minimal")
+    (arguments
+     (substitute-keyword-arguments arguments
+       ((#:tests? _ #t) #f)))
+    (native-inputs
+     (list python-hatchling))
+    (propagated-inputs
+     (list python-click
+           python-h11))))
+
 (define-public python-translation-finder
   (package
     (name "python-translation-finder")
