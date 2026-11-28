@@ -351,6 +351,23 @@ contents, and history."
     (lambda _
       (false-if-exception (rmdir directory)))))
 
+(define* (remote-fetch* repository remote
+                        #:key
+                        (verify-certificate? #t)
+                        (refspecs '()))
+  "Fetch REMOTE for REFSPECS in REPOSITORY.
+
+When VERIFY-CERTIFICATE? is true, raise an error when encountering an invalid
+X.509 host certificate; otherwise, warn about the problem and keep going."
+  (let* ((workdir (repository-working-directory repository))
+         (verification (string-append "http.sslVerify="
+                                      (if verify-certificate?
+                                          "true" "false"))))
+    ;; XXX: Shelling out to 'git' here because Guile-Git/libgit2 cannot
+    ;; properly handle delta bases in filtered repositories.
+    (apply invoke-git "-C" workdir "-c" verification
+           "fetch" "--filter=blob:none" remote refspecs)))
+
 (define (url+commit->name url sha1)
   "Return the string \"<REPO-NAME>-<SHA1:7>\" where REPO-NAME is the name of
 the git repository, extracted from URL and SHA1:7 the seven first digits
@@ -777,13 +794,17 @@ be pressent accross the checkout history."
      ;; before as the requested reference are not fetched when cloning.
      (when (and (or cache-exists? (symref? ref))
                 (not (reference-available? repository ref)))
-       (remote-fetch (remote-lookup repository "origin")
-                     #:fetch-options (make-default-fetch-options
-                                      #:verify-certificate?
-                                      verify-certificate?)
-                     ;; Build refspecs from symbolic references so they are
-                     ;; created locally and updated if necessary.
-                     #:refspecs (ref->refspecs ref)))
+       (if full?
+           (remote-fetch (remote-lookup repository "origin")
+                         #:fetch-options (make-default-fetch-options
+                                          #:verify-certificate?
+                                          verify-certificate?)
+                         ;; Build refspecs from symbolic references so they
+                         ;; are created locally and updated if necessary.
+                         #:refspecs (ref->refspecs ref))
+           (remote-fetch* repository "origin"
+                          #:verify-certificate? verify-certificate?
+                          #:refspecs (ref->refspecs ref))))
      ;; Note: call 'commit-relation' from here because it's more efficient
      ;; than letting users re-open the checkout later on.
      (let* ((oid      (if check-out?
