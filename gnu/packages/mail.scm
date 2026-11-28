@@ -2090,18 +2090,18 @@ delivery.")
     (uri (exim-uri (string-append "exim-texinfo-" version ".tar.gz")))
     (sha256
      (base32
-      "0ygv640k06f3sjnhrml9n53jzn312rfd3abpf6mq7bzlsayapbwj"))))
+      "0a7jrfsx3jlh1hmxcp3dckvvrx13hk9mzrsm6ahk2r4dja8f5dkb"))))
 
 (define-public exim
   (package
     (name "exim")
-    (version "4.100.1")
+    (version "4.100.2")
     (source
      (origin
        (method url-fetch)
        (uri (exim-uri (string-append "exim-" version ".tar.xz")))
        (sha256
-        (base32 "03gsg6m9wqwi1wcy7rx3g7w4lj96byy9vlf9cini6nsafbv43yz9"))))
+        (base32 "1xhn20fd3cg2kfd6kg0jf928jixs7hs8npxmix8kszjyy65rbj84"))))
     (build-system gnu-build-system)
     (arguments
      (list #:phases
