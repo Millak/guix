@@ -16,7 +16,7 @@
 ;;; Copyright © 2025 John Kehayias <john.kehayias@protonmail.com>
 ;;; Copyright © 2025 Nicolas Graves <ngraves@ngraves.fr>
 ;;; Copyright © 2025, 2026 Maxim Cournoyer <maxim@guixotic.coop>
-;;; Copyright © 2025 Artyom V. Poptsov <poptsov.artyom@gmail.com>
+;;; Copyright © 2025, 2026 Artyom V. Poptsov <poptsov.artyom@gmail.com>
 ;;;
 ;;; This file is part of GNU Guix.
 ;;;
@@ -319,6 +319,49 @@ static analysis of the ELF binaries at hand.")
     (description "Libelf is a C library to access ELF object files.")
     (license license:lgpl2.0+)))
 
+(define-public libelfin
+  ;; It is the version that is required by the ripes package.
+  (let ((commit "c06ecb09c0d2145091119d15b911c54d2d378ea7")
+        (revision "0"))
+    (package
+      (name "libelfin")
+      (version (git-version "0.0.0" revision commit))
+      (source (origin
+                (method git-fetch)
+                (uri (git-reference
+                       (url "https://github.com/mortbopet/libelfin")
+                       (commit commit)))
+                (file-name (git-file-name name version))
+                (sha256
+                 (base32
+                  "1p81y84w7rbh5m5mipdma04iw2zd2gzf10bhdnsnmn1bmvq3srv1"))))
+      (build-system gnu-build-system)
+      (arguments
+       (list
+        ;; Tests seems to require specific versions of GCC to run.
+        #:tests? #f
+        #:make-flags #~(list "CXXFLAGS=-I../"
+                             (string-append "PREFIX=" #$output))
+        #:phases
+        #~(modify-phases %standard-phases
+            (add-after 'unpack 'patch-makefile
+              (lambda _
+                (substitute* (list "Makefile"
+                                   "elf/Makefile"
+                                   "dwarf/Makefile")
+                  (("-std=c\\+\\+0x") "-std=c++14"))))
+            (add-after 'patch-makefile 'patch-sources
+              (lambda _
+                (substitute* "elf/mmap_loader.cc"
+                  ;; Patch the file to use unbundled version of "cpp-mmaplib".
+                  (("\"external/cpp-mmaplib/mmaplib.h\"") "<mmaplib.h>"))))
+            (delete 'configure))))
+      (native-inputs (list cpp-mmaplib python-minimal-wrapper))
+      (home-page "https://github.com/mortbopet/libelfin")
+      (synopsis "C++11 ELF/DWARF parser")
+      (description "@code{libelfin} is a C++11 library for reading ELF
+binaries and DWARFv4 debug information.")
+      (license license:expat))))
 
 ;; This is a shared library version of libelf, currently only needed for ROCm
 ;; packages in (gnu packages rocm).
