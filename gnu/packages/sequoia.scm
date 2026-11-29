@@ -317,7 +317,7 @@ This Guix package is built to use the nettle cryptographic library.")
 (define-public sequoia
   (package
     (name "sequoia")
-    (version "2.4.1")
+    (version "2.5.0")
     (source #f)
     (build-system trivial-build-system)
     (arguments
