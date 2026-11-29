@@ -1121,7 +1121,7 @@ desired format.")
 (define-public git-pages
   (package
     (name "git-pages")
-    (version "0.10.1")
+    (version "0.10.2")
     (source
      (origin
        (method git-fetch)
@@ -1130,7 +1130,7 @@ desired format.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1wh52jbjxck53ijrrw7vbs4d6x53imnbc7p5nz8ixjy2qpnrnmgh"))))
+        (base32 "0qc3ym9lfywd689gzl79gddqrblsp1fz49xjiikyw6gvrq6zfmfk"))))
     (build-system go-build-system)
     (arguments
      (list
