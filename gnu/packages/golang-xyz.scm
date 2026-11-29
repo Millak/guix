@@ -31397,6 +31397,30 @@ standard library.")
      "This package provides XOR bitwise code engine.")
     (license license:expat)))
 
+(define-public go-github-com-tenthirtyam-go-vnc
+  (package
+   (name "go-github-com-tenthirtyam-go-vnc")
+   (version "1.0.2")
+   (source
+    (origin
+     (method git-fetch)
+     (uri (git-reference
+           (url "https://github.com/tenthirtyam/go-vnc")
+           (commit (string-append "v" version))))
+     (file-name (git-file-name name version))
+     (sha256
+      (base32 "0z2ddmakcjn7s4zhjxapnihhqzgqg5dsdxq2my7fzr6m3vmkr0f9"))))
+   (build-system go-build-system)
+   (arguments
+    (list
+     #:import-path "github.com/tenthirtyam/go-vnc"))
+   (home-page "https://github.com/tenthirtyam/go-vnc")
+   (synopsis "Go library for VNC")
+   (description
+    "This package provides a Go library for the VNC client protocol, compliant
+with RFC 6143.")
+   (license license:expat)))
+
 (define-public go-github-com-termie-go-shutil
   (package
     (name "go-github-com-termie-go-shutil")
