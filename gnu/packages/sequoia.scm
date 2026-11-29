@@ -128,14 +128,14 @@ This Guix package is built to use the nettle cryptographic library.")
 (define-public sequoia-sq
   (package
     (name "sequoia-sq")
-    (version "1.4.1")
+    (version "1.5.1")
     (source
      (origin
        (method url-fetch)
        (uri (crate-uri "sequoia-sq" version))
        (file-name (string-append name "-" version ".tar.gz"))
        (sha256
-        (base32 "14cck374a6znahiv53zp0rx5smki7wnx7nglwfvz08bw45gb3ilw"))))
+        (base32 "1wcmy7flrq1qyy8krrfzwcswg9qz64khzy4s2h2ii1r8k42ak5a5"))))
     (build-system cargo-build-system)
     (arguments
      `(#:imported-modules ((guix build copy-build-system)
@@ -144,25 +144,17 @@ This Guix package is built to use the nettle cryptographic library.")
                   ((guix build copy-build-system) #:prefix copy:)
                   (guix build utils))
        #:install-source? #f
-       #:features '("crypto-nettle"
-                    "sequoia-keystore/gpg-agent"
-                    "sequoia-keystore/openpgp-card"
-                    "sequoia-keystore/softkeys")
        #:cargo-test-flags
        (list "--"
              ;; The certificate has an expiration date.
-             "--skip=sq_autocrypt_import")
+             "--skip=sq_autocrypt_import"
+             ;; Not all test files included
+             "--skip=cli::download::sq_download")
        #:phases
        (modify-phases %standard-phases
          (add-after 'unpack 'set-asset-out-dir
            (lambda _
              (setenv "ASSET_OUT_DIR" "target/assets")))
-          ;; The 'install phase doesn't currently work with multiple features.
-          (replace 'install
-            (lambda* (#:key outputs features #:allow-other-keys)
-              (invoke "cargo" "install" "--offline" "--no-track"
-                      "--path" "." "--root" (assoc-ref outputs "out")
-                      "--features" (string-join features))))
          (add-after 'install 'install-more
            (lambda args
              (apply (assoc-ref copy:%standard-phases 'install)
