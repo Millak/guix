@@ -1384,7 +1384,7 @@ libraries providing most of the functionality of the original.")
 (define-public schemesh
   (package
     (name "schemesh")
-    (version "1.0.2")
+    (version "1.0.3")
     (source
      (origin
        (method git-fetch)
@@ -1393,7 +1393,7 @@ libraries providing most of the functionality of the original.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0ad174wxisv26766vv925pv7hnrbm3ad8jjwi1q83aggzzdn7q8i"))))
+        (base32 "0ff7yz8jdllry553hrczi75l5inj7b1f88qhzadj4wn9wgycgicz"))))
     (build-system gnu-build-system)
     (arguments
      (list
