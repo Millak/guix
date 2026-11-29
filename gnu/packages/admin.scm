@@ -363,7 +363,7 @@ characters can be replaced as well, as can UTF-8 characters.")
 (define-public hetznercloud-cli
   (package
     (name "hetznercloud-cli")
-    (version "1.70.2")
+    (version "1.71.0")
     (source
      (origin
        (method git-fetch)
@@ -372,7 +372,7 @@ characters can be replaced as well, as can UTF-8 characters.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "01nwzb25w48jqlzvwihavqppg7x4vklcabzl5a101qzyp3irsdch"))))
+        (base32 "1q751rk8d5lvrjad7hjnm5cmdg1q71phbhylv243mx35499k4hs4"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -411,6 +411,7 @@ characters can be replaced as well, as can UTF-8 characters.")
            go-github-com-spf13-viper
            go-github-com-stretchr-testify
            go-github-com-swaggest-assertjson
+           go-github-com-tenthirtyam-go-vnc
            go-go-uber-org-mock
            go-golang-org-x-crypto
            go-golang-org-x-exp
