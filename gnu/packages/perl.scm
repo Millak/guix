@@ -12127,8 +12127,8 @@ implementation of @dfn{Principal Component Analysis} (PCA).")
        (sha256
         (base32 "1nkln4fm4962b5jk1dp6lf635nnrj5a5pg1a5xmchvrfrc3asggw"))))
     (build-system perl-build-system)
-    (propagated-inputs
-     (list perl-xsloader))
+    ;; perl-xsloader is omitted, since it is included in Perl itself and
+    ;; adding it causes cyclic dependencies.
     (home-page "https://metacpan.org/dist/Storable")
     (synopsis "Persistence for Perl data structures")
     (description "Storable brings persistence to your Perl data structures
