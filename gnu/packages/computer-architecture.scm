@@ -29,6 +29,7 @@
   #:use-module (gnu packages boost)
   #:use-module (gnu packages compression)
   #:use-module (gnu packages cpp)
+  #:use-module (gnu packages elf)
   #:use-module (gnu packages electronics)
   #:use-module (gnu packages engineering)
   #:use-module (gnu packages graphviz)
@@ -41,6 +42,7 @@
   #:use-module (gnu packages python)
   #:use-module (gnu packages python-xyz)
   #:use-module (gnu packages qt)
+  #:use-module (gnu packages serialization)
   #:use-module (gnu packages shells))
 
 ;;; Strongly based on package gem5 in channel
@@ -156,78 +158,123 @@ processor microarchitecture.")
     (license license:bsd-3)))
 
 (define-public ripes
-  ;; Includes Qt6 support.
-  (let ((commit "720066f8d1c9f8d62fad058f44471763a0312084")
-        (revision "0"))
-    (package
-      (name "ripes")
-      (version (git-version "2.2.6" revision commit))
-      (source
-       (origin
-         (method git-fetch)
-         (uri (git-reference
-                (url "https://github.com/mortbopet/Ripes/")
-                (commit commit)
-                ;; TODO: Unbundle. Ripes recursively requires tones of non
-                ;; packaged dependencies in "external" directories.
-                (recursive? #t)))
-         (file-name (git-file-name name version))
-         (sha256
-          (base32 "1kkdc3y18h985zvgmhbdbms3zynygrg5f64w1lm948hffj58x7gy"))))
-      (build-system qt-build-system)
-      (arguments
-       (list
-        #:qtbase qtbase                   ;for Qt6
-        #:phases
-        #~(modify-phases %standard-phases
-            (add-after 'unpack 'disable-tests
-              (lambda _
-                (substitute* "test/CMakeLists.txt"
-                  ;; Fails with "Compared values are not the same"
-                  (("create_qtest\\(tst_riscv\\)") "")
-                  ;; Fails with "Internal test error"
-                  (("create_qtest\\(tst_reverse\\)") ""))))
-            (add-after 'unpack 'patch-bugs
-              (lambda* (#:key inputs #:allow-other-keys)
-                ;; TODO: Remove when fixed upstream.
-                ;; See https://github.com/mortbopet/Ripes/issues/388 and 62
-                (substitute*
-                    (string-append "external/VSRTL/external/cereal/include"
-                                   "/cereal/external/rapidjson/document.h")
-                  (("GenericStringRef& operator=.*")
-                   (string-append
-                    "GenericStringRef& operator=(const GenericStringRef& rhs)"
-                    " { s = rhs.s; return *this; }")))
-                ;; As suggested by error message itself.
-                (substitute* '("external/VSRTL/interface/vsrtl_vcdfile.cpp")
-                  (("#include <sstream>")
-                   "#include <sstream>\n#include <cstdint>"))
-                ;; As suggested by error message itself.
-                (substitute* '("external/VSRTL/interface/vsrtl_vcdfile.h")
-                  (("#include <map>")
-                   "#include <map>\n#include <cstdint>"))))
-            (add-before 'configure 'set-envs
-              (lambda* (#:key inputs #:allow-other-keys)
-                (setenv "VERILATOR_ROOT"
-                        (dirname
-                         (dirname
-                          (search-input-file inputs "/bin/verilator"))))))
-            (replace 'check             ;as for .github/workflows/test.yml
-              (lambda* (#:key tests? #:allow-other-keys)
-                (when tests?
-                  (for-each
-                   (lambda (f) (invoke f))
-                   (filter executable-file? (find-files "test"  "tst_")))))))
-        #:configure-flags
-        #~(list "-DRIPES_BUILD_VERILATOR_PROCESSORS=ON"
-                "-DRIPES_BUILD_TESTS=ON")))
-      (native-inputs
-       (list perl python-minimal-wrapper verilator))
-      (inputs
-       (list qtsvg qtcharts))
-      (home-page "https://github.com/mortbopet/Ripes/")
-      (synopsis "Visual computer architecture editor for RISCV")
-      (description
-       "Ripes is a visual computer architecture simulator and assembly code
-editor built for the RISCV instruction set architecture.")
-      (license license:expat))))
+  (package
+    (name "ripes")
+    (version "2.3.1")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/mortbopet/Ripes")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0mfcbjd59mdp5rlhvi98il7q2d64hj697gv3zikpk7ggzk1g1ma6"))))
+    (build-system qt-build-system)
+    (arguments
+     (list
+      #:qtbase qtbase                   ;for Qt6
+      #:configure-flags
+      #~(list (string-append "-DCMAKE_CXX_FLAGS=-I"
+                             #$(this-package-input "libelfin")
+                             "/include/libelfin/"
+                             " -I"
+                             #$(this-package-native-input "cereal")
+                             "/include/cereal/"
+                             " -I"
+                             #$(this-package-native-input "signals")
+                             " -I"
+                             #$(this-package-native-input "magic-enum")
+                             "/include/")
+              (string-append "-DCMAKE_LIBRARY_PATH="
+                             #$(this-package-input "libelfin")
+                             "/lib/")
+              "-DRIPES_BUILD_VERILATOR_PROCESSORS=ON"
+              "-DRIPES_BUILD_TESTS=ON")
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'unpack 'disable-tests
+            (lambda _
+              (substitute* "test/CMakeLists.txt"
+                ;; Fails with "Compared values are not the same"
+                (("create_qtest\\(tst_riscv\\)") "")
+                ;; Fails with "Internal test error"
+                (("create_qtest\\(tst_reverse\\)") ""))))
+          (add-after 'unpack 'patch-sources
+            (lambda _
+              (substitute* (list "src/isa/rvisainfo_common.h"
+                                 "src/isa/rv32isainfo.h"
+                                 "src/isa/mipsisainfo_common.h"
+                                 "src/loaddialog.cpp"
+                                 "src/elfinfostrings.h")
+                (("#include \"elfio/elf_types.hpp\"")
+                 ;; ELFIO types are now placed in "ELFIO" namespace.
+                 (string-append "#include \"elfio/elf_types.hpp\"\n"
+                                "using namespace ELFIO;\n")))
+              (substitute* "src/cli/programutilities.cpp"
+                ;; ELFIO reader sections are now wrapped in "std::unique_ptr"
+                ;; so we need to un-wrap it and pass a regular pointer to
+                ;; "symbol_section_accessor symbols".
+                (("symbol_section_accessor symbols\\(reader, elfSection\\)")
+                 (string-append
+                  "symbol_section_accessor symbols"
+                  "(reader, elfSection.get())")))))
+          (add-after 'unpack 'unbundle-external-dependencies
+            (lambda _
+              (substitute* "external/CMakeLists.txt"
+                (("FetchContent_MakeAvailable\\(libelfin\\)") "")
+                (("FetchContent_MakeAvailable\\(ELFIO\\)") ""))
+              (substitute* "CMakeLists.txt"
+                ;; Honor the Guix-provided flags.
+                (("set\\(CMAKE_CXX_FLAGS \"")
+                 "set(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} "))
+              (substitute* (list "src/CMakeLists.txt"
+                                 "src/cli/CMakeLists.txt"
+                                 "src/isa/CMakeLists.txt")
+                (("elfio::elfio") ""))
+              (substitute* "src/processors/RISC-V/rv5mc/rv5mc_control.h"
+                (("magic_enum/magic_enum\\.hpp") "magic_enum.hpp"))
+              (copy-recursively #$(package-source vsrtl)
+                                "external/VSRTL/")
+              ;; Unbundle dependencies of VSRTL.
+              (substitute*
+                  "external/VSRTL/include/VSRTL/interface/vsrtl_binutils.h"
+                (("magic_enum/magic_enum\\.hpp") "magic_enum.hpp"))
+              (substitute* "external/VSRTL/src/graphics/CMakeLists.txt"
+                (("cereal") ""))
+              (substitute* "external/VSRTL/CMakeLists.txt"
+                ;; Honor the Guix-provided flags.
+                (("set\\(CMAKE_CXX_FLAGS \"")
+                 "set(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} ")
+                (("FetchContent_MakeAvailable\\(cereal\\)")
+                 "")
+                (("FetchContent_MakeAvailable\\(magic-enum\\)")
+                 "find_package(magic_enum REQUIRED)")
+                (("FetchContent_Populate\\(signals\\)")
+                 ""))))
+          (add-before 'configure 'set-envs
+            (lambda* (#:key inputs #:allow-other-keys)
+              (setenv "VERILATOR_ROOT" #$(this-package-input "verilator"))))
+          (replace 'check             ;as for .github/workflows/test.yml
+            (lambda* (#:key tests? #:allow-other-keys)
+              (when tests?
+                (for-each
+                 (lambda (f) (invoke f))
+                 (filter executable-file? (find-files "test" "tst_")))))))))
+    (native-inputs
+     (list cereal
+           elfio
+           magic-enum
+           perl
+           pkg-config
+           python-minimal-wrapper
+           signals
+           vsrtl))
+    (inputs
+     (list libelfin qtsvg qtcharts verilator))
+    (home-page "https://github.com/mortbopet/Ripes/")
+    (synopsis "Visual computer architecture editor for RISC-V")
+    (description
+     "Ripes is a visual computer architecture simulator and assembly code
+editor built for the RISC-V instruction set architecture.")
+    (license license:expat)))
