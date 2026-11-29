@@ -5663,15 +5663,15 @@ programs that cannot use the window system directly.")
 (define-public perl-x11-xcb
   (package
     (name "perl-x11-xcb")
-    (version "0.19")
+    (version "0.25")
     (source (origin
               (method url-fetch)
               (uri (string-append
-                    "mirror://cpan/authors/id/M/MS/MSTPLBG/"
+                    "mirror://cpan/authors/id/Z/ZH/ZHMYLOVE/"
                     "X11-XCB-" version ".tar.gz"))
               (sha256
                (base32
-                "1rn8g0yy82v5zp12rhxic332dvqs63l7mykg028ngvccs7rllipp"))))
+                "0ys4pqiyr609sfkk1sjgj4lqlj4fp0pb56qc6a7rah00gh7dck89"))))
     (build-system perl-build-system)
     (arguments
      '(;; Disable parallel build to prevent a race condition.
