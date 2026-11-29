@@ -1505,15 +1505,29 @@ makes fork(2) safe to use in test cases.")
 (define-public perl-test-simple
   (package
     (name "perl-test-simple")
-    (version "1.302191")
+    (version "1.302226")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://cpan/authors/id/E/EX/EXODIST/"
                                   "Test-Simple-" version ".tar.gz"))
               (sha256
                (base32
-                "1ax7qlmkgy5b78vap8k6c0w3ajljz304zl4rmvf1vvzjqhmnabx8"))))
+                "107c30qmxwibq6xhcwa0fj6n6m02sgp5pcp2fkj3xyxhxribkpfa"))))
     (build-system perl-build-system)
+    (native-inputs (list perl-json-maybexs
+                         perl-module-pluggable
+                         perl-sub-name
+                         perl-term-readkey
+                         perl-term-size-any
+                         perl-unicode-linebreak)) ;also has Unicode::GCString
+    (propagated-inputs (list perl-data-dumper
+                             perl-exporter
+                             perl-file-temp
+                             perl-pathtools ;File::Spec
+                             perl-scalar-list-utils ;Scalar::Util
+                             perl-storable
+                             perl-term-table
+                             perl-time-hires))
     (synopsis "Basic utilities for writing tests")
     (description
      "Test::Simple contains basic utilities for writing tests.")
