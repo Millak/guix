@@ -229,14 +229,13 @@ the 'SSL_CERT_FILE' and 'SSL_CERT_DIR' environment variables."
 
   (define (render progress)
     (match-let* (((english-label . percent) progress)
+                 (translated-label (translate-progress-label english-label))
                  (width (max (- (current-terminal-columns)
-                                (terminal-string-width english-label) 7)
+                                (terminal-string-width translated-label) 7)
                              3))
                  (bar (progress-bar percent width)))
       (erase-current-line error-port)
-      (format error-port "~a ~3,d% ~a"
-              (translate-progress-label english-label)
-              percent bar)
+      (format error-port "~a ~3,d% ~a" translated-label percent bar)
       (force-output error-port)))
 
   (let ((line (read-delimited line-delimiter port)))
