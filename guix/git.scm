@@ -55,6 +55,7 @@
   #:use-module (srfi srfi-26)
   #:use-module (srfi srfi-34)
   #:use-module (srfi srfi-35)
+  #:use-module (srfi srfi-71)
   #:export (%repository-cache-directory
             honor-system-x509-certificates!
 
@@ -97,9 +98,9 @@
   (make-parameter (string-append (cache-directory #:ensure? #f)
                                  "/checkouts-v2")))
 
-(define (honor-system-x509-certificates!)
-  "Use the system's X.509 certificates for Git checkouts over HTTPS.  Honor
-the 'SSL_CERT_FILE' and 'SSL_CERT_DIR' environment variables."
+(define (system-x509-certificates)
+  "Return two values, the filename of the certificate bundle or false, and the
+name of the directory containing certificates or false."
   ;; On distros such as CentOS 7, /etc/ssl/certs contains only a couple of
   ;; files (instead of all the certificates) among which "ca-bundle.crt".  On
   ;; other distros /etc/ssl/certs usually contains the whole set of
@@ -118,10 +119,17 @@ the 'SSL_CERT_FILE' and 'SSL_CERT_DIR' environment variables."
                              "/etc/ssl/certs/ca-certificates.crt"
                              "/etc/ssl/certs/ca-bundle.crt")))
         (directory (or (getenv "SSL_CERT_DIR") "/etc/ssl/certs")))
-    (and (or file
-             (and=> (stat directory #f)
-                    (lambda (st)
-                      (> (stat:nlink st) 2))))
+    (values file
+            (and=> (stat directory #f)
+                   (lambda (st)
+                     (and (> (stat:nlink st) 2)
+                          directory))))))
+
+(define (honor-system-x509-certificates!)
+  "Use the system's X.509 certificates for Git checkouts over HTTPS.  Honor
+the 'SSL_CERT_FILE' and 'SSL_CERT_DIR' environment variables."
+  (let* ((file directory (system-x509-certificates)))
+    (and file
          (begin
            (set-tls-certificate-locations! directory file)
            #t))))
@@ -258,6 +266,14 @@ the 'SSL_CERT_FILE' and 'SSL_CERT_DIR' environment variables."
 
 (define (invoke-git . args)
   "Invoke %git with ARGS while parsing output into progress bars."
+  (define certificates
+    (let* ((file directory (system-x509-certificates)))
+      `(,@(if file
+              (list "-c" (string-append "http.sslCAInfo=" file))
+              '())
+        ,@(if directory
+              (list "-c" (string-append "http.sslCAPath=" directory))
+              '()))))
   (match-let* (((input . output) (pipe))
                ;; Git prints progress to STDERR, STDOUT is used for messages
                ;; that we do not want to show when using this wrapper.
@@ -266,6 +282,7 @@ the 'SSL_CERT_FILE' and 'SSL_CERT_DIR' environment variables."
                (null-device (open-output-file "/dev/null"))
                (args* `(,%git
                         "-c" "color.ui=false" ;ensure color is disabled.
+                        ,@certificates
                         ,@args))
                (pid (spawn %git args*
                            #:output null-device
