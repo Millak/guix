@@ -38,6 +38,7 @@
 ;; Copyright © 2026 Sergio Pastor Pérez <sergio.pastorperez@gmail.com>
 ;; Copyright © 2026 Andreas Enge <andreas@enge.fr>
 ;; Copyright © 2026 Untrusem <mysticmoksh@riseup.net>
+;; Copyright © 2026 Luca Kredel <luca.kredel@web.de>
 ;;
 ;; Copying and distribution of this file, with or without modification, are
 ;; permitted in any medium without royalty provided the copyright notice and
@@ -48,12 +49,19 @@
 
  (entry (commit "23d191c3824341a7d4d074bebe60f3bf7aa9ccf0")
         (title
-         (en "Default Bash profile skeleton no longer resets search paths"))
+         (en "Default Bash profile skeleton no longer resets search paths")
+         (de "Voreingestelltes Bash-Profilgerüst setzt Suchpfade nicht länger
+zurück"))
         (body
          (en "Previously on Guix System, the default Bash profile skeleton
 @file{/etc/skel/.bash_profile} (@code{%default-bash-profile}, part of
 @code{default-skeletons}) included a command to merge and set search paths via
-@command{guix package --search-paths}.  Now it's removed.")))
+@command{guix package --search-paths}.  Now it's removed.")
+         (de "Das auf Guix System voreingestellte Bash-Profilgerüst
+@file{/etc/skel/.bash_profile} (@code{%default-bash-profile}, Teil von
+@code{default-skeletons}), beinhaltete in der Vergangenheit einen Befehl zum
+Zusammenführen und Setzen von Suchpfaden via @command{guix package
+--search-paths}.  Dieser ist nun entfernt.")))
 
  (entry (commit "1aa75f08e1cc35c89044f73708e5f42d2fc1172c")
         (title
