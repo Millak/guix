@@ -203,6 +203,8 @@ the 'SSL_CERT_FILE' and 'SSL_CERT_DIR' environment variables."
 (define (read-progress port)
   "Parse and print Git CLI progress from PORT."
 
+  (define error-port (current-error-port))
+
   ;; Characters that delimit a progress line from the Git CLI output.
   (define line-delimiter "\r\n")
 
@@ -227,22 +229,25 @@ the 'SSL_CERT_FILE' and 'SSL_CERT_DIR' environment variables."
 
   (define (render progress)
     (match-let* (((english-label . percent) progress)
-                 (port (current-error-port))
                  (width (max (- (current-terminal-columns)
                                 (terminal-string-width english-label) 7)
                              3))
                  (bar (progress-bar percent width)))
-      (erase-current-line port)
-      (format port "~a ~3,d% ~a"
+      (erase-current-line error-port)
+      (format error-port "~a ~3,d% ~a"
               (translate-progress-label english-label)
               percent bar)
-      (force-output port)))
+      (force-output error-port)))
 
   (let ((line (read-delimited line-delimiter port)))
-    (unless (eof-object? line)
-      (and=> (line->progress line)
-             render)
-      (read-progress port))))
+    (if (eof-object? line)
+        (begin
+          (erase-current-line error-port)
+          (force-output error-port))
+        (begin
+          (and=> (line->progress line)
+                 render)
+          (read-progress port)))))
 
 (define-condition-type &git-cli-error &error
   git-cli-error?
