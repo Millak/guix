@@ -1016,11 +1016,10 @@ infamous 'Wanda the Fish'.")
        (method git-fetch)
        (uri (git-reference
              (url "https://github.com/mate-desktop/atril")
-             (commit (string-append "v" version))
-             (recursive? #t)))
+             (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0d90llj94rmanv40fgkqhdrvp41sfm5ajxz9scrnn8z5azd0r572"))))
+        (base32 "1aplavbjgwha1k1w4ir1mz16hshy2zh4x95k8ivxix32wf8y50rc"))))
     (build-system glib-or-gtk-build-system)
     (arguments
      (list
@@ -1041,6 +1040,18 @@ infamous 'Wanda the Fish'.")
                 (substitute* "backend/epub/epub-document.c"
                   (("/usr/share/javascript/mathjax")
                    mathjax-path))) #t))
+          (add-after 'unpack 'use-libegg
+            (lambda _
+              (substitute* "shell/Makefile.am"
+                (("^atril_LDFLAGS = " assign)
+                 (string-append assign "-legg ")))
+              (substitute* "cut-n-paste/Makefile.am"
+                (("^(SUBDIRS = .*) smclient" _ keep) keep))
+              (substitute* '("configure.ac"
+                             "help/reference/shell/Makefile.am"
+                             "po/POTFILES.in"
+                             "shell/Makefile.am")
+                ((".*/smclient/.*") ""))))
           (add-after 'bootstrap 'fix-introspection-install-dir
             (lambda _
               (substitute* '("configure")
@@ -1095,6 +1106,7 @@ infamous 'Wanda the Fish'.")
                   gtk+
                   js-mathjax
                   libcanberra
+                  libegg
                   libsecret
                   libspectre
                   libtiff
