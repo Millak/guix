@@ -79,7 +79,7 @@
 (define-public remmina
   (package
     (name "remmina")
-    (version "1.4.43")
+    (version "1.4.44")
     (source
      (origin
        (method git-fetch)
@@ -89,7 +89,7 @@
          (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1hk8g26z10illchjr59l5fm2vjps85nnm7ir9l2yx9sn34v3cxpf"))))
+        (base32 "1i1kdncqvnkkd7jibxynj9s4zrcr9b41c5y39aaasa4pdjps116x"))))
     (build-system cmake-build-system)
     (arguments
      `(#:tests? #f                      ; No target
