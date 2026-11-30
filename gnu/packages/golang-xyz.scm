@@ -6955,7 +6955,7 @@ code is based on the Go-based PHaul implementation from the CRIU repository.")
   (package
     (inherit go-github-com-cheggaaa-pb)
     (name "go-github-com-cheggaaa-pb-v3")
-    (version "3.1.7")
+    (version "3.3.0")
     (source
      (origin
        (method git-fetch)
@@ -6964,7 +6964,7 @@ code is based on the Go-based PHaul implementation from the CRIU repository.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1zbqjc7phdsa4p66j3nrpbgrdq171nvqma99bq6d3w373lnl1q67"))))
+        (base32 "1i43vwqy34m4d2zx35zrz897rnsjwhyi93awv5pr5wfy5qg6m0p6"))))
     (arguments
      (list
       #:import-path "github.com/cheggaaa/pb/v3"
