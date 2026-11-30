@@ -82,7 +82,7 @@
 (define-public parallel
   (package
     (name "parallel")
-    (version "20261022")
+    (version "20261122")
     (outputs '("out" "doc"))
     (source
      (origin
@@ -90,7 +90,7 @@
       (uri (string-append "mirror://gnu/parallel/parallel-"
                           version ".tar.bz2"))
       (sha256
-       (base32 "0m9s8p2zh22cgrx67p2bil5y1yz9znyb533qii2gckjas7ad5c2g"))
+       (base32 "0vxa0f23h8mkh0rval9l95l712q921z6n4qspj7wcq95925gdlwm"))
       (snippet
        '(begin
           (use-modules (guix build utils))
