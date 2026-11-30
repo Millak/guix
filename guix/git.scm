@@ -287,8 +287,16 @@ the 'SSL_CERT_FILE' and 'SSL_CERT_DIR' environment variables."
                (pid (spawn %git args*
                            #:output null-device
                            #:error output
-                           ;; Set and easy to parse locale.
-                           #:environment (cons "LC_ALL=C" (environ)))))
+                           #:environment (cons*
+                                          ;; Set and easy to parse locale.
+                                          "LC_ALL=C"
+                                          ;; Ignore user config from
+                                          ;; '~/.gitconfig'.
+                                          "GIT_CONFIG_GLOBAL="
+                                          ;; Ignore system config from
+                                          ;; '/etc/gitconfig'.
+                                          "GIT_CONFIG_SYSTEM="
+                                          (environ)))))
     (close-port output)
     (read-progress input)
     (match-let* (((id . status) (waitpid pid)))
