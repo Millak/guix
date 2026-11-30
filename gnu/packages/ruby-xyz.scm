@@ -7335,6 +7335,46 @@ The output can be customized with a formatting system.")
     (home-page "https://github.com/kyrylo/latest_ruby")
     (license license:zlib)))
 
+(define-public ruby-pru
+  (package
+    (name "ruby-pru")
+    (version "0.3.1")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/grosser/pru")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1spjg715ffhxrnh4fwf614nm698pd7ld47lxw5vra3avxq8lphag"))))
+    (build-system ruby-build-system)
+    (arguments
+     (list
+      #:test-target "default"
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'unpack 'patch-pru.gemspec
+            (lambda _
+              (substitute* "pru.gemspec"
+                (("git ls-files lib") "find lib -type f -print"))))
+          (add-before 'check 'drop-unneeded-gems
+            (lambda _
+              (substitute* "Rakefile"
+                (("require 'bundler/setup'") "")
+                (("require 'bump/tasks'") "")))))))
+    (native-inputs
+     ;; For tests
+     (list ruby-bump
+           ruby-rspec))
+    (home-page "https://github.com/grosser/pru")
+    (synopsis "Pipeable Ruby")
+    (description
+     "This package provides @command{pru}, a command that leverages Ruby
+scripts as filters, working as a higher-level replacement for typical text
+processing tools (like sed, awk etc.).")
+    (license license:expat)))
+
 (define-public ruby-pry
   (package
     (name "ruby-pry")
