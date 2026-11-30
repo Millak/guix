@@ -828,7 +828,7 @@ for Golang projects via modular Makefiles and GitHub Actions.")
 (define-public go-github-com-bool64-shared
   (package
     (name "go-github-com-bool64-shared")
-    (version "0.1.5")
+    (version "0.1.7")
     (source
      (origin
        (method git-fetch)
@@ -837,7 +837,7 @@ for Golang projects via modular Makefiles and GitHub Actions.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "157k7vw9cq84i5yy8bab8n1dk2lc9cmz8kjjy710ic9lwridmnf8"))))
+        (base32 "01d6wpf06bwpb228ndgd02m7rn4ngprczvbq2c0wyajr9rhqxswx"))))
     (build-system go-build-system)
     (arguments
      (list
