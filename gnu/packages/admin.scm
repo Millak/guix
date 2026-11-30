@@ -376,11 +376,21 @@ characters can be replaced as well, as can UTF-8 characters.")
     (build-system go-build-system)
     (arguments
      (list
-      #:tests? #f
       #:install-source? #f
       #:import-path "github.com/hetznercloud/cli/cmd/hcloud"
       #:unpack-path "github.com/hetznercloud/cli"
       #:test-subdirs #~(list "../../...")         ;test the whole library
+      #:test-flags
+      ;; XXX: expected call at <...> doesn't match the argument at index 2.
+      #~(list "-skip" (string-join
+                       (list "TestCreate"
+                             "TestCreateImage"
+                             "TestCreateJSON"
+                             "TestCreateManagedJSON"
+                             "TestCreatePrimaryIPs"
+                             "TestCreateProtection"
+                             "TestCreateUploadedJSON")
+                       "|"))
       #:phases
       #~(modify-phases %standard-phases
           (add-after 'install 'install-completions
