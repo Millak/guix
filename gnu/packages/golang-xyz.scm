@@ -18452,16 +18452,16 @@ Golang.")
 (define-public go-github-com-jedib0t-go-pretty-v6
   (package
     (name "go-github-com-jedib0t-go-pretty-v6")
-    (version "6.6.7")
+    (version "6.9.3")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/jedib0t/go-pretty")
-             (commit (string-append "v" version))))
+              (url "https://github.com/jedib0t/go-pretty")
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "122zmbcrxvl0yvpcq56p4hhcasf7lmprmka4fa00hkpr0m0rrbxq"))))
+        (base32 "12h7zkr9rc0frslfq8vw825js4axm6mj85gh4j12r2mr1d5clp6f"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -18473,6 +18473,7 @@ Golang.")
            go-github-com-stretchr-testify))
     (propagated-inputs
      (list go-github-com-mattn-go-runewidth
+           go-github-com-rivo-uniseg
            go-golang-org-x-sys
            go-golang-org-x-term
            go-golang-org-x-text))
