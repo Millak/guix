@@ -12161,11 +12161,11 @@ with Emacs.")
 
 (define-public emacs-verilog-mode
   ;; No releases, nor tags.
-  (let ((commit "54a0c9b5025aa73f585fc18560d724a60ca2e86c")
+  (let ((commit "0743d33546eabc8309afc006a9bf19acfefb6d46")
         (revision "0"))
     (package
       (name "emacs-verilog-mode")
-      (version (git-version "2026.02.18" revision commit))
+      (version (git-version "2026.11.28" revision commit))
       (source
        (origin
          (method git-fetch)
@@ -12174,7 +12174,7 @@ with Emacs.")
                 (commit commit)))
          (file-name (git-file-name name version))
          (sha256
-          (base32 "1zaf8b41nc3kfh6021lfpsfdpi3yki8sxgz1fpi5yafhb39y7bh6"))))
+          (base32 "1kwr6rk3hbr3znbqcii35ibnhmk1gp6272rpzc71gvrdsafw9xqn"))))
       (build-system emacs-build-system)
       (arguments
        (list
