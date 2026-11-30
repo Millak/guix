@@ -41146,6 +41146,13 @@ Only request builds for the given @var{systems}.
 Minimum disk space (in GiB) that must be available in the store and in
 @file{/tmp} before starting a build.
 
+@item @code{ttl} (default: @code{(* 5 24 3600)})
+``Time to live'' of build results in seconds.
+
+The @command{cuirass remote-worker} process creates garbage collector
+roots for its build results, preventing them from being deleted, and
+periodically removes any root that is older than this value.
+
 @item @code{log-file} (default: @code{"/var/log/cuirass-remote-worker.log"})
 Location of the log file.
 

@@ -439,6 +439,8 @@
                     (default (list (%current-system))))
   (minimum-disk-space cuirass-remote-worker-minimum-disk-space
                       (default 5))
+  (ttl              cuirass-remote-worker-ttl
+                    (default (* 5 24 3600)))
   (log-file         cuirass-remote-worker-log-file ;string
                     (default "/var/log/cuirass-remote-worker.log"))
   (publish-port     cuirass-remote-worker-configuration-publish-port ;int
@@ -468,7 +470,7 @@
 CONFIG."
   (match-record config <cuirass-remote-worker-configuration>
     (cuirass workers server systems log-file publish-port
-             minimum-disk-space
+             minimum-disk-space ttl
              substitute-urls public-key private-key)
     (list (shepherd-service
            (documentation "Run Cuirass remote build worker.")
@@ -482,6 +484,8 @@ CONFIG."
                                           #$(number->string workers))
                            (string-append "--minimum-disk-space="
                                           #$(number->string minimum-disk-space))
+                           (string-append "--ttl="
+                                          #$(number->string ttl) "s")
                            #$@(if server
                                   (list (string-append "--server=" server))
                                   '())
