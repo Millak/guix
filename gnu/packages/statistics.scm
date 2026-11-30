@@ -216,14 +216,14 @@ This package also provides @command{xls2csv} to export Excel files to CSV.")
 (define-public pspp
   (package
     (name "pspp")
-    (version "2.1.3")
+    (version "2.1.4")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://gnu/pspp/pspp-" version ".tar.gz"))
        (sha256
         (base32
-         "09r7vxvharq4x9ijc9cmmifw9s3lfry7bzj1zcr50a0gy80vr5ah"))))
+         "1fyfazwrrvlggima2h1zj9c99gk325bgyyc58cbs96kw28lplgmj"))))
     (build-system gnu-build-system)
     (arguments
      (list #:phases
