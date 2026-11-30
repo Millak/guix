@@ -275,7 +275,9 @@ the 'SSL_CERT_FILE' and 'SSL_CERT_DIR' environment variables."
         (raise (condition
                 (&git-cli-error
                  (program %git)
-                 (arguments args*)
+                 (arguments (match args*
+                              ((_ args ...)
+                               args)))
                  (exit-status (status:exit-val status))
                  (term-signal (status:term-sig status))
                  (stop-signal (status:stop-sig status))))))
