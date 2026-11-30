@@ -380,6 +380,9 @@ characters can be replaced as well, as can UTF-8 characters.")
       #:import-path "github.com/hetznercloud/cli/cmd/hcloud"
       #:unpack-path "github.com/hetznercloud/cli"
       #:test-subdirs #~(list "../../...")         ;test the whole library
+      #:build-flags
+      #~(list (string-append "-ldflags=-X github.com/hetznercloud/cli/"
+                             "internal/version.Version=" #$version))
       #:test-flags
       ;; XXX: expected call at <...> doesn't match the argument at index 2.
       #~(list "-skip" (string-join
