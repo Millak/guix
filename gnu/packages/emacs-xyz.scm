@@ -5613,8 +5613,8 @@ and ease-of-key score.  Most frequently used commands have most easy keys.")
 (define-public emacs-xdg-launcher
   ;; XXX: Upstream did not tag any commit so far.  Base version is extracted
   ;; from Version keyword.
-  (let ((commit "ca774d066c2049ef1bcf73ebd690664ca3fc0642")
-        (revision "0"))
+  (let ((commit "b4910f4666e979a1cf26a7fc5b2d28b574cfbc96")
+        (revision "1"))
     (package
       (name "emacs-xdg-launcher")
       (version (git-version "0.1" revision commit))
@@ -5626,7 +5626,7 @@ and ease-of-key score.  Most frequently used commands have most easy keys.")
                (commit commit)))
          (file-name (git-file-name name version))
          (sha256
-          (base32 "1k4q96zs7k6bfgkcg05zqjvkfyhaxv3q3br56y0dwi70vyn1nwjq"))))
+          (base32 "1mddyc1zimxcpbw43q7vaj1q2mci35y07w9pq56ng0r3j31yp5gl"))))
       (build-system emacs-build-system)
       (arguments
        (list #:tests? #f))              ; No tests upstream
