@@ -5657,22 +5657,13 @@ Go.")
   (package/inherit go-filippo-io-age
     (name "age")
     (arguments
-     (substitute-keyword-arguments
-         (package-arguments go-filippo-io-age)
-       ((#:tests? _ #t) #f)
+     (substitute-keyword-arguments arguments
+       ((#:import-path _) "filippo.io/age/cmd/...")
        ((#:install-source? _ #t) #f)
+       ((#:tests? _ #t) #f)
        ((#:unpack-path _ "") "filippo.io/age")
        ((#:phases phases '%standard-phases)
         #~(modify-phases #$phases
-            (replace 'build
-              (lambda* (#:key import-path #:allow-other-keys #:rest arguments)
-                (for-each
-                 (lambda (cmd)
-                   (apply (assoc-ref #$phases 'build)
-                          `(,@arguments
-                            #:import-path ,(string-append import-path cmd))))
-                 (list "/cmd/age"
-                       "/cmd/age-keygen"))))
             (add-after 'install 'install-man-pages
               (lambda _
                 (let ((man (string-append #$output "/man/man1/")))
