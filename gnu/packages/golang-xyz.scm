@@ -559,6 +559,45 @@ for simple and complex terminal applications, either inline, full-window, or a
 mix of both.")
     (license license:expat)))
 
+(define-public go-charm-land-huh-v2
+  (package
+    (name "go-charm-land-huh-v2")
+    (version "2.0.3")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/charmbracelet/huh")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0481sw95k1513r2n6jjcm75c61pmz0d4mpvzjgi1ca4y54w6k0q0"))
+       (snippet
+        ;; Submodules with their own go.mod files and packaged separately.
+        #~(begin (use-modules (guix build utils))
+                 (delete-file-recursively "examples")))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:import-path "charm.land/huh/v2"))
+    (propagated-inputs
+     (list go-charm-land-bubbles-v2
+           go-charm-land-bubbletea-v2
+           go-charm-land-lipgloss-v2
+           go-github-com-catppuccin-go
+           go-github-com-charmbracelet-x-ansi
+           go-github-com-charmbracelet-x-exp-ordered
+           go-github-com-charmbracelet-x-exp-strings
+           go-github-com-charmbracelet-x-term
+           go-github-com-charmbracelet-x-xpty
+           go-github-com-mitchellh-hashstructure-v2))
+    (home-page "https://charm.land/huh")
+    (synopsis "Terminal forms and prompts️ for Go")
+    (description
+     "Package huh provides components to build terminal-based forms and
+prompts.")
+    (license license:expat)))
+
 (define-public go-charm-land-lipgloss-v2
   (package
     (name "go-charm-land-lipgloss-v2")
