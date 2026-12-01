@@ -32002,6 +32002,32 @@ document.")
 another.")
     (license license:expat)))
 
+(define-public go-github-com-timandy-routine
+  (package
+    (name "go-github-com-timandy-routine")
+    (version "1.1.6")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/timandy/routine")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1hgj0wdlykgcmrrf1nv5svfmd0w5f33449vdhgpzy0hx217qf1mq"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:import-path "github.com/timandy/routine"))
+    (native-inputs (list go-github-com-stretchr-testify))
+    (home-page "https://github.com/timandy/routine")
+    (synopsis "ThreadLocal for Golang")
+    (description
+     "@code{routine} encapsulates and provides some easy-to-use,
+non-competitive,high-performance @code{goroutine} context access interfaces,
+which can help you access coroutine context information more gracefully.")
+    (license license:asl2.0)))
+
 (define-public go-github-com-timshannon-bolthold
   (package
     (name "go-github-com-timshannon-bolthold")
