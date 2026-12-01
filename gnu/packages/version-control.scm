@@ -5135,6 +5135,60 @@ Git project instead of @command{git filter-branch}.")
     (license (list license:expat ;; Main license.
                    license:gpl2)))) ;; For test harness.
 
+(define-public gitleaks
+  (package
+    (name "gitleaks")
+    (version "8.30.1")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/gitleaks/gitleaks")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "04qx06wxrdp8g27r80ghqcm8klcskrpcsn9671z5aw0rdfgg9r4p"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:install-source? #f
+      #:import-path "github.com/zricethezav/gitleaks/v8"
+      #:build-flags
+      #~(list (string-append "-ldflags=-X github.com/zricethezav/gitleaks/"
+                             "v8/version.Version=v"
+                             #$version))
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'install 'rename-binary
+            (lambda _
+              (with-directory-excursion #$output
+                (rename-file "bin/v8" "bin/gitleaks")))))))
+    (native-inputs
+     (list git-minimal
+           go-github-com-bobusumisu-aho-corasick
+           go-github-com-charmbracelet-lipgloss
+           go-github-com-fatih-semgroup
+           go-github-com-gitleaks-go-gitdiff
+           go-github-com-google-go-cmp
+           go-github-com-h2non-filetype
+           go-github-com-hashicorp-go-version
+           go-github-com-lucasjones-reggen
+           go-github-com-masterminds-sprig-v3
+           go-github-com-mholt-archives
+           go-github-com-rs-zerolog
+           go-github-com-spf13-cobra
+           go-github-com-spf13-viper
+           go-github-com-stretchr-testify
+           go-github-com-wasilibs-go-re2
+           go-golang-org-x-exp))
+    (home-page "https://github.com/gitleaks/gitleaks")
+    (synopsis "Secret scanner for files and git repositories")
+    (description
+     "Gitleaks is a tool for detecting secrets like passwords, API keys,
+and tokens in git repos, files, and whatever else you wanna throw at it
+via stdin.")
+    (license license:expat)))
+
 (define-public gitlint
   (package
     (name "gitlint")
