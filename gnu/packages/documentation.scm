@@ -403,7 +403,7 @@ additional metadata about the object to which the docstring belongs.")
 (define-public zeal
   (package
     (name "zeal")
-    (version "0.8.1")
+    (version "0.9.2")
     (source
      (origin
        (method git-fetch)
@@ -412,7 +412,7 @@ additional metadata about the object to which the docstring belongs.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "02bbg2m50awhbf5vyfnx2843fbvlpbvc08yr4q4n4dvfp7skqs0l"))))
+        (base32 "1s5dan2fw5q6r87v2abzfdhpj313bl2hc829plfpc9ksicbp5dnb"))))
     (build-system qt-build-system)
     (arguments
       (list
@@ -425,6 +425,7 @@ additional metadata about the object to which the docstring belongs.")
            libarchive
            sqlite
            qtdeclarative
+           qtsvg
            qtwayland
            qtwebchannel
            qtwebengine
