@@ -36,7 +36,7 @@
 (define-public i2pd
   (package
     (name "i2pd")
-    (version "2.61.0")
+    (version "3.0.0")
     (source
      (origin
        (method git-fetch)
@@ -45,7 +45,7 @@
              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0hvdx47yf5dn6g54sazwqrrr275fcd76djnv609il68kmrirxw3m"))))
+        (base32 "0lxlbxpcqsw78lwbxiwrjl11a3lyrrmw9wfip7a1j6i78l02120a"))))
     (build-system cmake-build-system)
     (native-inputs (list check pkg-config))
     (inputs
@@ -54,6 +54,7 @@
      (list
       #:configure-flags
       #~(list (string-append "-S" #$source "/build")
+              "-DCMAKE_CXX_STANDARD=20"
               "-DWITH_UPNP=ON"
               "-DBUILD_SHARED_LIBS=ON")))
     (home-page "https://i2pd.website/")
