@@ -5443,16 +5443,16 @@ This package provides a cleaner interface to access this information.")
 (define-public hut
   (package
     (name "hut")
-    (version "0.8.0")
+    (version "0.9.0")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://git.sr.ht/~xenrox/hut")
-             (commit (string-append "v" version))))
+              (url "https://git.sr.ht/~xenrox/hut")
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0q8g43szgj16jhhzj1y362a85cxmrf6kmy0czrgjhlp5xirnmcbm"))))
+        (base32 "093db11ndjfdyjdw67p74w1zvqflcx7sv47zvphjswbcjgq87fw6"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -5469,18 +5469,17 @@ This package provides a cleaner interface to access this information.")
             (lambda* (#:key import-path #:allow-other-keys)
               (with-directory-excursion (string-append "src/" import-path)
                 (invoke "make" "install"
-                        (string-append "PREFIX=" #$output))))))
-      #:test-flags #~(list "-vet=off")))
+                        (string-append "PREFIX=" #$output))))))))
     (native-inputs
-     (list scdoc))
-    (inputs
-     (list go-codeberg-org-emersion-go-scfg
-           go-git-sr-ht-emersion-gqlclient
+     (list go-charm-land-huh-v2
+           go-charm-land-lipgloss-v2
+           go-codeberg-org-emersion-go-scfg
+           go-git-xenrox-net-xenrox-gqlclient
            go-github-com-dustin-go-humanize
            go-github-com-google-shlex
-           go-github-com-juju-ansiterm
            go-github-com-spf13-cobra
-           go-golang-org-x-term))
+           go-golang-org-x-term
+           scdoc))
     (home-page "https://git.sr.ht/~xenrox/hut")
     (synopsis "CLI tool for sr.ht")
     (description "@command{hut} is a CLI tool for
