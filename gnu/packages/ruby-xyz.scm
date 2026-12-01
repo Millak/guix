@@ -5464,6 +5464,12 @@ another.")
      (list
       #:phases
       #~(modify-phases %standard-phases
+          (add-after 'unpack 'patch
+            (lambda _
+              ;; Sent upstream as https://github.com/markaby/markaby/pull/55
+              (substitute* "spec/markaby/markaby_spec.rb"
+                (("builder\\.singleton_methods\\.should == \\[:one, :three\\]")
+                 "builder.singleton_methods.should match_array([:one, :three])"))))
           ;; Run rspec manually without using the Rakefile, as the versions of
           ;; Rake and RSpec 2 are incompatible:
           ;;
