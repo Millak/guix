@@ -36,6 +36,7 @@
 ;;; Copyright © 2025 Adrien 'neox' Bourmault <neox@gnu.org>
 ;;; Copyright © 2026 Tomás Ortín Fernández (quanrong) <quanrong@mailbox.org>
 ;;; Copyright © 2026 Jonathan Brielmaier <jonathan.brielmaier@web.de>
+;;; Copyright © 2026 Hennadii Stepanov <hebasto@gmail.com>
 ;;;
 ;;; This file is part of GNU Guix.
 ;;;
@@ -804,26 +805,25 @@ python-axolotl.")
 (define-public python-oscrypto
   (package
     (name "python-oscrypto")
-    (version "1.3.0")
+    ;; 1.3.0 (2022-03-18); the latest changes provide fixes for Python 3.12+
+    ;; and OpenSSL 3.
+    (properties '((commit . "76bfdcb7285d856c44f8d0fbafe0ecca1c6d2f8b")
+                  (revision . "0")))
+    (version (git-version "1.3.0"
+                          (assoc-ref properties
+                                     'revision)
+                          (assoc-ref properties
+                                     'commit)))
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-              (url "https://github.com/wbond/oscrypto/")
-              (commit version)))
+             (url "https://github.com/wbond/oscrypto/")
+             (commit (assoc-ref properties
+                                'commit))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1v5wkmzcyiqy39db8j2dvkdrv2nlsc48556h73x4dzjwd6kg4q0a"))
-       (patches
-        (list
-         (origin
-           (method url-fetch)
-           (uri
-            (string-append "https://github.com/wbond/oscrypto/commit/"
-                           "3865f5d528740aa1205d16ddbee84c5b48aeb078.patch"))
-           (sha256
-            (base32
-             "1lnvh5w4x5g4vnl8l078znd040zc6k4y18dzksbj7ydad3hrq73p")))))))
+        (base32 "0br5ypafg86g4vbqy6k7yhpwl951yv5hldd8b2zsmqr5kd9151rg"))))
     (build-system pyproject-build-system)
     (arguments
      (list
