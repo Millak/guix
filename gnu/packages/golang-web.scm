@@ -1688,6 +1688,34 @@ Gemini clients and servers.")
 2019.")
     (license license:expat)))
 
+(define-public go-git-xenrox-net-xenrox-gqlclient
+  (package
+    (name "go-git-xenrox-net-xenrox-gqlclient")
+    (version "0.0.0-20261013122745-4b10ed6de33b")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://git.xenrox.net/~xenrox/gqlclient")
+              (commit (go-version->git-ref version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "10arbrlbmygyln14rlm3jvzgqz1xbxlcxw8l8nxrn4d45whvgj9k"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:import-path "git.xenrox.net/~xenrox/gqlclient"
+      #:embed-files #~(list ".*\\.graphql")))
+    (propagated-inputs
+     (list go-github-com-dave-jennifer
+           go-github-com-vektah-gqlparser-v2))
+    (home-page "https://git.xenrox.net/~xenrox/gqlclient")
+    (synopsis "GraphQL client and code generator for Go")
+    (description
+     "This package provides a @code{GraphQL} client and code generator for Go.
+It's a fork of @url{https://git.sr.ht/~emersion/gqlclient}.")
+    (license license:expat)))
+
 (define-public go-gitea-com-xorm-sqlfiddle
   (package
     (name "go-gitea-com-xorm-sqlfiddle")
