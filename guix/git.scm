@@ -45,12 +45,14 @@
   #:use-module (guix progress)
   #:autoload   (guix swh) (swh-download commit-id?)
   #:use-module (rnrs bytevectors)
+  #:use-module ((ice-9 control) #:select (call/ec))
   #:use-module (ice-9 format)
   #:use-module (ice-9 match)
   #:use-module (ice-9 ftw)
   #:use-module (ice-9 rdelim)
   #:use-module (ice-9 regex)
   #:use-module (srfi srfi-1)
+  #:use-module (srfi srfi-2)
   #:use-module (srfi srfi-11)
   #:use-module (srfi srfi-26)
   #:use-module (srfi srfi-34)
@@ -789,6 +791,50 @@ could not be fetched from Software Heritage~%")
           directory)
     (invoke/quiet %git "-C" directory "gc")))
 
+(define* (missing-blobs? repository oid #:key files)
+  "Return true if FILES blobs are missing from the commit at OID in
+REPOSITORY.
+
+If FILES is not set, all blobs from the tree pointed by OID will be tested."
+  (let* ((commit (commit-lookup repository oid))
+         (tree (commit-tree commit))
+         (files* (or files (tree-list tree)))
+         ;; Return OID pointing to PATH if path points to a Git object that
+         ;; contains a blob.
+         (path->blob-oid (lambda (path)
+                           (and-let* ((tree-entry (false-if-git-not-found
+                                                   (tree-entry-bypath tree
+                                                                      path)))
+                                      (blob? (eq? (tree-entry-type tree-entry)
+                                                  OBJ-BLOB)))
+                             (tree-entry-id tree-entry))))
+         ;; Return true if blob is missing for OID.
+         (missing-blob? (lambda (oid)
+                          (not (false-if-git-not-found
+                                (blob-lookup repository oid))))))
+    (find (lambda (path)
+            (and=> (path->blob-oid path)
+                   missing-blob?))
+          files*)))
+
+(define* (missing-blobs-in-range? repository start end #:key files)
+  "Return true if FILE blobs are missing from START to commit END, both OIDs, in
+REPOSITORY.
+
+If FILES is not set, all blobs from the tree pointed by a reference will be
+tested."
+  (call/ec
+   (lambda (return)
+     (fold-commits
+      (lambda (commit _)
+        (let ((oid (commit-id commit)))
+          (and=> (missing-blobs? repository oid #:files files)
+                 return)))
+      '()
+      repository
+      #:start start
+      #:end end))))
+
 (define* (update-cached-checkout url
                                  #:key
                                  (connection-timeout 30000)
@@ -874,6 +920,7 @@ be pressent accross the checkout history."
                                                  #:full? full?
                                                  #:verify-certificate?
                                                  verify-certificate?)))
+          (old-head-target (reference-target (repository-head repository)))
           (config (repository-config repository)))
      ;; Override 'core.autocrlf' as set in ~/.gitconfig to ensure files are
      ;; left unchanged when cloning and pulling.
@@ -903,10 +950,10 @@ be pressent accross the checkout history."
                            (resolve-reference repository canonical-ref))))
             (new      (and starting-commit
                            (commit-lookup repository oid)))
-            (old      (and starting-commit
+            (starting-oid (and=> starting-commit string->oid))
+            (old      (and starting-oid
                            (false-if-git-not-found
-                            (commit-lookup repository
-                                           (string->oid starting-commit)))))
+                            (commit-lookup repository starting-oid))))
             (relation (and starting-commit
                            (if old
                                (commit-relation old new)
@@ -931,7 +978,28 @@ be pressent accross the checkout history."
        (unless (or full? (null? files-with-history))
          (with-sparse-checkout repository files-with-history
            #:cone? #f
-           (backfill repository)))
+           ;; Fetch blobs if any of FILES-WITH-HISTORY is missing a blob
+           ;; within the pulled range.
+           ;;
+           ;; This ensures that invocations such as:
+           ;;
+           ;; XDG_CACHE_HOME=/tmp/guix-cache ./pre-inst-env guix time-machine
+           ;; -q --commit=v1.4.0 -- describe
+           ;;
+           ;; do not unnecessarily poll the network when all the elements they
+           ;; need are available locally.  Keep in mind that 'guix
+           ;; time-machine' has two levels of caching.  If a command completed
+           ;; successfully, 'update-cached-checkout' is circumvented, but for
+           ;; commands that are not yet cached at that level,
+           ;; 'update-cached-checkout' is invoked.  If all the blobs are
+           ;; already present locally, there is no need for querying the
+           ;; network with a backfill.
+           (when (missing-blobs-in-range? repository
+                                          (reference-target
+                                           (repository-head repository))
+                                          (or starting-oid old-head-target)
+                                          #:files files-with-history)
+             (backfill repository))))
 
        ;; Reclaim file descriptors and memory mappings associated with
        ;; REPOSITORY as soon as possible.
@@ -977,23 +1045,11 @@ be pressent accross the checkout history."
 (define (ensure-branch-available repository branch)
   "Ensure all blobs in the tree of BRANCH, a string such as \"origin/master\",
 are present in REPOSITORY."
-  (define missing-blobs?
-    (let ((tree
-           (commit-tree
-            (commit-lookup
-             repository
-             (reference-target (branch-lookup repository branch BRANCH-ALL))))))
-      (find
-       (lambda (entry)
-         (not (false-if-exception
-               (blob-lookup
-                repository
-                (tree-entry-id
-                 (tree-entry-bypath tree entry))))))
-       (tree-list tree))))
-  (when missing-blobs?
-    (invoke-git "-C" (repository-working-directory repository)
-                "backfill" "--max-count=1" "--no-sparse" branch)))
+  (let* ((branch* (branch-lookup repository branch BRANCH-ALL))
+         (target (reference-target branch*)))
+    (when (missing-blobs? repository target)
+      (invoke-git "-C" (repository-working-directory repository)
+                  "backfill" "--max-count=1" "--no-sparse" branch))))
 
 (define* (sparse-set repository patterns #:key (cone? #t))
   "Enable and configure REPOSITORY as a sparse checkout described by the list
