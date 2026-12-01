@@ -6677,6 +6677,30 @@ tests,which can contain control codes and escape sequences.  @code{golden}
 package provides an API for comparing Golden files.")
     (license license:expat)))
 
+(define-public go-github-com-charmbracelet-x-exp-ordered
+  (package
+    (name "go-github-com-charmbracelet-x-exp-ordered")
+    (version "0.1.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/charmbracelet/x")
+              (commit (go-version->git-ref version #:subdir "exp/ordered"))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "01rr26pjhz2ms7bbqr21bs4vs1f60ix5y6gsp25sisvm36ds484l"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:import-path "github.com/charmbracelet/x/exp/ordered"
+      #:unpack-path "github.com/charmbracelet/x"))
+    (home-page "https://github.com/charmbracelet/x")
+    (synopsis "Utility functions for ordered types")
+    (description
+     "Package ordered provides utility functions for ordered types.")
+    (license license:expat)))
+
 (define-public go-github-com-charmbracelet-x-exp-slice
   (package
     (name "go-github-com-charmbracelet-x-exp-slice")
