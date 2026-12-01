@@ -2138,7 +2138,8 @@ allows users to interact with the Guile REPL through Jupyter.")
                    (commit version)))
              (file-name (git-file-name name version))
              (sha256 (base32
-                      "0iy390dsa0rs6d4gapw1s03gz4zba26w5sdiyvnzlygwv0d1inww"))))
+                      "0iy390dsa0rs6d4gapw1s03gz4zba26w5sdiyvnzlygwv0d1inww"))
+             (patches (search-patches "guile-sparql-fix-check.patch"))))
    (build-system gnu-build-system)
    (native-inputs
     (list autoconf automake texinfo pkg-config))

@@ -1,0 +1,27 @@
+From dd872aafca5b170253f150ce74aa29de4eb80969 Mon Sep 17 00:00:00 2001
+From: Liliana Marie Prikler <liliana.prikler@gmail.com>
+Date: Tue, 1 Dec 2026 10:30:24 +0100
+Subject: [PATCH] tests: Ensure test-runner-current is defined.
+
+* tests/test-lang.scm: Set (test-runner-current) before tests.
+
+Upstream-Status: not submitted
+---
+ tests/test-lang.scm | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/tests/test-lang.scm b/tests/test-lang.scm
+index 2b64f8d..1638da2 100644
+--- a/tests/test-lang.scm
++++ b/tests/test-lang.scm
+@@ -19,6 +19,7 @@
+   #:use-module (tests runner))
+ 
+ (test-runner-factory sparql:test-runner)
++(test-runner-current ((test-runner-factory)))
+ 
+ ;; Triples visitor
+ 
+-- 
+2.55.0
+
