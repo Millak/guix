@@ -1819,7 +1819,7 @@ configurable levels.")
 (define-public ruby-asciidoctor-pdf
   (package
     (name "ruby-asciidoctor-pdf")
-    (version "2.3.24")
+    (version "2.3.28")
     (source
      (origin
        (method git-fetch)               ;no test suite in the distributed gem
@@ -1829,7 +1829,7 @@ configurable levels.")
        (file-name (git-file-name name version))
        (sha256
         (base32
-         "0njpbgfdwzw7rbjj5vg5xjmykm55x588fk437nvaqg6bq7pv66mw"))
+         "06xqzprvq2aca3iw2vl955rhmmjyk6m256n4zvzgmkzfg770hnhj"))
        (patches
         (search-patches
          "ruby-asciidoctor-pdf-support-prawn-svg-0_36.patch"))))
