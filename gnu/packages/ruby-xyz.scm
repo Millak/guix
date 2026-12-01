@@ -1999,13 +1999,13 @@ written in C.")
 (define-public ruby-prawn-svg
   (package
     (name "ruby-prawn-svg")
-    (version "0.37.0")
+    (version "0.40.4")
     (source
      (origin
        (method url-fetch)
        (uri (rubygems-uri "prawn-svg" version))
        (sha256
-        (base32 "0c18drdsms06h5c5hmhdi7sbck72f2sp3sbgwyr7frq65h1xs6r7"))))
+        (base32 "19p21apw26vdigk15i4mlaxfsylnhwkvqplp6dh0dw5pj2rh7fha"))))
     (build-system ruby-build-system)
     (arguments
      (list #:test-target "spec"
@@ -2018,9 +2018,10 @@ written in C.")
                (replace 'check
                  (lambda* (#:key tests? #:allow-other-keys)
                    (when tests?
-                     ;; This test fails due to the recent rspec 3.12 used
-                     ;; (see: https://github.com/mogest/prawn-svg/issues/151).
-                     (delete-file "spec/prawn/svg/interface_spec.rb")
+                     ;; TODO: Some of these tests need a font and try to
+                     ;; download it from the network
+                     (delete-file "spec/integration_spec.rb")
+
                      (invoke "rspec" "-Ilib" "-rprawn-svg")))))))
     (native-inputs (list ruby-rspec))
     (propagated-inputs (list ruby-css-parser ruby-matrix ruby-prawn ruby-rexml))
