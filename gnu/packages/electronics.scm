@@ -5078,7 +5078,7 @@ code{yosys}-based formal hardware verification flows.")
               ;; Custom verion of the antlr4; see third_party/README.
               (recursive? #t)))
        (file-name (git-file-name name version))
-       (sha256 (base32 "001804msm42c7m562kjzan019i9wm1cg79hwa8xs73k3a2nyz2a9"))
+       (sha256 (base32 "11myvrq25vi6h06mnkgfdgv4v4w5bfl674cj4fwrgm9jm3nb66wv"))
        (modules '((guix build utils)))
        (snippet #~(delete-all-but "third_party"
                     "antlr4" "antlr4_bin" "tests" "UVM"))))
