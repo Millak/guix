@@ -41,14 +41,14 @@
 	# See also: https://forgejo.org/docs/latest/user/git-cli/agit-support/
 	# For example: git pr-push master Update-hello-to-2.12.3
 	pr-push = "!f() { \
-		branch=${1}; shift; topic=${1}; shift; \
-		git push pull-requests HEAD:refs/for/${branch}/${topic} -o force-push=true $@; \
-		}; f"
+		branch=$1; shift; topic=$1; shift; \
+		git push pull-requests HEAD:refs/for/\"$branch\"/\"$topic\" -o force-push=true \"$@\"; \
+		}; f \"$@\""
 	pr-apply = "!f() { \
-		for id in $(git cherry HEAD pull-requests/$1 | cut -c2-); \
-		do git cherry-pick --signoff ${id}; done; \
-		git commit --amend --no-edit --trailer 'Merges: guix/guix#'$1; \
-		}; f"
+		for id in $(git cherry HEAD pull-requests/\"$1\" | cut -c2-); \
+		do git cherry-pick --signoff \"$id\"; done; \
+		git commit --amend --no-edit --trailer 'Merges: guix/guix#'\"$1\"; \
+		}; f \"$@\""
 
 [b4]
         attestation-check-dkim = off
