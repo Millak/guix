@@ -17820,9 +17820,17 @@ of the files and the line numbers where they were found.")
            sbcl-jzon
            sbcl-misc-extensions
            sbcl-mt19937
-           sbcl-named-readtables))
+           sbcl-named-readtables
+           sbcl-slime-swank))
     (arguments
-     '(#:asd-systems '("fset" "fset/iterate" "fset/jzon")))
+     '(#:asd-systems '("fset" "fset/iterate" "fset/jzon")
+       #:phases (modify-phases %standard-phases
+                  (add-after 'unpack 'enable-swank-support
+                    (lambda _
+                      (substitute* "fset.asd"
+                        ((":named-readtables :alexandria" str)
+                         (string-append str " :swank"))
+                        (("#\\+swank") "")))))))
     (synopsis "Functional set-theoretic collections library")
     (description
      "FSet is a functional set-theoretic collections library for Common Lisp.
