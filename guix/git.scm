@@ -401,7 +401,7 @@ X.509 host certificate; otherwise, warn about the problem and keep going."
     ;; XXX: Shelling out to 'git' here because Guile-Git/libgit2 cannot
     ;; properly handle delta bases in filtered repositories.
     (apply invoke-git "-C" workdir "-c" verification
-           "fetch" "--filter=blob:none" remote refspecs)))
+           "fetch" "--progress" "--filter=blob:none" remote refspecs)))
 
 (define (url+commit->name url sha1)
   "Return the string \"<REPO-NAME>-<SHA1:7>\" where REPO-NAME is the name of
