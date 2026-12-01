@@ -218,13 +218,22 @@ the 'SSL_CERT_FILE' and 'SSL_CERT_DIR' environment variables."
 
   ;; Regex to match progress lines from the Git CLI output.
   (define progress-regex
-    (make-regexp "^(remote:[ \t]*)?([^:]+):[ \t]+([0-9]{1,3})%"))
+    (make-regexp "(^fatal:[ \t]*(.*))|(^(remote:[ \t]*)?([^:]+):[ \t]+([0-9]{1,3})%)"))
 
   (define (line->progress line)
-    (and=> (regexp-exec progress-regex line)
-           (lambda (rx-match)
-             (cons (string-trim-both (match:substring rx-match 2))
-                   (string->number (match:substring rx-match 3))))))
+    (let ((rx-match (regexp-exec progress-regex line)))
+      (if rx-match
+          (let* ((match-group (lambda (n)
+                                (and=> (match:substring rx-match n)
+                                       string-trim-both)))
+                 (error       (match-group 2))
+                 (progress    (match-group 5))
+                 (percentage  (and=> (match-group 6)
+                                     string->number)))
+            (if error
+                (values 'error error)
+                (values 'success (cons progress percentage))))
+          (values #f #f))))
 
   (define (translate-progress-label label)
     (match label
@@ -246,20 +255,25 @@ the 'SSL_CERT_FILE' and 'SSL_CERT_DIR' environment variables."
       (format error-port "~a ~3,d% ~a" translated-label percent bar)
       (force-output error-port)))
 
-  (let ((line (read-delimited line-delimiter port)))
-    (if (eof-object? line)
-        (begin
-          (erase-current-line error-port)
-          (force-output error-port))
-        (begin
-          (and=> (line->progress line)
-                 render)
-          (read-progress port)))))
+  (let loop ((errors '()))
+    (let ((line (read-delimited line-delimiter port)))
+      (if (eof-object? line)
+          (begin
+            (erase-current-line error-port)
+            (force-output error-port)
+            (reverse errors))
+          (let* ((type progress (line->progress line)))
+            (when (eq? type 'success)
+              (render progress))
+            (loop (if (eq? type 'error)
+                      (cons progress errors)
+                      errors)))))))
 
 (define-condition-type &git-cli-error &error
   git-cli-error?
   (program      git-cli-error-program)
   (arguments    git-cli-error-arguments)
+  (messages     git-cli-error-messages)
   (exit-status  git-cli-error-exit-status)
   (term-signal  git-cli-error-term-signal)
   (stop-signal  git-cli-error-stop-signal))
@@ -298,19 +312,20 @@ the 'SSL_CERT_FILE' and 'SSL_CERT_DIR' environment variables."
                                           "GIT_CONFIG_SYSTEM="
                                           (environ)))))
     (close-port output)
-    (read-progress input)
-    (match-let* (((id . status) (waitpid pid)))
-      (unless (zero? status)
-        (raise (condition
-                (&git-cli-error
-                 (program %git)
-                 (arguments (match args*
-                              ((_ args ...)
-                               args)))
-                 (exit-status (status:exit-val status))
-                 (term-signal (status:term-sig status))
-                 (stop-signal (status:stop-sig status))))))
-      #t)))
+    (let ((errors (read-progress input)))
+      (match-let* (((id . status) (waitpid pid)))
+        (unless (zero? status)
+          (raise (condition
+                  (&git-cli-error
+                   (program %git)
+                   (arguments (match args*
+                                ((_ args ...)
+                                 args)))
+                   (messages errors)
+                   (exit-status (status:exit-val status))
+                   (term-signal (status:term-sig status))
+                   (stop-signal (status:stop-sig status))))))
+        #t))))
 
 
 (define* (make-default-fetch-options #:key (verify-certificate? #t))
@@ -668,10 +683,11 @@ contents, and history."
     (lambda (key err)
       (if (and (git-cli-error? err)
                (git-cli-error-exit-status err))
-          (warning (G_ "command~{ ~s~} failed with status ~a~%")
+          (warning (G_ "command~{ ~s~} failed with status ~a: ~a~%")
                    (cons (git-cli-error-program err)
                          (git-cli-error-arguments err))
-                   (git-cli-error-exit-status err))
+                   (git-cli-error-exit-status err)
+                   (string-join (git-cli-error-messages err) "\n"))
           (leave (G_ "command~{ ~s~} terminated due to signal signal ~a~%")
                  (cons (git-cli-error-program err)
                        (git-cli-error-arguments err))
