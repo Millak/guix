@@ -4749,17 +4749,19 @@ input and outputs an XML dataset.")
 (define-public qucs-s
   (package
     (name "qucs-s")
-    (version "26.1.1")                  ;update qucsator-rf accordingly
+    (version "26.2.0")                  ;update qucsator-rf accordingly
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
               (url "https://github.com/ra3xdh/qucs_s")
-              (commit version)))
+              (commit version)
+              ;; Required for rxcalc and qucs-s-spar-viewer.
+              (recursive? #t)))
        (file-name (git-file-name name version))
        (sha256
         (base32
-         "009siqmn76r2l17hnjqmr6ap8nw969hd5fyqigb4p3i8cvjq7gmx"))))
+         "0pcrg9w1bdbczxc6jsvhjw1251fcr2x24cfrx7mdznlwfwzrk0ni"))))
     (build-system qt-build-system)
     (arguments
      (list
@@ -4767,6 +4769,9 @@ input and outputs an XML dataset.")
       #:tests? #f                       ;no tests
       #:phases
       #~(modify-phases %standard-phases
+          (add-after 'unpack 'delete-qucsator-rf
+            (lambda _
+              (delete-file-recursively "qucsator_rf")))
           (add-after 'unpack 'adjust-default-settings
             (lambda* (#:key inputs #:allow-other-keys)
               (substitute* "qucs/settings.cpp"
