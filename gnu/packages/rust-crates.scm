@@ -31640,6 +31640,10 @@ fn main() {
   (crate-source "rustls-ffi" "0.15.2"
                 "1shq3f5k4yslmwpgb620f890ji94b4slrxmm2psn079zpfvrbhda"))
 
+(define rust-rustls-ffi-0.15.7
+  (crate-source "rustls-ffi" "0.15.7"
+                "0p9yjp4kk4lk02api6asylvch0pfipbbcz50lpxij25s2c0z1ajw"))
+
 (define rust-rustls-native-certs-0.6.3
   (crate-source "rustls-native-certs" "0.6.3"
                 "007zind70rd5rfsrkdcfm8vn09j8sg02phg9334kark6rdscxam9"))
@@ -45296,6 +45300,35 @@ vulnerabilities in crates."
                   (cons* rust-criterion-0.8.1
                          rust-rand-0.10.1
                          rust-rtrb-0.3.6 results)
+                  (cons* crate results)))
+
+             (("rustls" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.23")
+                       (version>? "0.23.46" ver))
+                  (cons* rust-zlib-rs-0.6.3
+                         rust-aws-lc-sys-0.44.0
+                         rust-aws-lc-rs-1.18.0
+                         rust-rustls-webpki-0.103.16
+                         rust-rustls-0.23.46 results)
+                  (cons* crate results)))
+
+             (("rustls-ffi" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.15")
+                       (version>? "0.15.7" ver))
+                  (cons* rust-toml-1.0.4+spec-1.1.0
+                         rust-aws-lc-sys-0.44.0
+                         rust-aws-lc-rs-1.18.0
+                         rust-rustls-ffi-0.15.7 results)
+                  (cons* crate results)))
+
+             (("rustls-webpki" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.103")
+                       (version>? "0.103.16" ver))
+                  (cons* rust-aws-lc-sys-0.44.0
+                         rust-aws-lc-rs-1.18.0
+                         rust-base64-0.23.1
+                         rust-x509-parser-0.18.1
+                         rust-rustls-webpki-0.103.16 results)
                   (cons* crate results)))
 
              (("zstd" (? string? ver) _ _)
