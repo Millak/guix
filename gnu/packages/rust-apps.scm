@@ -3580,7 +3580,7 @@ browsers.")
             libssh2
             openssl
             zlib
-            (cargo-inputs 'rust-cargo-edit)))
+            (cargo-inputs/adjusted 'rust-cargo-edit)))
     (home-page "https://github.com/killercup/cargo-edit")
     (synopsis "Add and remove dependencies from the command line")
     (description
