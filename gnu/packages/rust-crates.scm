@@ -23555,6 +23555,10 @@ fn main() {
   (crate-source "negentropy" "0.5.0"
                 "0bf47sy4ycja13f7c53a2fsprbrvw10fn84w4y6ns81dw21fivzh"))
 
+(define rust-negentropy-0.5.3
+  (crate-source "negentropy" "0.5.3"
+                "0bcwrknzvdh0790mzs89gyyb1vxwvwyap7yk5207dd8l3m314vzx"))
+
 (define rust-neli-0.6.5
   (crate-source "neli" "0.6.5"
                 "1agcbm9vz1vsf9m7iv016s6y2k0qi3y1sc2zldz538kdrq6jl1lk"))
@@ -45169,6 +45173,12 @@ vulnerabilities in crates."
               (if (and (string=? (version-major+minor ver) "1.1")
                        (version>? "1.1.33" ver))
                   (cons* rust-libz-sys-1.1.33 results)
+                  (cons* crate results)))
+
+             (("negentropy" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.5")
+                       (version>? "0.5.2" ver))
+                  (cons* rust-negentropy-0.5.3 results)
                   (cons* crate results)))
 
              (("zstd" (? string? ver) _ _)
