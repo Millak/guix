@@ -1030,14 +1030,14 @@ engineering.")
 (define-public ddd
   (package
     (name "ddd")
-    (version "3.4.1")
+    (version "3.5.0")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://gnu/ddd/ddd-" version ".tar.gz"))
               (patches (search-patches "ddd-build.patch"))
               (sha256
                (base32
-                "12gfyh139rim49m56lxm36ckdyiiz4n3la3y6ik1aqgrqfk1fxdq"))))
+                "0kka8m91gg7d2d7g6ikhxkd8s1pgdsdvp6s36xybv1xjyrca12j5"))))
     (build-system gnu-build-system)
     (arguments
      (list #:tests? #f                 ;tests require manual intervention
@@ -1047,7 +1047,7 @@ engineering.")
     (native-inputs
      (list pkg-config bison flex perl))
     (inputs
-     (list libxaw libxft freetype motif ncurses gdb))
+     (list libxaw libxft freetype motif ncurses gdb tinyxml2))
     (synopsis "Graphical front-end for GDB and other debuggers")
     (description "GNU DDD, the Data Display Debugger, is a graphical front-end
 for command-line debuggers.  Many back-end debuggers are supported, notably
