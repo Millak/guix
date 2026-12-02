@@ -373,9 +373,13 @@ contents, and history."
                     ;; Guix) takes a lot of bandwidth and CPU time to clone,
                     ;; this is one of the main culprits of the percived
                     ;; slowness of 'guix pull'.
-                    (invoke-git "clone" "--progress"
-                                "--filter=blob:none"
-                                url directory)
+                    (let ((verification (string-append "http.sslVerify="
+                                                       (if verify-certificate?
+                                                           "true" "false"))))
+                      (invoke-git "-c" verification
+                                  "clone" "--progress"
+                                  "--filter=blob:none"
+                                  url directory))
                     ;; Return a libgit2 object
                     (repository-open directory)))))
         repository))
