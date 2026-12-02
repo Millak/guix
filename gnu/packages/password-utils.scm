@@ -850,7 +850,7 @@ convert SSH @code{ed25519} keys to @code{age} keys.")
             postgresql
             sqlite
             `(,zstd "lib")
-            (cargo-inputs 'vaultwarden)))
+            (cargo-inputs/adjusted 'vaultwarden)))
     (native-inputs (list pkg-config))
     (home-page "https://github.com/dani-garcia/vaultwarden")
     (synopsis
