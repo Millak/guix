@@ -45202,6 +45202,15 @@ vulnerabilities in crates."
                   (cons* rust-nostr-relay-pool-0.44.3 results)
                   (cons* crate results)))
 
+             (("openssl" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.10")
+                       (version>? "0.10.80" ver))
+                  (cons* rust-hex-0.4.3
+                         rust-openssl-macros-0.1.1
+                         rust-openssl-sys-0.9.116
+                         rust-openssl-0.10.80 results)
+                  (cons* crate results)))
+
              (("zstd" (? string? ver) _ _)
               (cond ((and (string=? (version-major+minor ver) "0.13")
                           (version>=? ver "0.13.2")
