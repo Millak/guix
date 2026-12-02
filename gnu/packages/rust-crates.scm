@@ -30566,6 +30566,11 @@ fn main() {
   (crate-source "rkyv" "0.8.16"
                 "1qqn1ylmdbqykgzis7p6indgx48k8yqbbdas4wczjr76k469wf3k"))
 
+(define rust-rkyv-0.8.18
+  (crate-source "rkyv" "0.8.18"
+                "16fkq8jyzckzjm10cv6wa5yab5vxgd7ra1hlmda085yany9n0xyr"
+                #:snippet '(delete-file-recursively "tests")))
+
 (define rust-rkyv-derive-0.7.45
   (crate-source "rkyv_derive" "0.7.45"
                 "1h1jwmyivx7g88d41gzcjrqnax98m9algjd49hx0laqab4kisgah"))
@@ -30581,6 +30586,10 @@ fn main() {
 (define rust-rkyv-derive-0.8.16
   (crate-source "rkyv_derive" "0.8.16"
                 "1ina2cfv6iiz915n6wgq91ji472d64nyh8fhdfrmyc9586sx0bjx"))
+
+(define rust-rkyv-derive-0.8.18
+  (crate-source "rkyv_derive" "0.8.18"
+                "0vmhkfnz6b7dn1qzckqjdy39fg525salhinn8jfq7pf799hfy98w"))
 
 (define rust-rle-decode-fast-1.0.3
   (crate-source "rle-decode-fast" "1.0.3"
@@ -45266,6 +45275,15 @@ vulnerabilities in crates."
                        (version>? "0.5.16" ver))
                   (cons* rust-criterion-0.7.0
                          rust-quinn-udp-0.5.16 results)
+                  (cons* crate results)))
+
+             (("rkyv" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.8")
+                       (version>? "0.8.17" ver))
+                  (cons* rust-hashbrown-0.17.0
+                         rust-syn-3.0.9
+                         rust-rkyv-derive-0.8.18
+                         rust-rkyv-0.8.18 results)
                   (cons* crate results)))
 
              (("zstd" (? string? ver) _ _)
