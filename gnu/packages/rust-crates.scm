@@ -23982,6 +23982,10 @@ fn main() {
   (crate-source "nostr" "0.44.2"
                 "1q9l1bpz9frl317gw720ifzych8nny9y47py6lc0dvbqlavf799s"))
 
+(define rust-nostr-0.44.8
+  (crate-source "nostr" "0.44.8"
+                "0jwsaw6l4ymqlj6201mkk16103lawfxar9il52m412s2xxvppzs0"))
+
 (define rust-nostr-connect-0.44.0
   (crate-source "nostr-connect" "0.44.0"
                 "1cjc5crv0va43nhfp306yy431jq1hghmcqpmki3pp9fzw5p3dmrq"))
@@ -45179,6 +45183,13 @@ vulnerabilities in crates."
               (if (and (string=? (version-major+minor ver) "0.5")
                        (version>? "0.5.2" ver))
                   (cons* rust-negentropy-0.5.3 results)
+                  (cons* crate results)))
+
+             (("nostr" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.44")
+                       (version>? "0.44.7" ver))
+                  (cons* rust-zeroize-1.8.1
+                         rust-nostr-0.44.8 results)
                   (cons* crate results)))
 
              (("zstd" (? string? ver) _ _)
