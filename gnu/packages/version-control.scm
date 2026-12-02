@@ -5330,7 +5330,7 @@ developer workflow, and project and release management.")
     (inputs
      (cons* bash-minimal git-minimal libgit2-1.9 libsecp256k1 libssh2
             openssl zlib
-            (cargo-inputs 'ngit-cli)))
+            (cargo-inputs/adjusted 'ngit-cli)))
     (native-inputs
      (list pkg-config))
     (synopsis "Put Git and collaboration metadata on Nostr")
