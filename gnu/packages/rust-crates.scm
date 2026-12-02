@@ -45121,6 +45121,35 @@ vulnerabilities in crates."
                          rust-h2-0.4.19 results)
                   (cons* crate results)))
 
+             (("hickory-net" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.26")
+                       (version>? "0.26.2" ver))
+                  (cons* rust-hickory-proto-0.26.4
+                         rust-form-urlencoded-1.2.2
+                         rust-hickory-net-0.26.4 results)
+                  (cons* crate results)))
+
+             (("hickory-proto" (? string? ver) _ #f)
+              (if (and (string=? (version-major+minor ver) "0.26")
+                       (version>? "0.26.2" ver))
+                  (cons* rust-hickory-net-0.26.4
+                         rust-prefix-trie-0.10.2
+                         rust-array-const-fn-init-0.1.1
+                         rust-wasm-bindgen-0.2.127
+                         rust-hickory-proto-0.26.4 results)
+                  (cons* crate results)))
+
+             (("hickory-resolver" (? string? ver) _ #f)
+              (if (and (string=? (version-major+minor ver) "0.26")
+                       (version>? "0.26.2" ver))
+                  (cons* rust-hickory-net-0.26.4
+                         rust-hickory-proto-0.26.4
+                         rust-resolv-conf-0.7.6
+                         rust-async-trait-0.1.88
+                         rust-system-configuration-0.8.0
+                         rust-hickory-resolver-0.26.4 results)
+                  (cons* crate results)))
+
              (("zstd" (? string? ver) _ _)
               (cond ((and (string=? (version-major+minor ver) "0.13")
                           (version>=? ver "0.13.2")
