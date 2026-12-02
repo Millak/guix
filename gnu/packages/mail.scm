@@ -4086,7 +4086,7 @@ on the fly.  Both programs are written in C and are very fast.")
                    zlib
                    openssl
                    `(,zstd "lib")
-                   (cargo-inputs 'stalwart)))
+                   (cargo-inputs/adjusted 'stalwart)))
     (home-page "https://stalw.art")
     (synopsis "All in one Mail and Collaboration server")
     (description
