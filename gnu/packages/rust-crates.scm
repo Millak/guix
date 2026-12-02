@@ -10803,6 +10803,10 @@ fn main() {
   (crate-source "fastbloom" "0.14.1"
                 "1i639bpknnr5vfs8lvc1g3ra30gzmy68mxgax07wcsdy5m238zsf"))
 
+(define rust-fastbloom-0.17.0
+  (crate-source "fastbloom" "0.17.0"
+                "1n30a0lcs5v6wi7jgkvapx77r1bki5pq62mvai89cb9vd0q5x5zg"))
+
 (define rust-faster-hex-0.10.0
   (crate-source "faster-hex" "0.10.0"
                 "0wzvv4a1czxfxmh99cza2y0jps97hm3k1j6r6cs816qp5wnsw8vj"))
@@ -45236,6 +45240,32 @@ vulnerabilities in crates."
               (if (and (string=? (version-major+minor ver) "0.13")
                        (version>? "0.13.6" ver))
                   (cons* rust-pulldown-cmark-0.13.6 results)
+                  (cons* crate results)))
+
+             (("quinn-proto" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.11")
+                       (version>? "0.11.19" ver))
+                  (cons* rust-fastbloom-0.17.0
+                         rust-foldhash-0.2.0
+                         rust-portable-atomic-1.13.1
+                         rust-fastrand-2.3.0
+                         rust-chacha20-0.10.2
+                         rust-cpufeatures-0.3.1
+                         rust-rand-0.10.1
+                         rust-rand-core-0.10.0
+                         rust-rand-pcg-0.10.2
+                         rust-rustls-platform-verifier-0.7.1
+                         rust-hex-literal-1.1.0
+                         rust-rcgen-0.14.7
+                         rust-getrandom-0.4.3
+                         rust-quinn-proto-0.11.19 results)
+                  (cons* crate results)))
+
+             (("quinn-udp" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.5")
+                       (version>? "0.5.16" ver))
+                  (cons* rust-criterion-0.7.0
+                         rust-quinn-udp-0.5.16 results)
                   (cons* crate results)))
 
              (("zstd" (? string? ver) _ _)
