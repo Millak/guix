@@ -27508,6 +27508,10 @@ fn main() {
   (crate-source "postgres-protocol" "0.6.11"
                 "1z3hkvsag549f5vmn867w2v6nsk1j55ipqs8x0w2ygn5v83i482n"))
 
+(define rust-postgres-protocol-0.6.12
+  (crate-source "postgres-protocol" "0.6.12"
+                "0565lrm7x316l60bny4xnnnxawzl6j1wflc022cyjiiw90y8x008"))
+
 (define rust-postgres-types-0.2.13
   (crate-source "postgres-types" "0.2.13"
                 "11ni6g0zwkskdpgmdfvc15mk66x03ap31kbh879fi0p656hjkiwd"))
@@ -45220,6 +45224,12 @@ vulnerabilities in crates."
                        (version>? "0.17.16" ver))
                   (cons* rust-cmov-0.5.4
                          rust-orion-0.17.16 results)
+                  (cons* crate results)))
+
+             (("postgres-protocol" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.6")
+                       (version>? "0.6.12" ver))
+                  (cons* rust-postgres-protocol-0.6.12 results)
                   (cons* crate results)))
 
              (("zstd" (? string? ver) _ _)
