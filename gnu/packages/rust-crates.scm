@@ -24011,6 +24011,10 @@ fn main() {
   (crate-source "nostr-relay-pool" "0.44.0"
                 "0jw0b929agnp7lafad8mlv6sxcnsd0ndba8lp6gm99dfzg67642b"))
 
+(define rust-nostr-relay-pool-0.44.3
+  (crate-source "nostr-relay-pool" "0.44.3"
+                "18cridmkh1phapzlmlpihgvlapyvm4xnd9qrpzi4mblsrbb58p68"))
+
 (define rust-nostr-sdk-0.44.1
   (crate-source "nostr-sdk" "0.44.1"
                 "14q3yw5lys8rmxnl6a52zrjzi4jjiczmxi849yv7krqhcxbk45s7"))
@@ -45190,6 +45194,12 @@ vulnerabilities in crates."
                        (version>? "0.44.7" ver))
                   (cons* rust-zeroize-1.8.1
                          rust-nostr-0.44.8 results)
+                  (cons* crate results)))
+
+             (("nostr-relay-pool" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.44")
+                       (version>? "0.44.3" ver))
+                  (cons* rust-nostr-relay-pool-0.44.3 results)
                   (cons* crate results)))
 
              (("zstd" (? string? ver) _ _)
