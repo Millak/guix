@@ -254,7 +254,7 @@ arbitrary code execution."
 (define* (load/isolated port bindings
                         #:key
                         (time-limit 30)
-                        (allocation-limit #e1e6))
+                        (allocation-limit #e1e7))
   "Read and evaluate code from PORT in a isolated evaluation environment that
 only contains the given BINDINGS.  Evaluation may not take more than
 TIME-LIMIT seconds and may not allocate more than ALLOCATION-LIMIT bytes."
