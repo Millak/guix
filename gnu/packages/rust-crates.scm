@@ -45232,6 +45232,12 @@ vulnerabilities in crates."
                   (cons* rust-postgres-protocol-0.6.12 results)
                   (cons* crate results)))
 
+             (("pulldown-cmark" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.13")
+                       (version>? "0.13.6" ver))
+                  (cons* rust-pulldown-cmark-0.13.6 results)
+                  (cons* crate results)))
+
              (("zstd" (? string? ver) _ _)
               (cond ((and (string=? (version-major+minor ver) "0.13")
                           (version>=? ver "0.13.2")
