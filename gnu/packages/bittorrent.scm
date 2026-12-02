@@ -544,7 +544,7 @@ and will take advantage of multiple processor cores where possible.")
 (define-public libtorrent-rasterbar
   (package
     (name "libtorrent-rasterbar")
-    (version "2.1.2")
+    (version "2.1.3")
     (source
      ;; TODO: use git-fetch and deal with recursive git modules.
      (origin
@@ -554,7 +554,7 @@ and will take advantage of multiple processor cores where possible.")
                        "releases/download/v" version "/"
                        "libtorrent-rasterbar-" version ".tar.gz"))
        (sha256
-        (base32 "1g2d6g8bwb5jsminpj0pnb6yjk4i3wzpvb3cxr4rw6ypkinm8qik"))))
+        (base32 "1rls57n9swjpsq8lcq7hhxaj4yiscdysyla33chm2ijnrhd6h1fy"))))
     (build-system cmake-build-system)
     (arguments
      (list
