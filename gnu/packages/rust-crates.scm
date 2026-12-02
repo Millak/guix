@@ -25682,6 +25682,10 @@ fn main() {
   (crate-source "orion" "0.17.15"
                 "01q7h83csss83rm2nsr37ck2i7maqjd22hxxybx1xknigxs5hrsy"))
 
+(define rust-orion-0.17.16
+  (crate-source "orion" "0.17.16"
+                "0s05qri6avg5gs00i691r6a1dhqnhs8iz6fx06bqj4sv0dmb62my"))
+
 (define rust-ort-2.0.0-rc.11
   (crate-source "ort" "2.0.0-rc.11"
                 "0g1wwydxw11p4a11fx7jb5qmbj5h9885h40gjmb7ph6jq01zjpaa"))
@@ -45209,6 +45213,13 @@ vulnerabilities in crates."
                          rust-openssl-macros-0.1.1
                          rust-openssl-sys-0.9.116
                          rust-openssl-0.10.80 results)
+                  (cons* crate results)))
+
+             (("orion" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.17")
+                       (version>? "0.17.16" ver))
+                  (cons* rust-cmov-0.5.4
+                         rust-orion-0.17.16 results)
                   (cons* crate results)))
 
              (("zstd" (? string? ver) _ _)
