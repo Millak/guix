@@ -45165,6 +45165,12 @@ vulnerabilities in crates."
                          rust-lettre-0.11.24 results)
                   (cons* crate results)))
 
+             (("libz-sys" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "1.1")
+                       (version>? "1.1.33" ver))
+                  (cons* rust-libz-sys-1.1.33 results)
+                  (cons* crate results)))
+
              (("zstd" (? string? ver) _ _)
               (cond ((and (string=? (version-major+minor ver) "0.13")
                           (version>=? ver "0.13.2")
