@@ -765,6 +765,27 @@ library.")
 @url{http://github.com/yuin/goldmark,goldmark}.")
     (license license:expat)))
 
+(define-public go-github-com-yuin-goldmark-emoji-v2
+  (package
+    (inherit go-github-com-yuin-goldmark-emoji)
+    (name "go-github-com-yuin-goldmark-emoji-v2")
+    (version "2.0.3")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/yuin/goldmark-emoji")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "19n6ghl71b2lmf6zy7pg5q3mjawjnmgc55lfasbn3r4qy89y5kww"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:import-path "github.com/yuin/goldmark-emoji/v2"))
+    (propagated-inputs
+     (list go-github-com-yuin-goldmark-v2))))
+
 (define-public go-golang-org-x-arch
   (package
     (name "go-golang-org-x-arch")
