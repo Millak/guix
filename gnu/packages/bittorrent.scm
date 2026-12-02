@@ -606,7 +606,7 @@ desktops.")
 (define-public libtorrent-rasterbar-2.0
   (package/inherit libtorrent-rasterbar
     (name "libtorrent-rasterbar")
-    (version "2.0.15")
+    (version "2.0.16")
     (source
      (origin
        (method url-fetch)
@@ -615,7 +615,7 @@ desktops.")
                        "releases/download/v" version "/"
                        "libtorrent-rasterbar-" version ".tar.gz"))
        (sha256
-        (base32 "00mv4ygv41b71w804m9vfgyx70xgb8mw6r0if94fmdr3k097jbjy"))))
+        (base32 "16sbsgm6c3z3n2f274dm2fcsy4ikbi7b6jpmvcikj70lhvbvhqw4"))))
     (arguments
      (substitute-keyword-arguments arguments
        ((#:configure-flags flags)
