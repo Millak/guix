@@ -4689,7 +4689,7 @@ schematics to KiCad layouts and OpenEMS scripts.")
 (define-public qucsator-rf
   (package
     (name "qucsator-rf")
-    (version "1.0.7")                   ;required by qucs-s, keep in sync
+    (version "1.0.8")                   ;required by qucs-s, keep in sync
     (source
      (origin
        (method git-fetch)
@@ -4699,7 +4699,7 @@ schematics to KiCad layouts and OpenEMS scripts.")
        (file-name (git-file-name name version))
        (sha256
         (base32
-         "1qyih418r0jcrpk1ja4p7v9v5iqvri8iszg7s3vaf1d2agwblzb4"))))
+         "0b8xy5nb6a8bmh0d8df3ll1ipb7b86n78xii2gljrqg9h6h05f3r"))))
     (build-system cmake-build-system)
     (arguments
      (list
