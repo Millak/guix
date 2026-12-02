@@ -31026,6 +31026,10 @@ fn main() {
   (crate-source "rtrb" "0.3.4"
                 "0lqidbanyfljyf1v31pzrjnbgpi3rhr687wxyrnm7gxlrcy0ipja"))
 
+(define rust-rtrb-0.3.6
+  (crate-source "rtrb" "0.3.6"
+                "017vmjakm9106kl397ykmdflskcmvjzylcsh83kkkj71lrw18bil"))
+
 (define rust-rtsp-types-0.1.3
   (crate-source "rtsp-types" "0.1.3"
                 "0cqlvj2as9r75m05d884rxfy47nbhprj85x7cvpr8yfsqcwg4yzl"))
@@ -45284,6 +45288,14 @@ vulnerabilities in crates."
                          rust-syn-3.0.9
                          rust-rkyv-derive-0.8.18
                          rust-rkyv-0.8.18 results)
+                  (cons* crate results)))
+
+             (("rtrb" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.3")
+                       (version>? "0.3.5" ver))
+                  (cons* rust-criterion-0.8.1
+                         rust-rand-0.10.1
+                         rust-rtrb-0.3.6 results)
                   (cons* crate results)))
 
              (("zstd" (? string? ver) _ _)
