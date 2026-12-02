@@ -1413,14 +1413,14 @@ use on a given system.")
 (define-public libredwg
   (package
     (name "libredwg")
-    (version "0.14")
+    (version "0.15")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://gnu/libredwg/libredwg-"
                            version ".tar.xz"))
        (sha256
-        (base32 "0x8jm16ki6151aj8y27xwgaqk1szx8cndlhfy9h5k1jgk0xvgsv2"))))
+        (base32 "1b44fxpayjwfm5qk7r8xw3wy5srwxy4zxzfh5hkyzwb4fhw21qqb"))))
     (build-system gnu-build-system)
     (arguments
      (list
