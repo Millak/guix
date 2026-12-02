@@ -9888,6 +9888,10 @@ fn main() {
   (crate-source "email-encoding" "0.4.2"
                 "1zck4r4j87fr0b1blgwkvgvj5idknmrr1qq3fmcyllphjnh9s2s2"))
 
+(define rust-email-encoding-0.4.3
+  (crate-source "email-encoding" "0.4.3"
+                "010hyzsjb52bfx38b0f8ypr3js51iz6nz2xj8lzynb4z2vi0lscz"))
+
 (define rust-emath-0.33.3
   (crate-source "emath" "0.33.3"
                 "0ckwl0s3xi3zma8hni522g085yl8hp2g2k0dssddspgjidrdy6s9"))
@@ -20118,6 +20122,10 @@ fn main() {
   ;; RUSTSEC-2026-0563, RUSTSEC-2026-0564, RUSTSEC-2026-0565
   (crate-source "lettre" "0.11.23"
                 "1bkfb7p4h8559w0454zim1xi9rjblqlkwj8mgc4b2qy7bjyldipj"))
+
+(define rust-lettre-0.11.24
+  (crate-source "lettre" "0.11.24"
+                "069z0yayr74m366dbmnhzkh9gn78shkpfzggmiwfa4xkrpbz757j"))
 
 (define rust-levenshtein-automata-0.2.1
   (crate-source "levenshtein_automata" "0.2.1"
@@ -45148,6 +45156,13 @@ vulnerabilities in crates."
                          rust-async-trait-0.1.88
                          rust-system-configuration-0.8.0
                          rust-hickory-resolver-0.26.4 results)
+                  (cons* crate results)))
+
+             (("lettre" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.11")
+                       (version>? "0.11.24" ver))
+                  (cons* rust-email-encoding-0.4.3
+                         rust-lettre-0.11.24 results)
                   (cons* crate results)))
 
              (("zstd" (? string? ver) _ _)
