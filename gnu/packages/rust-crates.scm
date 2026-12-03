@@ -6685,6 +6685,10 @@ fn main() {
   (crate-source "cookie" "0.18.2"
                 "11rg5wdxnqy4hfa771zyd1hiw59mb7pg1llnlkg3q73908v3wdqs"))
 
+(define rust-cookie-0.18.3
+  (crate-source "cookie" "0.18.3"
+                "12jzc4ihcd1dabk7xfga55b8kcdbsjal7gcqdxf7vv7f61n2spym"))
+
 (define rust-cookie-factory-0.3.2
   (crate-source "cookie-factory" "0.3.2"
                 "0sqjmw85ckqhppff6gjwmvjpkii35441a51xx7cv0ih3jy2fjv9r"))
@@ -45193,6 +45197,12 @@ vulnerabilities in crates."
               (if (and (string=? (version-major ver) "3")
                        (version>? "3.4.6" ver))
                   (cons* rust-cap-primitives-3.4.6 results)
+                  (cons* crate results)))
+
+             (("cookie" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.18")
+                       (version>? "0.18.3" ver))
+                  (cons* rust-cookie-0.18.3 results)
                   (cons* crate results)))
 
              (("crossbeam-epoch" (? string? ver) _ _)
