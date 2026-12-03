@@ -45413,6 +45413,11 @@ vulnerabilities in crates."
                   (cons* rust-slab-0.4.11 results)
                   (cons* crate results)))
 
+             (("tar" (? string? ver) _ _)
+              (if (string=? (version-major+minor+point ver) "0.4.44")
+                  (cons* rust-tar-0.4.45 results)
+                  (cons* crate results)))
+
              (("webbrowser" (? string? ver) _ _)
               (if (and (string=? (version-major ver) "1")
                        (version>? "1.2.2" ver))
