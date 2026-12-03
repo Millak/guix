@@ -104,10 +104,12 @@ typesetting system.")
               ;; Remove dependency on boringssl and vendor openssl source.
               (substitute* "Cargo.toml"
                 (("\\s+\"vendor-openssl\",") "")))))))
-    (inputs (cons* maturin openssl (cargo-inputs 'typst-py)))
+    (inputs (cons* (@ (gnu packages build-tools) maturin)
+                   openssl
+                   (cargo-inputs 'typst-py)))
     (native-inputs
      (append
-      (list maturin
+      (list (@ (gnu packages build-tools) maturin)
             pkg-config
             python-pytest
             rust

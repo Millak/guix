@@ -1,5 +1,5 @@
 ;;; GNU Guix --- Functional package management for GNU
-;;; Copyright © 2013-2025 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2013-2026 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2015, 2017, 2020, 2021, 2022, 2023 Ricardo Wurmus <rekado@elephly.net>
 ;;; Copyright © 2017 Muriithi Frederick Muriuki <fredmanglis@gmail.com>
 ;;; Copyright © 2017, 2018 Oleg Pykhalov <go.wigust@gmail.com>
@@ -1437,7 +1437,7 @@ managers simultaneously.  Output formats include tables, JSON, and CSV.")
                    curl
                    editline
                    libarchive
-                   libblake3
+                   blake3
                    libgc
                    libgit2
                    libseccomp
@@ -1736,7 +1736,7 @@ the @code{(bffe)} module as the entry point.")
            python-tomlkit
            python-userpath
            python-virtualenv
-           uv))
+           (@ (gnu packages build-tools) uv)))
     (home-page "https://hatch.pypa.io/latest/")
     (synopsis "Python project management")
     (description "Hatch is a modern, extensible Python project manager.
@@ -1818,7 +1818,7 @@ Features
            python-platformdirs
            python-userpath
            ;; [optional]
-           uv))
+           (@ (gnu packages build-tools) uv)))
     (home-page "https://pipx.pypa.io")
     (synopsis "Install and run Python applications in isolated environments")
     (description

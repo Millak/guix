@@ -202,6 +202,7 @@
   #:use-module (gnu packages qt)
   #:use-module (gnu packages compiler-tools)
   #:use-module (gnu packages readline)
+  #:use-module (gnu packages regex)
   #:use-module (gnu packages sdl)
   #:use-module (gnu packages search)
   #:use-module (gnu packages serialization)
@@ -6348,7 +6349,7 @@ It uses the uwsgi protocol for all the networking/interprocess communications.")
                           "true"
                           (string-append "python3 " prog)))))))))
     (inputs
-     (list oniguruma))
+     (list (@ (gnu packages regex) oniguruma)))
     (native-inputs
      (cons*
        autoconf

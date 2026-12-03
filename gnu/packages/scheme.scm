@@ -1,5 +1,5 @@
 ;;; GNU Guix --- Functional package management for GNU
-;;; Copyright © 2013-2016, 2018-2021 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2013-2016, 2018-2021, 2026 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2015 Taylan Ulrich Bayırlı/Kammer <taylanbayirli@gmail.com>
 ;;; Copyright © 2015, 2016 Federico Beffa <beffa@fbengineering.ch>
 ;;; Copyright © 2016 Ricardo Wurmus <rekado@elephly.net>
@@ -315,7 +315,7 @@ features an integrated Emacs-like editor and a large runtime library.")
              sqlite
              ;; Optional APIs for which Bigloo has bindings.
              avahi
-             libphidget
+             libphidget22
              pcre))
       (native-inputs
        (list emacs ;UDE needs the X version of Emacs

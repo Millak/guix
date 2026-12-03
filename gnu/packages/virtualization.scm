@@ -1649,7 +1649,7 @@ functionality to virtual machines.")
            go-github-com-mitchellh-mapstructure
            go-github-com-olekukonko-tablewriter
            go-github-com-opencontainers-runtime-spec
-           go-github-com-opencontainers-umoci
+           (@ (gnu packages containers) go-github-com-opencontainers-umoci)
            go-github-com-openfga-go-sdk
            go-github-com-osrg-gobgp-v3
            go-github-com-ovn-kubernetes-libovsdb
@@ -1698,7 +1698,7 @@ functionality to virtual machines.")
            qemu
            rsync
            shadow
-           skopeo
+           (@ (gnu packages containers) skopeo)
            squashfs-tools
            swtpm
            ;; virtiofsd    ;not packaged yet in Guix

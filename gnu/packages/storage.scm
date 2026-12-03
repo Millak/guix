@@ -284,7 +284,7 @@
             libatomic-ops
             libcap                      ;for src/extblkdev
             libcap-ng
-            libblake3
+            blake3
             libnbd
             libnl
             librdkafka
