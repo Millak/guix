@@ -45408,6 +45408,11 @@ vulnerabilities in crates."
                          rust-rustls-webpki-0.103.16 results)
                   (cons* crate results)))
 
+             (("slab" (? string? ver) _ _)
+              (if (string=? (version-major+minor+point ver) "0.4.10")
+                  (cons* rust-slab-0.4.11 results)
+                  (cons* crate results)))
+
              (("webbrowser" (? string? ver) _ _)
               (if (and (string=? (version-major ver) "1")
                        (version>? "1.2.2" ver))
