@@ -2847,6 +2847,11 @@ environments.")
                              ,@%default-gnu-imported-modules)
         #:phases
         #~(modify-phases %standard-phases
+            (add-before 'bootstrap 'set-VERSION
+              (lambda _
+                (call-with-output-file "VERSION"
+                  (lambda (port)
+                    (simple-format port "~A~%" #$version)))))
             (add-before 'build 'set-GUILE_AUTO_COMPILE
               (lambda _
                 ;; To avoid warnings relating to 'guild'.
