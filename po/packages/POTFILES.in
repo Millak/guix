@@ -472,7 +472,6 @@ gnu/packages/power.scm
 gnu/packages/prolog.scm
 gnu/packages/protobuf.scm
 gnu/packages/pulseaudio.scm
-gnu/packages/pumpio.scm
 gnu/packages/purescript.scm
 gnu/packages/python-check.scm
 gnu/packages/python-compression.scm
