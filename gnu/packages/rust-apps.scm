@@ -1787,7 +1787,7 @@ files are end-to-end encrypted.")
             libssh2
             openssl
             zlib
-            (cargo-inputs 'forgejo-cli)))
+            (cargo-inputs/adjusted 'forgejo-cli)))
     (home-page "https://codeberg.org/forgejo-contrib/forgejo-cli/")
     (synopsis "CLI tool for Forgejo")
     (description "This package provides a CLI tool for Forgejo.")
