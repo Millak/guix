@@ -1665,7 +1665,7 @@ with the included @command{xfstests-check} helper.")
 (define-public zfs
   (package
     (name "zfs")
-    (version "2.4.4")
+    (version "2.4.5")
     (outputs '("out" "module" "src"))
     (source
      (origin
@@ -1674,7 +1674,7 @@ with the included @command{xfstests-check} helper.")
                            "/download/zfs-" version
                            "/zfs-" version ".tar.gz"))
        (sha256
-        (base32 "1cf893wgqbn93ms3g38ixc0h4lv6mn0hx9lmi9hp3k1pbbap0g1a"))))
+        (base32 "1v6zsgqp95ngbcgajp57s2q66xadznjyarcjzqjhhzj5qj998yyn"))))
     (build-system linux-module-build-system)
     (arguments
      (list
