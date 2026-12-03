@@ -45418,6 +45418,12 @@ vulnerabilities in crates."
                   (cons* rust-tar-0.4.45 results)
                   (cons* crate results)))
 
+             (("thin-vec" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.2")
+                       (version>? "0.2.16" ver))
+                  (cons* rust-thin-vec-0.2.18 results)
+                  (cons* crate results)))
+
              (("webbrowser" (? string? ver) _ _)
               (if (and (string=? (version-major ver) "1")
                        (version>? "1.2.2" ver))
