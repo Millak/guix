@@ -4346,7 +4346,7 @@ a built-in wiki, built-in file browsing, built-in tickets system, etc.")
                  (list this-package)
                  '())
              (list pkg-config)))
-    (inputs (cons* libgit2-1.9 libsodium openssl (cargo-inputs 'pijul)))
+    (inputs (cons* libgit2-1.9 libsodium openssl (cargo-inputs/adjusted 'pijul)))
     (home-page "https://nest.pijul.com/pijul/pijul")
     (synopsis "Distributed version control system")
     (description "This package provides pijul, a sound and fast distributed
