@@ -45445,6 +45445,16 @@ vulnerabilities in crates."
                          rust-tokio-postgres-0.7.18 results)
                   (cons* crate results)))
 
+             (("trancing-subscriber" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.3")
+                       (version>? "0.3.20" ver))
+                  (cons* rust-matchers-0.2.0
+                         rust-nu-ansi-term-0.50.1
+                         rust-regex-automata-0.4.9
+                         rust-tracing-serde-0.2.0
+                         rust-tracing-subscriber-0.3.20 results)
+                  (cons* crate results)))
+
              (("webbrowser" (? string? ver) _ _)
               (if (and (string=? (version-major ver) "1")
                        (version>? "1.2.2" ver))
