@@ -197,7 +197,7 @@ by embedding the summary of their latest posts extracted from their web feed.")
             ncurses
             stfl
             sqlite
-            (cargo-inputs 'newsboat)))
+            (cargo-inputs/adjusted 'newsboat)))
     (arguments
      (list
        #:modules '((guix build cargo-build-system)
