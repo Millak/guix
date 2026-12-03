@@ -231,7 +231,7 @@ This Guix package is built to use the nettle cryptographic library.")
 (define-public sequoia-wot-tools
   (package
     (name "sequoia-wot-tools")
-    (version "0.15.3")
+    (version "0.15.4")
     (source
      (origin
        (method git-fetch)
@@ -240,7 +240,7 @@ This Guix package is built to use the nettle cryptographic library.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "12jf356rsaw01w371667dzd6rizl3p4qy2isv4wvdjs00yvjfkcw"))))
+        (base32 "0s6zfgz38hl53yhhhh2k6ca3n5sardmjzn23w1fkhd39ghj9r0yp"))))
     (build-system cargo-build-system)
     (arguments
      (list
@@ -250,26 +250,6 @@ This Guix package is built to use the nettle cryptographic library.")
        #:cargo-install-paths ''("tools")
        #:phases
        #~(modify-phases %standard-phases
-           (replace 'check
-             (lambda* (#:key tests? parallel-build? parallel-tests?
-                       (cargo-test-flags '()) #:allow-other-keys)
-               (when tests?
-                 ;; The tests have a time bomb in them.
-                 ;; https://gitlab.com/sequoia-pgp/sequoia-wot/-/work_items/62
-                 (apply invoke
-                        `("faketime" "2026-09-20"
-                          "cargo" "test" "--offline"
-                          ,@(if parallel-build?
-                                (list "-j" (number->string (parallel-job-count)))
-                                (list "-j" "1"))
-                          ,@cargo-test-flags
-                          ,@(if (member "--" cargo-test-flags)
-                                '()
-                                '("--"))
-                          ,@(if parallel-tests?
-                                (list "--test-threads"
-                                      (number->string (parallel-job-count)))
-                                (list "--test-threads" "1")))))))
            (add-after 'install 'install-more
              (lambda* (#:key outputs #:allow-other-keys)
                (let* ((out   (assoc-ref outputs "out"))
