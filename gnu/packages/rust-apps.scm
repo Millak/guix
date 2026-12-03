@@ -5461,7 +5461,7 @@ and users are in full control of their data and workflow.")
 (define-public rust-xremap
   (package
     (name "rust-xremap")
-    (version "0.10.17")
+    (version "0.15.19")
     (source
      (origin
        (method url-fetch)
@@ -5469,7 +5469,7 @@ and users are in full control of their data and workflow.")
        (file-name (string-append name "-" version ".tar.gz"))
        (sha256
         (base32
-         "07hva0dy1d88bcrddm5jg54jlspf1cgbpxb1v9za6crk7bks3c9p"))))
+         "0zgk75aj7akc9m7jcryyqlc0p39mbfyvqham3myqg2zpaan0rp0k"))))
     (build-system cargo-build-system)
     (arguments
      (list
