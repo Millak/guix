@@ -5628,7 +5628,7 @@ and users are in full control of their data and workflow.")
            '())
        (list pkg-config)))
     (inputs (cons* libwebp oniguruma
-                   (cargo-inputs 'zola)))
+                   (cargo-inputs/adjusted 'zola)))
     (synopsis "Static site generator")
     (description
      "Zola generates static websites from Markdown content and Tera templates.
