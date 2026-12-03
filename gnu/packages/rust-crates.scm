@@ -41976,6 +41976,10 @@ fn main() {
   (crate-source "webbrowser" "1.2.1"
                 "0wlz31z5zgwvjgg95w0wyzmp7ny5dx20ggm7ys7ydwbaj605bj8g"))
 
+(define rust-webbrowser-1.2.2
+  (crate-source "webbrowser" "1.2.2"
+                "03y4c5bqzgrzp07s44g00mqivydz1mbn4vqvl4ci2hdjyzas6qpg"))
+
 (define rust-webm-iterable-0.6.4
   (crate-source "webm-iterable" "0.6.4"
                 "1yfrcqf44g36n765y7w1f0x2c7xj9h6jl25hpgwg4f2b7cbvz7yd"))
@@ -45402,6 +45406,21 @@ vulnerabilities in crates."
                          rust-base64-0.23.1
                          rust-x509-parser-0.18.1
                          rust-rustls-webpki-0.103.16 results)
+                  (cons* crate results)))
+
+             (("webbrowser" (? string? ver) _ _)
+              (if (and (string=? (version-major ver) "1")
+                       (version>? "1.2.2" ver))
+                  (cons* rust-android-activity-0.6.0
+                         rust-env-logger-0.11.8
+                         rust-jni-0.22.3
+                         rust-objc2-0.6.0
+                         rust-objc2-app-kit-0.3.0
+                         rust-objc2-core-foundation-0.3.0
+                         rust-objc2-foundation-0.3.0
+                         rust-rand-0.10.1
+                         rust-serial-test-3.2.0
+                         rust-webbrowser-1.2.2 results)
                   (cons* crate results)))
 
              (("zstd" (? string? ver) _ _)
