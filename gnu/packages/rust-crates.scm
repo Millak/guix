@@ -45432,6 +45432,20 @@ vulnerabilities in crates."
                   (cons* rust-thin-vec-0.2.18 results)
                   (cons* crate results)))
 
+             (("time" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.3")
+                       (version>? ver "0.3.41")
+                       (version>? "0.3.47" ver))
+                  (cons* rust-criterion-0.8.1
+                         rust-deranged-0.5.4
+                         rust-num-conv-0.2.0
+                         rust-rand-0.9.2
+                         rust-rstest-0.26.1
+                         rust-time-core-0.1.8
+                         rust-time-macros-0.2.27
+                         rust-time-0.3.47 results)
+                  (cons* crate results)))
+
              (("tokio" (? string? ver) _ _)
               (if (string=? (version-major+minor+point ver) "1.54.0")
                   (cons* rust-tokio-1.54.1 results)
