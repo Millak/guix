@@ -7981,6 +7981,10 @@ fn main() {
   (crate-source "curve25519-dalek" "5.0.0-pre.6"
                 "1hwzbl3xay0nrgrd6wcxkkifv98qb765lvvb20a7l4s1y93ijprk"))
 
+(define rust-curve25519-dalek-5.1.0
+  (crate-source "curve25519-dalek" "5.1.0"
+                "0vsizwph4h6ysh5w5fkz064syiqm9yfymx8cmijys9knkddamhcl"))
+
 (define rust-curve25519-dalek-derive-0.1.1
   (crate-source "curve25519-dalek-derive" "0.1.1"
                 "1cry71xxrr0mcy5my3fb502cwfxy6822k4pm19cwrilrg7hq4s7l"))
@@ -45224,6 +45228,12 @@ vulnerabilities in crates."
               (if (and (string=? (version-major+minor ver) "0.4")
                        (version>? "0.4.4" ver))
                   (cons* rust-ctutils-0.4.5 results)
+                  (cons* crate results)))
+
+             (("curve25519-dalek" (? string? ver) _ #f)
+              (if (and (string=? (version-major ver) "5")
+                       (version>? "5.1.0" ver))
+                  (cons* rust-curve25519-dalek-5.1.0 results)
                   (cons* crate results)))
 
              (("h2" (? string? ver) _ _)
