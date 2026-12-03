@@ -574,6 +574,10 @@
   (crate-source "android_system_properties" "0.1.6"
                 "1g3z4ga15a9022vbgi31qqyb7pgk23saq7xfarn6yslpr54ic8mf"))
 
+(define rust-android-system-properties-0.1.7
+  (crate-source "android_system_properties" "0.1.7"
+                "03sdp7zl3i4v00mrqk6k6h64vahc30iivvrwknwg87qchs5xsk90"))
+
 (define rust-android-tzdata-0.1.1
   (crate-source "android-tzdata" "0.1.1"
                 "1w7ynjxrfs97xg3qlcdns4kgfpwcdv824g611fq32cag4cdr96g9"))
@@ -674,6 +678,10 @@
   (crate-source "anstream" "1.0.0"
                 "13d2bj0xfg012s4rmq44zc8zgy1q8k9yp7yhvfnarscnmwpj2jl2"))
 
+(define rust-anstream-1.0.1
+  (crate-source "anstream" "1.0.1"
+                "1sw8y7arvc7fhn770i2b1x53pkp25y50gwayl7h135k2jk79gh45"))
+
 (define rust-anstyle-1.0.10
   (crate-source "anstyle" "1.0.10"
                 "1yai2vppmd7zlvlrp9grwll60knrmscalf8l2qpfz8b7y5lkpk2m"))
@@ -689,6 +697,10 @@
 (define rust-anstyle-1.0.14
   (crate-source "anstyle" "1.0.14"
                 "0030szmgj51fxkic1hpakxxgappxzwm6m154a3gfml83lq63l2wl"))
+
+(define rust-anstyle-1.0.15
+  (crate-source "anstyle" "1.0.15"
+                "1mxkpqqgz4ww5222pnsjlai5l3grq8jz87z5fdwfyarm9cs9wykc"))
 
 (define rust-anstyle-hyperlink-1.0.2
   (crate-source "anstyle-hyperlink" "1.0.2"
@@ -714,6 +726,10 @@
   (crate-source "anstyle-parse" "1.0.0"
                 "03hkv2690s0crssbnmfkr76kw1k7ah2i6s5amdy9yca2n8w7zkjj"))
 
+(define rust-anstyle-parse-1.0.1
+  (crate-source "anstyle-parse" "1.0.1"
+                "1h8d9p3zc6f1g9qzlx3nycn27ml1riag87fwgap4m2qqs8iilmx0"))
+
 (define rust-anstyle-progress-0.1.4
   (crate-source "anstyle-progress" "0.1.4"
                 "0lq8p3yh7a3r0vgn2hpdjf2sajkq7qx7pk6czf0qi9h7fs5vwbh8"))
@@ -734,6 +750,10 @@
   (crate-source "anstyle-query" "1.1.5"
                 "1p6shfpnbghs6jsa0vnqd8bb8gd7pjd0jr7w0j8jikakzmr8zi20"))
 
+(define rust-anstyle-query-1.1.6
+  (crate-source "anstyle-query" "1.1.6"
+                "0zxaxk176y1nhqgpdlinrpmr1s05jq33pcs7qiwciagz0nfwz9bn"))
+
 (define rust-anstyle-svg-0.1.10
   (crate-source "anstyle-svg" "0.1.10"
                 "1abg68rnik8qbzfihhmp2k7j6r8fmhh62iqfdhwy2vshxxqaf0yw"))
@@ -749,6 +769,10 @@
 (define rust-anstyle-wincon-3.0.11
   (crate-source "anstyle-wincon" "3.0.11"
                 "0zblannm70sk3xny337mz7c6d8q8i24vhbqi42ld8v7q1wjnl7i9"))
+
+(define rust-anstyle-wincon-3.0.12
+  (crate-source "anstyle-wincon" "3.0.12"
+                "08a2hgf1c3xlj2lrs0lyjrnfgwcgml1dmm497n1fyk6qnb0h0b9c"))
 
 (define rust-anstyle-wincon-3.0.7
   (crate-source "anstyle-wincon" "3.0.7"
@@ -3898,6 +3922,10 @@ fn main() {
   (crate-source "byteorder" "1.5.0"
                 "0jzncxyf404mwqdbspihyzpkndfgda450l0893pz5xj685cg5l0z"))
 
+(define rust-byteorder-1.5.1
+  (crate-source "byteorder" "1.5.1"
+                "05n8g7cr2y6x9cv0q4vidixq841wwzgrgj4dmz3lgxdrqfm0gyrl"))
+
 (define rust-byteorder-lite-0.1.0
   (crate-source "byteorder-lite" "0.1.0"
                 "15alafmz4b9az56z6x7glcbcb6a8bfgyd109qc3bvx07zx4fj7wg"))
@@ -6214,6 +6242,10 @@ fn main() {
   (crate-source "colorchoice" "1.0.5"
                 "0w75k89hw39p0mnnhlrwr23q50rza1yjki44qvh2mgrnj065a1qx"))
 
+(define rust-colorchoice-1.0.6
+  (crate-source "colorchoice" "1.0.6"
+                "13inlk6l128nw8r0426fhhqjdg88vjcq53y0z9p5pj1lhjai2zwg"))
+
 (define rust-colored-1.9.4
   (crate-source "colored" "1.9.4"
                 "0mc302pm2x0vpmc3ni35w0666858pmqlqzbipyz42cw2j4f78pss"))
@@ -8214,6 +8246,10 @@ fn main() {
 (define rust-dactyl-0.7.4
   (crate-source "dactyl" "0.7.4"
                 "0jdhmcxjr70q690xb19asnpv1vffv5m462glrzk6ncxijjmx3jky"))
+
+(define rust-daemonix-0.1.0
+  (crate-source "daemonix" "0.1.0"
+                "0f7vsg32kqn9dx1686z8kpbmhlgyfank74sf2390z8b22lw4gdzh"))
 
 (define rust-daemonize-0.5.0
   (crate-source "daemonize" "0.5.0"
@@ -18512,6 +18548,10 @@ fn main() {
   (crate-source "interprocess" "2.4.10"
                 "139qhkl2vc4j9b97ghgbnibrrg2wlgv3np65azhv6gm7ay6d82m5"))
 
+(define rust-interprocess-2.4.11
+  (crate-source "interprocess" "2.4.11"
+                "0fvy78cj0ng5zba40bxwdkgw5jpxyv866fdpggfd5sbpzq2sn91j"))
+
 (define rust-interprocess-2.4.4
   (crate-source "interprocess" "2.4.4"
                 "12j7jwcv4qxa5k7p954i2szx3xkmxx70bzsvm7sg13jyybxjzc3c"))
@@ -19075,6 +19115,10 @@ fn main() {
   (crate-source "jiff" "1.0.3"
                 "0gsv93g57isz4xjh7d739zjikn4l1mxpixi5818ihs3baf4jwzqh"))
 
+(define rust-jiff-1.1.0
+  (crate-source "jiff" "1.1.0"
+                "14pgfai2p12lyljg2dy0ylp9b84wnxw3laqf2qk3jvg1si5x97ip"))
+
 (define rust-jiff-core-0.1.0
   (crate-source "jiff-core" "0.1.0"
                 "02axx56pkh2w4bw5rp94qlvcpwzd3n2w2025fnikvrgg762aiv3z"))
@@ -19102,6 +19146,10 @@ fn main() {
 (define rust-jiff-core-1.0.2
   (crate-source "jiff-core" "1.0.2"
                 "13zmvsh1sn4skdfhdl7z3m19xs7nw6g1lgr5halmdx1bvwz94k6l"))
+
+(define rust-jiff-core-1.1.0
+  (crate-source "jiff-core" "1.1.0"
+                "0ycb0fy6qr6j8yfkbahkfiiv6v7dfs3cvbqlwsp5ix5l2k1nzx0d"))
 
 (define rust-jiff-icu-0.2.2
   (crate-source "jiff-icu" "0.2.2"
@@ -19182,6 +19230,10 @@ fn main() {
 (define rust-jiff-static-1.0.3
   (crate-source "jiff-static" "1.0.3"
                 "1j7mhnhyw2d4xlzb756mn45w6z82y3w8xhi5p4r3wflyaqggg5j9"))
+
+(define rust-jiff-static-1.1.0
+  (crate-source "jiff-static" "1.1.0"
+                "1wy185brcq17zs1764ha6db0v1g1ivpb101wbf2vbvyk972jkdr7"))
 
 (define rust-jiff-tzdb-0.1.10
   (crate-source "jiff-tzdb" "0.1.10"
@@ -21022,6 +21074,15 @@ fn main() {
   ;; NOT affected by: RUSTSEC-2026-0459 because of unbundling.
   (crate-source "libsqlite3-sys" "0.38.2"
                 "1s01ckmldqx09m71z5whsxrd173nhwqj6cj502rvj4zm2zphplpi"
+                #:snippet
+                '(for-each delete-file
+                           (append
+                            (find-files "sqlcipher" "\\.(c|h)$")
+                            (find-files "sqlite3" "\\.(c|h)$")))))
+
+(define rust-libsqlite3-sys-0.40.0
+  (crate-source "libsqlite3-sys" "0.40.0"
+                "05b21jgwzpk2aljq209k5cm18vrrlzq3426r1hmjc4ky1c3njvmh"
                 #:snippet
                 '(for-each delete-file
                            (append
@@ -24186,6 +24247,10 @@ fn main() {
   (crate-source "ntapi" "0.4.3"
                 "1bl0d73avwla7laa4pkqvzvifjbs0avg65w01zxjydgx3likbcy3"))
 
+(define rust-ntest-0.10.0
+  (crate-source "ntest" "0.10.0"
+                "18i4kqllhngic1ff8msgmlpigqphmr72511cpf7rmbjmdb4wxpbz"))
+
 (define rust-ntest-0.7.5
   (crate-source "ntest" "0.7.5"
                 "0i4xsvx52hmcnga2xbjl74hdylz4jy8bc2swcichlvw1di4lwm2w"))
@@ -24198,6 +24263,10 @@ fn main() {
   (crate-source "ntest_proc_macro_helper" "0.7.5"
                 "0lkyfx97aynbm7cnhzyc9cr0rpq1xzng1hwmzizbf1a6855y6llg"))
 
+(define rust-ntest-test-cases-0.10.0
+  (crate-source "ntest_test_cases" "0.10.0"
+                "1pnywr4668fyxgv8kqmz4klpvfhs8zm8wpswf20j5lmij25iszy5"))
+
 (define rust-ntest-test-cases-0.7.5
   (crate-source "ntest_test_cases" "0.7.5"
                 "1ghal2rb03cnj7ciqgdq0dvifdf8qp2hnmi9z1ip1j5b02s1xa4r"))
@@ -24205,6 +24274,10 @@ fn main() {
 (define rust-ntest-test-cases-0.9.5
   (crate-source "ntest_test_cases" "0.9.5"
                 "1c9xkp34xp07brai53xvq8j1g934p0yqxfqnycnrpvqrccy464v9"))
+
+(define rust-ntest-timeout-0.10.0
+  (crate-source "ntest_timeout" "0.10.0"
+                "1bgps1hlhn9gw64rhip6yaj87jhhbk0xpil1z1k4lwqm3ji0hkna"))
 
 (define rust-ntest-timeout-0.7.5
   (crate-source "ntest_timeout" "0.7.5"
@@ -28315,6 +28388,10 @@ fn main() {
   (crate-source "pty-process" "0.4.0"
                 "1h2wx8mwhr3a90al1y22pf41hkqrq967crsp9bvhpja4w92vajc7"))
 
+(define rust-pty-process-0.5.4
+  (crate-source "pty-process" "0.5.4"
+                "02swa7m2h9azr8vzm6sfjf4hh65sdmyyzyjbw564ckqrnm4zy32z"))
+
 (define rust-pubgrub-0.3.0
   (crate-source "pubgrub" "0.3.0"
                 "10rd34c8qj4wcy2nkh9jdra6l7f2pxzsi0spbw3xszmwabjzfp9z"))
@@ -30939,6 +31016,10 @@ fn main() {
   (crate-source "rsqlite-vfs" "0.1.1"
                 "0b0rrh8qpi0gx5whhr9w7b7yqdrwz8hwdx9x211blzwavzj9l765"))
 
+(define rust-rsqlite-vfs-0.2.0
+  (crate-source "rsqlite-vfs" "0.2.0"
+                "19qqkn0f6civfm4dsp13adapknqgbxmdija2didhhnqdh7wp8frm"))
+
 (define rust-rstar-0.12.2
   (crate-source "rstar" "0.12.2"
                 "1fsx2z2l6nq2fd95g9yvw1a9qvypllq9q6aqb3x6vlng7k8h0522"))
@@ -31192,6 +31273,10 @@ fn main() {
 (define rust-rusqlite-0.40.2
   (crate-source "rusqlite" "0.40.2"
                 "1cxmqcl6k6j9v1r8vypfn7h9bzs0bjrp2biardrkr1z3ldyskwi3"))
+
+(define rust-rusqlite-0.43.0
+  (crate-source "rusqlite" "0.43.0"
+                "1fmyp3jqcww5xc8bjy53vw1macyvd470gc6d4cf6vchr5a0w8wpi"))
 
 (define rust-russh-0.60.3
   ;; Affected by: RUSTSEC-2026-0492, RUSTSEC-2026-0493, RUSTSEC-2026-0494,
@@ -32742,6 +32827,11 @@ fn main() {
                 "0ddsyffq8pmiqy774krd1y7x2mvp7h9bhhn735bk4sgalr0khvcn"
                 #:snippet '(delete-file-recursively "tests")))
 
+(define rust-sequoia-cert-store-0.7.7
+  (crate-source "sequoia-cert-store" "0.7.7"
+                "0pw9511ydpskafv2m1f26bp3rcyypgp9gpk6f0ki8gakryxhlpzm"
+                #:snippet '(delete-file-recursively "tests")))
+
 (define rust-sequoia-directories-0.1.0
   (crate-source "sequoia-directories" "0.1.0"
                 "1m9plvzm61571y1vzsp3jkba2mgbxgwckrbpmcbqdky5c24x87dh"))
@@ -32818,6 +32908,10 @@ fn main() {
   (crate-source "sequoia-openpgp" "2.5.0"
                 "0m55pm58npfrdgrq8cwlcsk62cm7jjypv7bdnnb6wik6yyknbh9h"))
 
+(define rust-sequoia-openpgp-2.5.1
+  (crate-source "sequoia-openpgp" "2.5.1"
+                "13diivah4mfrjajv4vfhgrzmyw3sj90qxxaxaijbjbqv5j3vjd3a"))
+
 (define rust-sequoia-policy-config-0.8.2
   (crate-source "sequoia-policy-config" "0.8.2"
                 "1dmv3nywbszbjpyp2piibgjpipz9rpqpxrg64nibpk60xzpc5v2l"))
@@ -32835,6 +32929,10 @@ fn main() {
   ;; Crate fails to build if tests/data is removed.
   (crate-source "sequoia-wot" "0.15.3"
                 "0kmypc0hm7dbpf4456bpd0yi7fcsm5c2df3rixpmvdz4llg17c4l"))
+
+(define rust-sequoia-wot-0.15.4
+  (crate-source "sequoia-wot" "0.15.4"
+                "0vzrf6c1dsjncrisi4q02ayw48nd120xkhn0ixqp5wqj2ha6afh5"))
 
 (define rust-serde-1.0.136
   (crate-source "serde" "1.0.136"
@@ -33503,6 +33601,11 @@ fn main() {
 (define rust-sha2-0.11.1
   (crate-source "sha2" "0.11.1"
                 "06ddr559jvwx17d7847l6i1g4hrlwy39j0yimjwwfskxxfdhdms7"
+                #:snippet '(delete-file-recursively "tests")))
+
+(define rust-sha2-0.11.3
+  (crate-source "sha2" "0.11.3"
+                "072jwg7zdqv4b9v2mlprss2idxmwijcgq8s4hfzn8a6563a86042"
                 #:snippet '(delete-file-recursively "tests")))
 
 (define rust-sha2-0.9.9
@@ -34554,6 +34657,10 @@ fn main() {
 (define rust-sqlite-wasm-rs-0.5.5
   (crate-source "sqlite-wasm-rs" "0.5.5"
                 "0xax662vn9vi9zmnrwqbbmjbjylczaxkn1fhrvhxfd96m06zqgnw"))
+
+(define rust-sqlite-wasm-rs-0.6.3
+  (crate-source "sqlite-wasm-rs" "0.6.3"
+                "0ryq6831d7z9z0wc3zjy108qsxnblvwl124q97vfxrxzxi651kd6"))
 
 (define rust-sqlite3-src-0.6.1
   (crate-source "sqlite3-src" "0.6.1"
@@ -42894,6 +43001,10 @@ fn main() {
   (crate-source "windows-link" "0.100.0"
                 "05blgwy6jw9q0nqqb6sygphkpaqb03yc6l2c2jq5i277gxydwfcv"))
 
+(define rust-windows-link-0.101.0
+  (crate-source "windows-link" "0.101.0"
+                "1r5w8y4aj42j1ikqw3axgxsgmmgqx9irl1k55g3418jkmqm7prgl"))
+
 (define rust-windows-link-0.2.0
   (crate-source "windows-link" "0.2.0"
                 "0r9w2z96d5phmm185aq92z54jp9h2nqisa4wgc71idxbc436rr25"))
@@ -42981,6 +43092,10 @@ fn main() {
 (define rust-windows-strings-0.5.1
   (crate-source "windows-strings" "0.5.1"
                 "14bhng9jqv4fyl7lqjz3az7vzh8pw0w4am49fsqgcz67d67x0dvq"))
+
+(define rust-windows-sys-0.101.0
+  (crate-source "windows-sys" "0.101.0"
+                "0b01sbrijg62hhmnpxiv8c35n24k1n7pbxipfk4691j5bygxzlpf"))
 
 (define rust-windows-sys-0.33.0
   (crate-source "windows-sys" "0.33.0"
@@ -104897,21 +105012,23 @@ vulnerabilities in crates."
                                 rust-aead-0.5.2
                                 rust-aes-0.8.4
                                 rust-aes-gcm-0.10.3
-                                rust-ahash-0.8.15
                                 rust-aho-corasick-1.1.5
-                                rust-android-system-properties-0.1.6
+                                rust-android-system-properties-0.1.7
                                 rust-annotate-snippets-0.11.5
-                                rust-anstream-1.0.0
-                                rust-anstyle-1.0.14
-                                rust-anstyle-parse-1.0.0
-                                rust-anstyle-query-1.1.5
-                                rust-anstyle-wincon-3.0.11
+                                rust-anstream-1.0.1
+                                rust-anstyle-1.0.15
+                                rust-anstyle-parse-1.0.1
+                                rust-anstyle-query-1.1.6
+                                rust-anstyle-wincon-3.0.12
                                 rust-anyhow-1.0.105
                                 rust-argon2-0.5.3
+                                rust-array-const-fn-init-0.1.1
                                 rust-ascii-canvas-4.0.0
                                 rust-async-trait-0.1.92
                                 rust-atomic-waker-1.1.2
                                 rust-autocfg-1.5.1
+                                rust-aws-lc-rs-1.19.0
+                                rust-aws-lc-sys-0.47.0
                                 rust-base16ct-0.2.0
                                 rust-base64-0.21.7
                                 rust-base64-0.22.1
@@ -104926,17 +105043,16 @@ vulnerabilities in crates."
                                 rust-bitvec-1.1.1
                                 rust-blake2-0.10.6
                                 rust-block-buffer-0.10.4
+                                rust-block-buffer-0.12.1
                                 rust-block-padding-0.3.3
                                 rust-botan-0.11.1
                                 rust-botan-sys-0.11.1
                                 rust-bs58-0.5.1
                                 rust-buffered-reader-1.4.1
                                 rust-bumpalo-3.20.4
-                                rust-byteorder-1.5.0
+                                rust-byteorder-1.5.1
                                 rust-bytes-1.12.2
-                                rust-bzip2-0.4.4
                                 rust-bzip2-0.6.1
-                                rust-bzip2-sys-0.1.13+1.0.8
                                 rust-capnp-0.25.6
                                 rust-capnp-futures-0.25.2
                                 rust-capnp-rpc-0.25.1
@@ -104944,6 +105060,8 @@ vulnerabilities in crates."
                                 rust-cc-1.12.0
                                 rust-cexpr-0.6.0
                                 rust-cfg-if-1.0.5
+                                rust-cfg-aliases-0.2.2
+                                rust-chacha20-0.10.2
                                 rust-chrono-0.4.45
                                 rust-cipher-0.4.4
                                 rust-clang-sys-1.9.1
@@ -104951,9 +105069,11 @@ vulnerabilities in crates."
                                 rust-clap-builder-4.6.10
                                 rust-clap-complete-4.6.12
                                 rust-clap-lex-1.1.2
-                                rust-clap-mangen-0.2.33
+                                rust-clap-mangen-0.3.4
                                 rust-cmac-0.7.2
-                                rust-colorchoice-1.0.5
+                                rust-cmake-0.1.58
+                                rust-colorchoice-1.0.6
+                                rust-combine-4.6.9
                                 rust-const-oid-0.9.6
                                 rust-core-foundation-0.9.4
                                 rust-core-foundation-0.10.1
@@ -104962,6 +105082,7 @@ vulnerabilities in crates."
                                 rust-cpufeatures-0.2.17
                                 rust-cpufeatures-0.3.1
                                 rust-crc32fast-1.5.6
+                                rust-critical-section-1.2.0
                                 rust-crossbeam-0.8.5
                                 rust-crossbeam-channel-0.5.17
                                 rust-crossbeam-deque-0.8.8
@@ -104975,10 +105096,10 @@ vulnerabilities in crates."
                                 rust-ctor-1.0.14
                                 rust-ctor-proc-macro-0.0.7
                                 rust-ctr-0.9.2
-                                rust-curve25519-dalek-4.1.3
+                                rust-curve25519-dalek-5.1.0
                                 rust-curve25519-dalek-derive-0.1.1
                                 rust-cx448-0.1.1
-                                rust-daemonize-0.5.0
+                                rust-daemonix-0.1.0
                                 rust-darling-0.24.1
                                 rust-darling-core-0.24.1
                                 rust-darling-macro-0.24.1
@@ -104997,18 +105118,17 @@ vulnerabilities in crates."
                                 rust-doctest-file-1.1.1
                                 rust-dtor-0.1.1
                                 rust-dtor-proc-macro-0.0.6
+                                rust-dunce-1.0.5
                                 rust-dyn-clone-1.0.20
                                 rust-eax-0.5.0
-                                rust-ed25519-2.2.3
-                                rust-ed25519-dalek-2.2.0
+                                rust-ed25519-3.0.0
+                                rust-ed25519-dalek-3.0.0
                                 rust-editdistancek-1.0.2
                                 rust-either-1.19.0
                                 rust-elliptic-curve-0.13.8
                                 rust-embedded-io-0.7.1
                                 rust-ena-0.14.4
                                 rust-encoding-rs-0.8.44
-                                rust-endian-type-0.1.2
-                                rust-enum-as-inner-0.6.1
                                 rust-equivalent-1.0.3
                                 rust-errno-0.3.15
                                 rust-fallible-iterator-0.3.0
@@ -105016,17 +105136,17 @@ vulnerabilities in crates."
                                 rust-fastrand-2.5.0
                                 rust-fd-lock-4.0.4
                                 rust-ff-0.13.1
-                                rust-fiat-crypto-0.2.9
+                                rust-fiat-crypto-0.3.0
                                 rust-filetime-0.2.30
                                 rust-find-msvc-tools-0.1.16
                                 rust-fixedbitset-0.5.9
                                 rust-flate2-1.1.11
                                 rust-fnv-1.0.7
                                 rust-foldhash-0.1.5
-                                rust-foreign-types-0.3.2
-                                rust-foreign-types-shared-0.1.1
+                                rust-foldhash-0.2.0
                                 rust-form-urlencoded-1.2.3
                                 rust-fs2-0.4.3
+                                rust-fs-extra-1.3.0
                                 rust-funty-2.0.0
                                 rust-futures-0.3.34
                                 rust-futures-channel-0.3.34
@@ -105047,27 +105167,24 @@ vulnerabilities in crates."
                                 rust-group-0.13.0
                                 rust-h2-0.4.21
                                 rust-hashbrown-0.12.3
-                                rust-hashbrown-0.14.5
                                 rust-hashbrown-0.15.5
                                 rust-hashbrown-0.17.2
-                                rust-hashlink-0.9.1
-                                rust-heck-0.5.0
+                                rust-hashlink-0.12.2
                                 rust-hermit-abi-0.5.3
                                 rust-hex-0.4.3
-                                rust-hickory-client-0.24.4
-                                rust-hickory-proto-0.24.4
-                                rust-hickory-resolver-0.24.4
+                                rust-hickory-net-0.26.4
+                                rust-hickory-proto-0.26.4
+                                rust-hickory-resolver-0.26.4
                                 rust-histo-1.0.0
                                 rust-hkdf-0.12.4
                                 rust-hmac-0.12.1
-                                rust-http-1.5.0
+                                rust-http-1.6.0
                                 rust-http-body-1.1.0
                                 rust-http-body-util-0.1.5
                                 rust-httparse-1.10.1
                                 rust-hybrid-array-0.4.15
                                 rust-hyper-1.13.0
                                 rust-hyper-rustls-0.27.10
-                                rust-hyper-tls-0.6.0
                                 rust-hyper-util-0.1.21
                                 rust-iana-time-zone-0.1.65
                                 rust-iana-time-zone-haiku-0.1.2
@@ -105084,7 +105201,7 @@ vulnerabilities in crates."
                                 rust-indexmap-1.9.3
                                 rust-indexmap-2.14.2
                                 rust-inout-0.1.4
-                                rust-interprocess-2.4.10
+                                rust-interprocess-2.4.11
                                 rust-ipconfig-0.3.4
                                 rust-ipnet-2.12.3
                                 rust-is-terminal-polyfill-1.70.2
@@ -105093,15 +105210,20 @@ vulnerabilities in crates."
                                 rust-itertools-0.15.0
                                 rust-itoa-1.0.19
                                 rust-jiff-0.2.46
-                                rust-jiff-1.0.3
+                                rust-jiff-1.1.0
                                 rust-jiff-core-0.1.8
-                                rust-jiff-core-1.0.2
+                                rust-jiff-core-1.1.0
                                 rust-jiff-static-0.2.46
-                                rust-jiff-static-1.0.3
+                                rust-jiff-static-1.1.0
                                 rust-jiff-tzdb-0.1.10
                                 rust-jiff-tzdb-1.0.0
                                 rust-jiff-tzdb-platform-0.1.3
                                 rust-jiff-tzdb-platform-1.0.0
+                                rust-jni-0.22.4
+                                rust-jni-macros-0.22.4
+                                rust-jni-sys-0.4.1
+                                rust-jni-sys-macros-0.4.1
+                                rust-jobserver-0.1.35
                                 rust-js-sys-0.3.107
                                 rust-keccak-0.1.6
                                 rust-keccak-0.2.2
@@ -105115,16 +105237,16 @@ vulnerabilities in crates."
                                 rust-libloading-0.8.9
                                 rust-libm-0.2.16
                                 rust-libredox-0.1.25
-                                rust-libsqlite3-sys-0.28.0
+                                rust-libsqlite3-sys-0.40.0
                                 rust-link-section-0.19.4
                                 rust-linked-hash-map-0.5.6
                                 rust-linktime-proc-macro-0.2.3
-                                rust-linux-raw-sys-0.4.15
                                 rust-linux-raw-sys-0.12.1
                                 rust-litemap-0.8.3
                                 rust-lock-api-0.4.14
                                 rust-log-0.4.35
                                 rust-lru-cache-0.1.2
+                                rust-lru-slab-0.1.3
                                 rust-md-5-0.10.6
                                 rust-memchr-2.8.3
                                 rust-memsec-0.7.0
@@ -105132,16 +105254,16 @@ vulnerabilities in crates."
                                 rust-minimal-lexical-0.2.1
                                 rust-miniz-oxide-0.9.1
                                 rust-mio-1.2.5
+                                rust-moka-0.12.16
                                 rust-multiversion-no-op-1.0.0
-                                rust-native-tls-0.2.18
+                                rust-ndk-context-0.1.1
                                 rust-nettle-7.5.0
                                 rust-nettle-sys-2.3.2
                                 rust-new-debug-unreachable-1.0.6
-                                rust-nibble-vec-0.1.0
                                 rust-nom-7.1.3
-                                rust-ntest-0.9.5
-                                rust-ntest-test-cases-0.9.5
-                                rust-ntest-timeout-0.9.5
+                                rust-ntest-0.10.0
+                                rust-ntest-test-cases-0.10.0
+                                rust-ntest-timeout-0.10.0
                                 rust-num-bigint-dig-0.8.6
                                 rust-num-conv-0.2.2
                                 rust-num-integer-0.1.47
@@ -105154,8 +105276,6 @@ vulnerabilities in crates."
                                 rust-opaque-debug-0.3.1
                                 rust-openpgp-cert-d-0.3.5
                                 rust-openssh-keys-0.6.5
-                                rust-openssl-0.10.82
-                                rust-openssl-macros-0.1.1
                                 rust-openssl-probe-0.2.2
                                 rust-openssl-sys-0.9.118
                                 rust-option-ext-0.2.0
@@ -105169,7 +105289,7 @@ vulnerabilities in crates."
                                 rust-petgraph-0.8.3
                                 rust-phf-shared-0.11.3
                                 rust-phf-shared-0.14.0
-                                rust-pin-project-lite-0.2.18
+                                rust-pin-project-lite-0.2.19
                                 rust-pkcs8-0.10.2
                                 rust-pkg-config-0.3.34
                                 rust-polyval-0.6.2
@@ -105177,20 +105297,23 @@ vulnerabilities in crates."
                                 rust-portable-atomic-util-0.2.8
                                 rust-potential-utf-0.1.6
                                 rust-powerfmt-0.2.1
-                                rust-ppv-lite86-0.2.21
                                 rust-precomputed-hash-0.1.1
+                                rust-prefix-trie-0.10.2
                                 rust-prettyplease-0.2.37
                                 rust-proc-macro-crate-3.5.0
                                 rust-proc-macro2-1.0.107
-                                rust-pty-process-0.4.0
+                                rust-pty-process-0.5.4
+                                rust-quinn-0.11.12
+                                rust-quinn-proto-0.11.19
+                                rust-quinn-udp-0.5.16
                                 rust-quote-1.0.47
                                 rust-r-efi-6.0.0
                                 rust-radium-0.7.0
-                                rust-radix-trie-0.2.1
-                                rust-rand-0.8.8
-                                rust-rand-chacha-0.3.1
+                                rust-rand-0.10.4
                                 rust-rand-core-0.6.4
-                                rust-rand-distr-0.4.3
+                                rust-rand-core-0.10.1
+                                rust-rand-distr-0.6.0
+                                rust-rand-pcg-0.10.3
                                 rust-rayon-1.12.0
                                 rust-rayon-core-1.13.0
                                 rust-recvmsg-1.0.0
@@ -105201,23 +105324,24 @@ vulnerabilities in crates."
                                 rust-regex-1.13.2
                                 rust-regex-automata-0.4.19
                                 rust-regex-syntax-0.8.12
-                                rust-reqwest-0.12.28
+                                rust-reqwest-0.13.5
                                 rust-resolv-conf-0.7.6
                                 rust-ring-0.17.14
-                                rust-roff-0.2.2
                                 rust-roff-1.1.1
                                 rust-rpassword-7.5.5
+                                rust-rsqlite-vfs-0.2.0
                                 rust-rtoolbox-0.0.6
-                                rust-rusqlite-0.31.0
+                                rust-rusqlite-0.43.0
                                 rust-rustc-hash-2.1.3
                                 rust-rustc-version-0.4.1
-                                rust-rustix-0.38.44
                                 rust-rustix-1.1.6
-                                rust-rustls-0.23.46
+                                rust-rustls-0.23.47
+                                rust-rustls-native-certs-0.8.5
                                 rust-rustls-pki-types-1.16.0
+                                rust-rustls-platform-verifier-0.7.1
+                                rust-rustls-platform-verifier-android-0.2.0
                                 rust-rustls-webpki-0.103.17
                                 rust-rustversion-1.0.23
-                                rust-ryu-1.0.23
                                 rust-same-file-1.0.6
                                 rust-schannel-0.1.30
                                 rust-schemars-0.9.0
@@ -105227,24 +105351,24 @@ vulnerabilities in crates."
                                 rust-security-framework-3.7.0
                                 rust-security-framework-sys-2.17.0
                                 rust-semver-1.0.28
-                                rust-sequoia-cert-store-0.7.6
+                                rust-sequoia-cert-store-0.7.7
                                 rust-sequoia-gpg-agent-0.6.2
                                 rust-sequoia-ipc-0.36.1
-                                rust-sequoia-net-0.30.1
-                                rust-sequoia-openpgp-2.5.0
+                                rust-sequoia-net-0.32.0
+                                rust-sequoia-openpgp-2.5.1
                                 rust-sequoia-policy-config-0.8.2
-                                rust-sequoia-wot-0.14.0
+                                rust-sequoia-wot-0.15.4
                                 rust-serde-1.0.229
                                 rust-serde-core-1.0.229
                                 rust-serde-derive-1.0.229
                                 rust-serde-json-1.0.154
                                 rust-serde-spanned-1.1.3
-                                rust-serde-urlencoded-0.7.1
                                 rust-serde-with-3.25.0
                                 rust-serde-with-macros-3.25.0
                                 rust-serdect-0.2.0
                                 rust-sha1collisiondetection-0.3.4
                                 rust-sha2-0.10.9
+                                rust-sha2-0.11.3
                                 rust-sha3-0.10.9
                                 rust-sha3-0.12.0
                                 rust-shellexpand-3.1.2
@@ -105252,7 +105376,9 @@ vulnerabilities in crates."
                                 rust-shlex-2.0.1
                                 rust-signal-hook-registry-1.4.8
                                 rust-signature-2.2.0
+                                rust-signature-3.0.0
                                 rust-simd-adler32-0.3.10
+                                rust-simd-cesu8-1.2.0
                                 rust-simdutf8-0.1.5
                                 rust-siphasher-1.0.4
                                 rust-slab-0.4.12
@@ -105261,6 +105387,7 @@ vulnerabilities in crates."
                                 rust-spin-0.9.9
                                 rust-spki-0.7.3
                                 rust-sponge-cursor-0.1.0
+                                rust-sqlite-wasm-rs-0.6.3
                                 rust-stable-deref-trait-1.2.1
                                 rust-stfu8-0.2.7
                                 rust-streaming-stats-0.1.29
@@ -105274,7 +105401,9 @@ vulnerabilities in crates."
                                 rust-sync-wrapper-1.0.2
                                 rust-synstructure-0.14.0
                                 rust-system-configuration-0.7.0
+                                rust-system-configuration-0.8.0
                                 rust-system-configuration-sys-0.6.0
+                                rust-tagptr-0.2.0
                                 rust-tap-1.0.1
                                 rust-tar-0.4.46
                                 rust-tempfile-3.27.0
@@ -105290,7 +105419,6 @@ vulnerabilities in crates."
                                 rust-tinyvec-1.13.3
                                 rust-tokio-1.54.1
                                 rust-tokio-macros-2.7.2
-                                rust-tokio-native-tls-0.3.1
                                 rust-tokio-rustls-0.26.6
                                 rust-tokio-util-0.7.20
                                 rust-toml-1.2.3+spec-1.1.0
@@ -105303,7 +105431,6 @@ vulnerabilities in crates."
                                 rust-tower-layer-0.3.3
                                 rust-tower-service-0.3.3
                                 rust-tracing-0.1.44
-                                rust-tracing-attributes-0.1.31
                                 rust-tracing-core-0.1.36
                                 rust-try-lock-0.2.5
                                 rust-typenum-1.20.1
@@ -105311,11 +105438,13 @@ vulnerabilities in crates."
                                 rust-unicode-width-0.2.3
                                 rust-unicode-xid-0.2.6
                                 rust-universal-hash-0.5.1
+                                rust-untrusted-0.7.1
                                 rust-untrusted-0.9.0
                                 rust-url-2.5.9
                                 rust-utf8-iter-1.1.0
                                 rust-utf8parse-0.2.2
                                 rust-utf-types-1.0.0
+                                rust-uuid-1.29.3
                                 rust-vcpkg-0.2.15
                                 rust-version-check-0.9.5
                                 rust-walkdir-2.5.1
@@ -105326,7 +105455,10 @@ vulnerabilities in crates."
                                 rust-wasm-bindgen-macro-0.2.130
                                 rust-wasm-bindgen-macro-support-0.2.130
                                 rust-wasm-bindgen-shared-0.2.130
+                                rust-wasm-streams-0.5.0
                                 rust-web-sys-0.3.107
+                                rust-web-time-1.1.0
+                                rust-webpki-root-certs-1.0.12
                                 rust-widestring-1.2.1
                                 rust-win-crypto-ng-0.5.1
                                 rust-winapi-0.3.9
@@ -105337,12 +105469,14 @@ vulnerabilities in crates."
                                 rust-windows-implement-0.60.2
                                 rust-windows-interface-0.59.3
                                 rust-windows-link-0.2.1
+                                rust-windows-link-0.101.0
                                 rust-windows-registry-0.6.1
                                 rust-windows-result-0.4.1
                                 rust-windows-strings-0.5.1
                                 rust-windows-sys-0.52.0
                                 rust-windows-sys-0.59.0
                                 rust-windows-sys-0.61.2
+                                rust-windows-sys-0.101.0
                                 rust-windows-targets-0.52.6
                                 rust-windows-aarch64-gnullvm-0.52.6
                                 rust-windows-aarch64-msvc-0.52.6
@@ -105359,8 +105493,6 @@ vulnerabilities in crates."
                                 rust-yoke-0.8.4
                                 rust-yoke-derive-0.8.4
                                 rust-z-base-32-0.1.5
-                                rust-zerocopy-0.8.66
-                                rust-zerocopy-derive-0.8.66
                                 rust-zerofrom-0.1.8
                                 rust-zerofrom-derive-0.1.8
                                 rust-zeroize-1.9.2

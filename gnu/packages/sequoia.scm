@@ -45,14 +45,14 @@
 (define-public sequoia-chameleon-gnupg
   (package
     (name "sequoia-chameleon-gnupg")
-    (version "0.13.1")
+    (version "0.13.2")
     (source
      (origin
        (method url-fetch)
        (uri (crate-uri "sequoia-chameleon-gnupg" version))
        (file-name (string-append name "-" version ".tar.gz"))
        (sha256
-        (base32 "1qpanr7ydsr79adbn4bxwgqmhhq4wn7y90lw42a0g6p71x2cg73h"))))
+        (base32 "0hz4ik07qws062lffna2hrynzjg1y9y0j2yl1jd5cjw1bci2b39k"))))
     (build-system cargo-build-system)
     (arguments
      (list
@@ -65,7 +65,7 @@
        #:features '(list "crypto-nettle")
        #:cargo-test-flags
        '(list "--"
-              ;; Some tests overly depend on specific versions of input crates.
+              ;; It is unclear why some tests fail.
               "--skip=gpg::generate_key"
               "--skip=gpg::list_keys"
               "--skip=gpg::migrate::migration_from_secring"
@@ -73,16 +73,7 @@
               "--skip=gpg::quick::add_key_default_default_iso_date"
               "--skip=gpg::quick::generate_key_default_default_iso_date"
               "--skip=gpg::sign"
-              "--skip=gpg::verify"
-              ;; These tests fail a certain amount of time after the release.
-              "--skip=gpg::decrypt::general_purpose_cv25519"
-              "--skip=gpg::decrypt::general_purpose_p256"
-              "--skip=gpg::decrypt::general_purpose_p384"
-              "--skip=gpg::decrypt::general_purpose_p521"
-              "--skip=gpg::decrypt::general_purpose_rsa2k"
-              "--skip=gpg::decrypt::general_purpose_rsa3k"
-              "--skip=gpg::decrypt::general_purpose_rsa4k"
-              "--skip=gpg::decrypt::restricted_agent")
+              "--skip=gpg::verify")
        #:phases
        #~(modify-phases %standard-phases
            (add-after 'unpack 'set-asset-out-dir
