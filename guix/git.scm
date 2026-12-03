@@ -669,44 +669,78 @@ found at URL.
 If FULL? is true, perform a full checkout, containing all the branches, file
 contents, and history."
   (define (inaccessible-url-error? err)
-    (let ((class (git-error-class err))
-          (code  (git-error-code err)))
-      (or (= class GITERR_HTTP)                   ;404 or similar
-          (= class GITERR_NET))))                 ;unknown host, etc.
-  ;; Catching all exceptions since need to catch both '&git-error' from
+    (and (git-error? err)
+         (let ((class (git-error-class err)))
+           (or (= class GITERR_HTTP)                   ;404 or similar
+               (= class GITERR_NET)))))                ;unknown host, etc.
+
+  (define (inaccessible-url? url)
+    ;; Return true if URL is unreachable.
+    (let ((remote (remote-create-detached url)))
+      (catch 'git-error
+        (lambda ()
+          (remote-connect/detached remote)
+          (remote-disconnect remote)
+          #f)
+        (lambda (key err . args)
+          (remote-disconnect remote)
+          (inaccessible-url-error? err)))))
+
+  (define swh-reference
+    (match ref
+      (((or 'commit 'tag-or-commit) . commit)
+       commit)
+      (_ #f)))
+
+  (define* (handle-git-cli-error err #:key allow-inaccessible-url?)
+    ;; Leave if ERR is a &git-cli-error.  If ALLOW-INACCESSIBLE-URL? is true
+    ;; continue if the error reason is an inaccessible url and there is a
+    ;; valid Software Heritage reference to fallback to.
+    (let ((program (git-cli-error-program err))
+          (arguments (git-cli-error-arguments err))
+          (messages (git-cli-error-messages err))
+          (exit-status (git-cli-error-exit-status err))
+          (term-signal (git-cli-error-term-signal err))
+          (stop-signal (git-cli-error-stop-signal err)))
+      (cond
+       ((and allow-inaccessible-url?
+             exit-status
+             swh-reference
+             (inaccessible-url? url))
+        #f) ;continue to SWH fallback.
+       (exit-status
+        (leave (G_ "command~{ ~s~} failed with status ~a: ~a~%")
+               (cons program arguments)
+               exit-status
+               (string-join messages "\n")))
+       ((or term-signal stop-signal)
+        (leave (G_ "command~{ ~s~} terminated due to signal ~a~%")
+               (cons program arguments)
+               (or term-signal stop-signal))))))
+
+  ;; Catching all exceptions since need to catch both 'git-error' from
   ;; Guile-Git and '&git-cli-error' from the 'invoke-git' procedure.
   (catch #t
     (lambda ()
       (clone* url cache-directory
               #:full? full?
               #:verify-certificate? verify-certificate?))
-    (lambda (key err)
-      (if (and (git-cli-error? err)
-               (git-cli-error-exit-status err))
-          (warning (G_ "command~{ ~s~} failed with status ~a: ~a~%")
-                   (cons (git-cli-error-program err)
-                         (git-cli-error-arguments err))
-                   (git-cli-error-exit-status err)
-                   (string-join (git-cli-error-messages err) "\n"))
-          (leave (G_ "command~{ ~s~} terminated due to signal signal ~a~%")
-                 (cons (git-cli-error-program err)
-                       (git-cli-error-arguments err))
-                 (or (git-cli-error-term-signal err)
-                     (git-cli-error-stop-signal err))))
-      (match ref
-        (((or 'commit 'tag-or-commit) . commit)
-         (if (or (git-cli-error? err) ;from 'invoke-git'.
-                 (inaccessible-url-error? err))
-             (or (clone-from-swh url commit cache-directory)
-                 (begin
-                   (warning (G_ "revision ~a of ~a \
+    (lambda (key err . args)
+      (when (git-cli-error? err)
+        (handle-git-cli-error err #:allow-inaccessible-url? #t))
+
+      (if (and swh-reference
+               (or (git-cli-error? err) ;from 'invoke-git'.
+                   (inaccessible-url-error? err)))
+          (or (clone-from-swh url swh-reference cache-directory)
+              (begin
+                (warning (G_ "revision ~a of ~a \
 could not be fetched from Software Heritage~%")
-                            commit url)
-                   (throw key err)))
-             (throw key err)))
-        (_ (if (git-cli-error? err)
-               (leave (G_ "failed to clone from '~a'~%") url)
-               (throw key err)))))))
+                         swh-reference url)
+                (when (git-cli-error? err)
+                  (handle-git-cli-error err))
+                (apply throw key err args)))
+          (apply throw key err args)))))
 
 (define cached-checkout-expiration
   ;; Return the expiration time procedure for a cached checkout.
