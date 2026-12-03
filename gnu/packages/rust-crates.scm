@@ -27552,6 +27552,10 @@ fn main() {
   (crate-source "postgres-types" "0.2.13"
                 "11ni6g0zwkskdpgmdfvc15mk66x03ap31kbh879fi0p656hjkiwd"))
 
+(define rust-postgres-types-0.2.14
+  (crate-source "postgres-types" "0.2.14"
+                "1gk8kf4x8h6x34k6jiqafh7pl233pqd1p0gaydljv4rj97dsj745"))
+
 (define rust-potential-utf-0.1.2
   (crate-source "potential_utf" "0.1.2"
                 "11dm6k3krx3drbvhgjw8z508giiv0m09wzl6ghza37176w4c79z5"))
@@ -36982,6 +36986,10 @@ fn main() {
   (crate-source "tokio-postgres" "0.7.17"
                 "1kkl6ngzz9i61143gvndhsnbnkysmmx0zw56b53kdxl0y5gdzn2d"))
 
+(define rust-tokio-postgres-0.7.18
+  (crate-source "tokio-postgres" "0.7.18"
+                "1lq972lnjld23z9q2zf69dslkl0dbdqchdcn2k6vkmgnh39gfa55"))
+
 (define rust-tokio-reactor-0.1.12
   (crate-source "tokio-reactor" "0.1.12"
                 "0l8klnd41q55f3ialzz0lb7s5bfwa38nh86sa9vai2xsqh75kg09"))
@@ -45427,6 +45435,14 @@ vulnerabilities in crates."
              (("tokio" (? string? ver) _ _)
               (if (string=? (version-major+minor+point ver) "1.54.0")
                   (cons* rust-tokio-1.54.1 results)
+                  (cons* crate results)))
+
+             (("tokio-postgres" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.7")
+                       (version>? "0.7.18" ver))
+                  (cons* rust-postgres-protocol-0.6.12
+                         rust-postgres-types-0.2.14
+                         rust-tokio-postgres-0.7.18 results)
                   (cons* crate results)))
 
              (("webbrowser" (? string? ver) _ _)
