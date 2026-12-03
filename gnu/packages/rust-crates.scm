@@ -45455,6 +45455,17 @@ vulnerabilities in crates."
                          rust-tracing-subscriber-0.3.20 results)
                   (cons* crate results)))
 
+             (("url" (? string? ver) _ _)
+              (if (and (string=? (version-major ver) "2")
+                       (version>? "2.5.9" ver))
+                  (cons* rust-form-urlencoded-1.2.3
+                         rust-idna-1.1.0
+                         rust-percent-encoding-2.3.2
+                         rust-serde-derive-1.0.228
+                         rust-serde-json-1.0.149
+                         rust-url-2.5.9 results)
+                  (cons* crate results)))
+
              (("webbrowser" (? string? ver) _ _)
               (if (and (string=? (version-major ver) "1")
                        (version>? "1.2.2" ver))
