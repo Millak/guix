@@ -4119,7 +4119,7 @@ power profiles.")
               (let* ((out (assoc-ref outputs "out"))
                      (doc (string-append out "/share/doc/" #$name "-" #$version)))
                 (copy-recursively "docs/" doc)))))))
-    (inputs (cargo-inputs 'systemd-lsp))
+    (inputs (cargo-inputs/adjusted 'systemd-lsp))
     (home-page "https://github.com/jfryy/systemd-lsp")
     (synopsis "Language Server Protocol implementation for systemd unit files")
     (description
