@@ -1984,7 +1984,7 @@ fn main() {
               libpng
               pixman
               zlib
-              (cargo-inputs 'wezterm)))
+              (cargo-inputs/adjusted 'wezterm)))
       (native-search-paths
        ;; FIXME: This should only be located in 'ncurses'.  Nonetheless it is
        ;; provided for usability reasons.  See <https://bugs.gnu.org/22138>.
