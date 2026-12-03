@@ -3281,7 +3281,7 @@ choice.  Supported launchers are: dmenu, fuzzel, rofi, walker and custom.")
            "--skip=run_test_case_examples_slashfcl_site"
            "--skip=run_test_case_examples_slashrheo_docs"
            "--skip=run_test_case_tests_slashcases_slashtarget_function_in_package")))
-    (inputs (cons* openssl (cargo-inputs 'rheo)))
+    (inputs (cons* openssl (cargo-inputs/adjusted 'rheo)))
     (native-inputs (list pkg-config))
     (synopsis "Typesetting and static site engine based on Typst")
     (description
