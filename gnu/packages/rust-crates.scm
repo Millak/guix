@@ -45424,6 +45424,11 @@ vulnerabilities in crates."
                   (cons* rust-thin-vec-0.2.18 results)
                   (cons* crate results)))
 
+             (("tokio" (? string? ver) _ _)
+              (if (string=? (version-major+minor+point ver) "1.54.0")
+                  (cons* rust-tokio-1.54.1 results)
+                  (cons* crate results)))
+
              (("webbrowser" (? string? ver) _ _)
               (if (and (string=? (version-major ver) "1")
                        (version>? "1.2.2" ver))
