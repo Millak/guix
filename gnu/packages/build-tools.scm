@@ -1344,7 +1344,7 @@ maintenance-related files, for convenience.")
      (origin
        (method git-fetch)
        (uri (git-reference
-              (url "git://git.frippery.org/pdpmake")
+              (url "https://github.com/rmyorston/pdpmake") ; Github mirror
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
