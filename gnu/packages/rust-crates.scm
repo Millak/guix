@@ -526,6 +526,10 @@
   (crate-source "ammonia" "4.1.2"
                 "1rnx4v8qiw4nvqzvnnbagb0lp5cc9q9q1ja6cys2888sgq4i7s8p"))
 
+(define rust-ammonia-4.2.5
+  (crate-source "ammonia" "4.2.5"
+                "06ck466fz1jx98b9sdp9lk19rpzmiyzdxi7hafndl1kw82ga8k5k"))
+
 (define rust-amplify-4.9.0
   (crate-source "amplify" "4.9.0"
                 "0c9v4whgyh08a6n8jv4bjnyab8hjc6dkjph1wyl587l8gjnb8zrz"))
@@ -7609,6 +7613,10 @@ fn main() {
 (define rust-cssparser-0.35.0
   (crate-source "cssparser" "0.35.0"
                 "1am2mj4rddlbmi08drk7gv9m8vw47zgicld48kwp451sfgfix42f"))
+
+(define rust-cssparser-0.38.0
+  (crate-source "cssparser" "0.38.0"
+                "0naz1kplxs07k3n66yvaqxgrxj9hbizhv4ydvhdqq3himm1rf48i"))
 
 (define rust-cssparser-color-0.1.0
   (crate-source "cssparser-color" "0.1.0"
@@ -16798,6 +16806,10 @@ fn main() {
   (crate-source "html5ever" "0.39.0"
                 "1f5pphabfbywvvf6xy86cc31803182zlp546kshwkk7s0wc7d8a6"))
 
+(define rust-html5ever-0.40.1
+  (crate-source "html5ever" "0.40.1"
+                "0c5ir7kflajcwc4821wr85xpmg0l06n2gayx49fmb3k0gqvilsj5"))
+
 (define rust-html5gum-0.8.4
   (crate-source "html5gum" "0.8.4"
                 "0dhw5s91kdbrzyw1ddpwmjlj4ixw8bvswwaq05gc6hhpxk9h51a2"))
@@ -22225,6 +22237,10 @@ fn main() {
 (define rust-markup5ever-0.39.0
   (crate-source "markup5ever" "0.39.0"
                 "1pjpjwzlsv03ljpprq3swamfj8ipv6kl2nvfdzjlww2zxj3xj8ki"))
+
+(define rust-markup5ever-0.40.0
+  (crate-source "markup5ever" "0.40.0"
+                "0hm8wcwpxqw48jymvmrhc0lnwwgfq5w6f4v0wlcmf3samildrcqa"))
 
 (define rust-markup5ever-rcdom-0.3.0
   (crate-source "markup5ever_rcdom" "0.3.0"
@@ -34992,6 +35008,10 @@ fn main() {
   (crate-source "string_cache_codegen" "0.6.1"
                 "0scvya8dsfard2r8m7pb2cjnar312jc9g165fsghacdjdpj3amjq"))
 
+(define rust-string-cache-codegen-0.11.2
+  (crate-source "string_cache_codegen" "0.11.2"
+                "1p3f1s6jca91g0xz5hbiqf27a1czblhfqxm92wv6nqj7bvvwv3cj"))
+
 (define rust-string-interner-0.15.0
   (crate-source "string-interner" "0.15.0"
                 "1f906hi0lcz1sjpb3icwdkbi6fdph6z03d6yb65z63qssgyzvy87"))
@@ -41800,6 +41820,10 @@ fn main() {
   (crate-source "web_atoms" "0.2.6"
                 "1crzqc8s7sckh1rn64gvk0qyabfvizyg9l4dyyxc0gar3df832xs"))
 
+(define rust-web-atoms-0.3.0
+  (crate-source "web_atoms" "0.3.0"
+                "1nhabj2iyq7dmhpn5581qzhsgil9wcknydxp6si8ni4hi066cwkm"))
+
 (define rust-web-sys-0.3.102
   (crate-source "web-sys" "0.3.102"
                 "0786aybrnwsgdmcynhc2k5ii291a02rq9zk054j35csyvxr0lhx6"))
@@ -45134,6 +45158,23 @@ vulnerabilities in crates."
                          (string-drop (package-version crate)
                                       (string-length dotted-version))
                          #f)))
+
+             (("ammonia" (? string? ver) _ _)
+              (if (and (string=? (version-major ver) "4")
+                       (version>? "4.2.5" ver))
+                  (cons* rust-cssparser-0.38.0
+                         rust-html5ever-0.40.1
+                         rust-markup5ever-0.40.0
+                         rust-phf-0.14.0
+                         rust-phf-codegen-0.14.0
+                         rust-phf-generator-0.14.0
+                         rust-phf-shared-0.14.0
+                         rust-string-cache-0.11.0
+                         rust-string-cache-codegen-0.11.2
+                         rust-tendril-0.5.0
+                         rust-web-atoms-0.3.0
+                         rust-ammonia-4.2.5 results)
+                  (cons* crate results)))
 
              (("astral-tokio-tar" (? string? ver) _ _)
               (if (and (string=? (version-major+minor ver) "0.6")
