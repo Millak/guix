@@ -6714,7 +6714,7 @@ of Hidden Markov Models.")
 (define-public llm-proxy
   (package
     (name "llm-proxy")
-    (version "0.31.0")
+    (version "0.31.1")
     (source
      (origin
        (method git-fetch)
@@ -6723,7 +6723,7 @@ of Hidden Markov Models.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0qk54qwqq994zc2i9s0lhrv2kijfm9zyk5hxrkq7gkaj7860nfhf"))))
+        (base32 "1sih4iy1l2k7l5gfrihjk03gr0155gr7abylg221b4ld1j0jh4kj"))))
     (build-system cargo-build-system)
     (arguments
      (list

@@ -16851,6 +16851,10 @@ fn main() {
   (crate-source "http" "1.5.0"
                 "1q4wpz5hb4cf37g3jrdyffrpa6ngidmd9wrfph92fddzprl3b3ci"))
 
+(define rust-http-1.6.0
+  (crate-source "http" "1.6.0"
+                "01bwhmdilbfw6wznrrsikz44yfig4nncicx5za11fbc0hb8c4zd0"))
+
 (define rust-http-auth-0.1.10
   (crate-source "http-auth" "0.1.10"
                 "08l8z75cpda5y25cnd5fzgsahb35xn29qlgl9j12dy9f8sls83qm"))
@@ -27066,6 +27070,10 @@ fn main() {
   (crate-source "pin-project-lite" "0.2.18"
                 "0li7lxjqidvbksliq1jc7vl5izypdkcr0fsms1gncbam35bh2f69"))
 
+(define rust-pin-project-lite-0.2.19
+  (crate-source "pin-project-lite" "0.2.19"
+                "1zhg936sbx39c5mxhs1y9b2xdg3wd2bfxmzzyb9and0v0bawh87i"))
+
 (define rust-pin-utils-0.1.0
   (crate-source "pin-utils" "0.1.0"
                 "117ir7vslsl2z1a7qzhws4pd01cg2d3338c47swjyvqv2n60v1wb"))
@@ -31552,6 +31560,10 @@ fn main() {
                 '(begin
                    (delete-file-recursively "src/testdata")
                    (for-each delete-file (find-files "." "\\.bin")))))
+
+(define rust-rustls-0.23.47
+  (crate-source "rustls" "0.23.47"
+                "1378yrq40ldv0ch95xj8zcdjvnbsyipb4l2czmrxi4qdq53ygh2a"))
 
 (define rust-rustls-0.23.5
   (crate-source "rustls" "0.23.5"
@@ -76113,7 +76125,7 @@ vulnerabilities in crates."
                   rust-h2-0.4.21
                   rust-hashbrown-0.17.2
                   rust-hermit-abi-0.5.3
-                  rust-http-1.5.0
+                  rust-http-1.6.0
                   rust-http-body-1.1.0
                   rust-http-body-util-0.1.5
                   rust-httparse-1.10.1
@@ -76131,7 +76143,7 @@ vulnerabilities in crates."
                   rust-idna-1.1.0
                   rust-idna-adapter-1.2.2
                   rust-indexmap-2.14.2
-                  rust-ipnet-2.12.2
+                  rust-ipnet-2.12.3
                   rust-itertools-0.15.0
                   rust-itoa-1.0.19
                   rust-jni-0.22.4
@@ -76164,7 +76176,7 @@ vulnerabilities in crates."
                   rust-parking-lot-0.12.5
                   rust-parking-lot-core-0.9.12
                   rust-percent-encoding-2.3.2
-                  rust-pin-project-lite-0.2.18
+                  rust-pin-project-lite-0.2.19
                   rust-pkg-config-0.3.34
                   rust-portable-atomic-1.15.0
                   rust-potential-utf-0.1.6
@@ -76192,7 +76204,7 @@ vulnerabilities in crates."
                   rust-ring-0.17.14
                   rust-rustc-hash-2.1.3
                   rust-rustc-version-0.4.1
-                  rust-rustls-0.23.46
+                  rust-rustls-0.23.47
                   rust-rustls-native-certs-0.8.5
                   rust-rustls-pki-types-1.16.0
                   rust-rustls-platform-verifier-0.7.1
