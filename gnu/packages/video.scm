@@ -4249,7 +4249,7 @@ from sites like Twitch.tv and pipes them into a video player of choice.")
            fftw
            gdk-pixbuf
            gtk+
-           jack-1
+           jack-2
            ladspa
            libebur128
            libexif
