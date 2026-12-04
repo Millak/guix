@@ -43827,8 +43827,8 @@ add popup descriptions to existing keymaps
     (license license:gpl3+)))
 
 (define-public emacs-forgejo
-  (let ((commit "5340cb83468c5d261bb8d0f866c45ed4427faeb3")
-        (revision "1"))
+  (let ((commit "da3236b1a58cb06b625abf5e355e13afb7256ff4")
+        (revision "2"))
     (package
       (name "emacs-forgejo")
       (version (git-version "0.2.3" revision commit))
@@ -43841,13 +43841,23 @@ add popup descriptions to existing keymaps
          (file-name (git-file-name name version))
          (sha256
           (base32
-           "0gjjx6v9g6crd70hzf8pg0x10js0nl195iaqp8gkjps8yi5aw4r2"))))
+           "0dwra75wxayk61f8a4p9zpj7gvsnffa5gw4kr400ykl80jgqzwqq"))))
       (build-system emacs-build-system)
       (arguments
        (list #:lisp-directory "lisp"
              #:emacs emacs                ;tests requires sqlite
-             #:test-command #~(list "make" "-C" ".." "test")))
+             #:test-command #~(list "make" "-C" ".." "test")
+             #:phases
+             #~(modify-phases %standard-phases
+                 (add-after 'unpack 'disable-http-tests
+                   (lambda _
+                     (substitute* "../tests/forgejo-test-vc.el"
+                       (((string-append
+                          "\\(ert-deftest "
+                          "forgejo-test-vc-configured-http.*") all)
+                        (string-append all "(skip-unless nil)\n"))))))))
       (propagated-inputs (list emacs-keymap-popup emacs-markdown-mode))
+      (native-inputs (list python-minimal))
       (home-page "https://git.thanosapollo.org/emacs-forgejo")
       (synopsis "Emacs front-end for Forgejo instances")
       (description "This package provides an Emacs front-end for Forgejo
