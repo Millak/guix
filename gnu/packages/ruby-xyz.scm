@@ -468,19 +468,36 @@ require 'lp/version'"))))
 (define-public ruby-mister-bin
   (package
     (name "ruby-mister-bin")
-    (version "0.8.1")
+    (version "0.9.0")
     (source
      (origin
-       (method url-fetch)
-       (uri (rubygems-uri "mister_bin" version))
+       (method git-fetch) ;for tests
+       (uri (git-reference
+             (url "https://github.com/DannyBen/mister_bin")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
        (sha256
-        (base32 "1zz3vpy6xrgzln2dpxgcnrq1bpzz0syl60whqc9zf8j29mayw1fy"))))
+        (base32 "15v58xprgbrdha4y8fx1xs1bqf15f6xi8wam1kwqsv0g6hjh65d6"))))
     (build-system ruby-build-system)
     (arguments
      (list
-      ;; no tests in Gem
-      #:tests? #f))
-    (native-inputs (list ruby-rspec))
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'check 'drop-unneeded-gems
+            (lambda _
+              (substitute* "spec/spec_helper.rb"
+                (("require 'simplecov'") "")
+                (("require 'rubygems'") "")
+                (("require 'bundler'") "")
+                (("Bundler\\.require .*")
+                 "require 'rspec_approvals'; require 'mister_bin'"))
+              (setenv "RUBYLIB" (string-append (getcwd) "/lib"))
+              (setenv "NOCOV" "yes")))
+          (replace 'check
+            (lambda* (#:key tests? #:allow-other-keys)
+              (when tests?
+                (invoke "rspec")))))))
+    (native-inputs (list ruby-rspec ruby-rspec-approvals))
     (propagated-inputs (list ruby-colsole ruby-docopt-ng))
     (synopsis "Easily add a command line interface to Ruby Gems")
     (description "Develop rich, scalable and testable command line interfaces
