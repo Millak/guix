@@ -4211,6 +4211,31 @@ adding the ability to obtain the list of host key algorithms for a known
 host.")
     (license license:asl2.0)))
 
+(define-public go-github-com-smallstep-android-attestation
+  (package
+    (name "go-github-com-smallstep-android-attestation")
+    (version "0.0.0-20260729200017-218596f95e0d")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/smallstep/android-attestation")
+              (commit (go-version->git-ref version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1518nrxzcldj6c34q05mjmbpdhqc0ahr5akbkg7cnip9zh8a2ajf"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:import-path "github.com/smallstep/android-attestation"))
+    (propagated-inputs (list go-golang-org-x-crypto))
+    (home-page "https://github.com/smallstep/android-attestation")
+    (synopsis "ASN.1 encoding/decoding of Android Key attestation extension")
+    (description
+     "Package attestation implements ASN.1 encoding/decoding of Android Key
+attestation extension.")
+    (license license:asl2.0)))
+
 (define-public go-github-com-smallstep-certificates
   (package
     (name "go-github-com-smallstep-certificates")
