@@ -4223,6 +4223,7 @@ from sites like Twitch.tv and pipes them into a video player of choice.")
       #:tests? #f                       ;requires "Kwalify"
       #:configure-flags #~(list "-DSWIG_PYTHON=On"
                                 "-DMOD_DECKLINK=OFF" ; needs nonfree software
+                                "-DMOD_OPENCV=ON" ;for motion tracking
                                 "-DMOD_QT6=ON")
       #:phases
       #~(modify-phases %standard-phases
@@ -4257,6 +4258,7 @@ from sites like Twitch.tv and pipes them into a video player of choice.")
            libxml2
            lilv
            movit
+           opencv
            pulseaudio
            qt5compat
            qtbase
