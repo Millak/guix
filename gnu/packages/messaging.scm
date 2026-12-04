@@ -1910,6 +1910,15 @@ connected.")))
     (synopsis "Password policy enforcement")
     (description "This package provides a password policy enforcement")))
 
+(define-public prosody-privilege
+  (package
+    (inherit (prosody-module "mod_privilege"))
+    (synopsis "XEP-0356: Privileged Entity")
+    (description "This module allows an entity/component to have privileged
+access to the server (set/get roster, send message on behalf of server, send
+IQ stanza on behalf of user, access presence information).  It can be used to
+build services independently of server (e.g.: PEP service).")))
+
 (define-public prosody-register-apps
   (package
     (inherit (prosody-module "mod_register_apps"))
