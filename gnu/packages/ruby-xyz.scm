@@ -596,16 +596,31 @@ TTY Toolkit project which provides a range of terminal application capabilities.
     (version "1.1.0")
     (source
      (origin
-       (method url-fetch)
-       (uri (rubygems-uri "requires" version))
+       (method git-fetch) ;for tests
+       (uri (git-reference
+             (url "https://github.com/DannyBen/requires")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
        (sha256
-        (base32 "0dlibxp6jfdl4favj2pgsm2pw84hhr2cdiizfs51ldkpddm50njp"))))
+        (base32 "1dszxhznh1kbm9f67mh8z95i4706iyq5nw4lipv8cp2ilrb471yc"))))
     (build-system ruby-build-system)
     (arguments
      (list
-      ;; no tests
-      #:tests? #f))
-    (native-inputs (list ruby-rspec))
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'check 'drop-unneeded-gems
+            (lambda _
+              (setenv "NOCOV" "yes")
+              (substitute* "spec/spec_helper.rb"
+                (("require 'rubygems'") "")
+                (("require 'bundler'") "")
+                (("Bundler\\.require .*")
+                 "require 'rspec_approvals'"))))
+          (replace 'check
+            (lambda* (#:key tests? #:allow-other-keys)
+              (when tests?
+                (invoke "rspec")))))))
+    (native-inputs (list ruby-rspec ruby-rspec-approvals))
     (synopsis "Adds Ruby functions that allow requiring a directory")
     (description "A tiny convenience function (@code{requires}) to require
 or autoload all Ruby files in a directory.")
