@@ -8117,8 +8117,8 @@ is an attempt to combine both into something useful.")
       (license license:asl2.0))))
 
 (define-public guile-knots
-  (let ((commit "a5342b7ada1baf1791e7cfdc6948f96e529fa9fb")
-        (revision "41"))
+  (let ((commit "786e82cfa6d81034cde09da35408cfbedede8f28")
+        (revision "42"))
     (package
     (name "guile-knots")
     (version (git-version "0.1" revision commit))
@@ -8129,7 +8129,7 @@ is an attempt to combine both into something useful.")
                     (commit commit)))
               (sha256
                (base32
-                "0f6ggw90s5kp4ms27vp6bmn288029xd3a4v5780igy71hdx8lblk"))
+                "00llg4qbhr84ybdjsydpdfni5zkyz5k0pw14v0cr9xqrk72ksnwl"))
               (file-name (git-file-name name version))))
     (build-system gnu-build-system)
     (arguments
