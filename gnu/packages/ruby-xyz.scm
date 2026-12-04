@@ -426,25 +426,44 @@ a menu system for providing multiple options to the user.")
     (license (list license:gpl2 license:ruby))))
 
 (define-public ruby-lp
-  (package
-    (name "ruby-lp")
-    (version "0.2.1")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (rubygems-uri "lp" version))
-       (sha256
-        (base32 "0ns1aza32n929w7smg1dsn4g6qlfi7k1jrvssyn35cicmwn0gyyr"))))
-    (build-system ruby-build-system)
-    (arguments
-     (list
-      ;; no tests in Gem
-      #:tests? #f))
-    (native-inputs (list ruby-rspec))
-    (synopsis "Lovely print")
-    (description "Colorful YAML dump for debug purposes.")
-    (home-page "https://github.com/dannyben/lp")
-    (license license:expat)))
+  ;; 0.2.1 uses rspec_fixtures gem, which has been renamed to rspec_approvals.
+  (let ((revision "0")
+        (commit "8218c890a346aef002b8a8760e68eb8efcc3e00c"))
+    (package
+      (name "ruby-lp")
+      (version (git-version "0.2.1" revision commit))
+      (source
+       (origin
+         (method git-fetch) ;for tests
+         (uri (git-reference
+               (url "https://github.com/DannyBen/lp")
+               (commit commit)))
+         (file-name (git-file-name name version))
+         (sha256
+          (base32 "15dknh6xdhfiifb78kc61b65ayfjrqjl8aj8sy99ivh00xgjd5sm"))))
+      (build-system ruby-build-system)
+      (arguments
+       (list
+        #:phases
+        #~(modify-phases %standard-phases
+            (add-before 'check 'avoid-bundler-setup
+              (lambda _
+                (delete-file "spec/spec_helper.rb")
+                (substitute* "spec/lp/lp_spec.rb"
+                  (("require 'spec_helper'")
+                   "require 'rspec_approvals'
+$LOAD_PATH << 'lib'
+require 'lp'
+require 'lp/version'"))))
+            (replace 'check
+              (lambda* (#:key tests? #:allow-other-keys)
+                (when tests?
+                  (invoke "rspec")))))))
+      (native-inputs (list ruby-rspec ruby-rspec-approvals))
+      (synopsis "Lovely print")
+      (description "Colorful YAML dump for debug purposes.")
+      (home-page "https://github.com/dannyben/lp")
+      (license license:expat))))
 
 (define-public ruby-mister-bin
   (package
