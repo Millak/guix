@@ -6106,8 +6106,8 @@ Cloud.")
     (license license:expat)))
 
 (define-public guix-data-service
-  (let ((commit "b656cdba98b39c9ace504c055914d1262ea1b48c")
-        (revision "80"))
+  (let ((commit "5f22adf55bea96f829927086d20740bfb17c51d0")
+        (revision "81"))
     (package
       (name "guix-data-service")
       (version (string-append "0.0.1-" revision "." (string-take commit 7)))
@@ -6119,7 +6119,7 @@ Cloud.")
                 (file-name (git-file-name name version))
                 (sha256
                  (base32
-                  "162vabsfkl173d3lcyrwfydxxv5c82jy3zfnbrl9g7px3pklsjrj"))))
+                  "053ryc6smkafiihfpn2nb8p8fraxf02cvsjgpiyfwxxy4l3shwv1"))))
       (build-system gnu-build-system)
       (arguments
        (list
