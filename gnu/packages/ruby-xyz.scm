@@ -353,16 +353,34 @@ files. Pure Ruby implementation and minimalistic Ruby API.")
     (version "0.1.1")
     (source
      (origin
-       (method url-fetch)
-       (uri (rubygems-uri "gtx" version))
+       (method git-fetch) ;for tests
+       (uri (git-reference
+             (url "https://github.com/bashly-framework/gtx")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
        (sha256
-        (base32 "1w0hbr9i6jpn9spbb13ipg2fajkwa51y56jw21ziwsddmv997274"))))
+        (base32 "0v4fl3q75fccdl8lpmn6ba82w87iwsyly5c3br6mp4a6n3r4y5n7"))))
     (build-system ruby-build-system)
     (arguments
      (list
-      ;; no tests in Gem
-      #:tests? #f))
-    (native-inputs (list ruby-rspec))
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'check 'remove-unneeded-gems
+            (lambda _
+              (substitute* "spec/spec_helper.rb"
+                (("require 'simplecov'") "")
+                (("require 'bundler'") "")
+                (("Bundler\\.require .*")
+                 "require 'rspec_approvals'
+$LOAD_PATH << 'lib'
+require 'gtx'
+"))
+              (setenv "NOCOV" "yes")))
+          (replace 'check
+            (lambda* (#:key tests? #:allow-other-keys)
+              (when tests?
+                (invoke "rspec")))))))
+    (native-inputs (list ruby-rspec ruby-rspec-approvals))
     (propagated-inputs (list ruby-erb))
     (synopsis "Minimal template engine that transpiles to ERB")
     (description "@code{GTX} creates templates are code-first, while also
