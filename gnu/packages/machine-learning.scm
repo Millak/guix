@@ -961,6 +961,8 @@ NumPy @code{dtype} extensions used in machine learning libraries, including:
 (define-public llama-cpp
   (package
     (name "llama-cpp")
+    (properties '((tunable? . #true)    ;use AVX512, FMA, etc. when available
+                  (ui-build . "12977")))
     (version "1.1.1")
     (source
      (origin
@@ -985,17 +987,36 @@ NumPy @code{dtype} extensions used in machine learning libraries, including:
       #:tests? #f
       #:configure-flags
       #~(list "-DBUILD_SHARED_LIBS=ON"
-              "-DLLAMA_USE_SYSTEM_GGML=ON")
+              "-DLLAMA_USE_SYSTEM_GGML=ON"
+              "-DLLAMA_USE_PREBUILT_UI=OFF")
       #:phases
       #~(modify-phases %standard-phases
+          (add-after 'unpack 'get-ui
+            (lambda _
+              (with-directory-excursion "ui/apps/chat"
+                (copy-file #$(this-package-input "ui.tar.gz") "ui.tar.gz")
+                (invoke "tar" "xvf" "ui.tar.gz")
+                (rename-file
+                 #$(string-append
+                    "llama-b" (assoc-ref properties 'ui-build)) "dist"))))
           (add-after 'install 'remove-tests
             (lambda _
               (for-each delete-file
                         (find-files (string-append #$output "/bin")
                                     "^test-")))))))
     (inputs
-     (list ggml openssl))
-    (properties '((tunable? . #true))) ;use AVX512, FMA, etc. when available
+     (list ggml openssl
+           (origin
+             (method url-fetch)
+             (uri
+              (format #f "~a/releases/download/b~a/llama-b~a-ui.tar.gz"
+                      "https://github.com/ggml-org/llama.cpp"
+                      (assoc-ref properties 'ui-build)
+                      (assoc-ref properties 'ui-build)))
+             (file-name "ui.tar.gz")
+             (sha256
+              (base32
+               "1ybbjpsql26z6d5jbfr06qbd3ipimhw9mb6q6zp3r4z208wf422q")))))
     (home-page "https://github.com/ggml-org/llama.cpp")
     (synopsis "Port of Facebook's LLaMA model in C/C++")
     (description "This package provides a port to Facebook's LLaMA collection
