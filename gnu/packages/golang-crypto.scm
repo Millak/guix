@@ -3207,7 +3207,7 @@ increase approaching hashing speeds of 1GB/sec on a single core.")
     (description
      "This package calculates CRC64 checksums using carryless-multiplication
 accelerated with SIMD instructions for both ARM and x86.  The code is based on
-the @code{https://github.com/awesomized/crc64fast-nvme.git, crc64fast-nvme}
+the @url{https://github.com/awesomized/crc64fast-nvme.git, crc64fast-nvme}
 package in Rust.")
     (license license:asl2.0)))
 

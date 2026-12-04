@@ -5106,7 +5106,7 @@ quantiles over an unbounded data stream within low memory and CPU bounds.")
     (home-page "https://github.com/BobuSumisu/aho-corasick")
     (synopsis "Aho-Corasick string-searching algorithm in Go")
     (description "Implementation of the
-@code{https://en.wikipedia.org/wiki/Aho-Corasick_algorithm, Aho-Corasick}
+@url{https://en.wikipedia.org/wiki/Aho-Corasick_algorithm, Aho-Corasick}
 string-search algorithm in Go.")
     (license license:expat)))
 
@@ -6130,7 +6130,7 @@ the manner of git and similar tools.")
     (synopsis "WebP decoder and encoder for Golang")
     (description
      "Package webp implements a decoder and encoder for
-@code{https://en.wikipedia.org/wiki/WebP, WebP} images.")
+@url{https://en.wikipedia.org/wiki/WebP, WebP} images.")
     (license license:bsd-3)))
 
 (define-public go-github-com-chainguard-dev-clog
@@ -26460,7 +26460,7 @@ included in this package.")
     (synopsis "Golang bindings for @code{libostree}")
     (description
      "This package provides bindings for
-@code{https://github.com/ostreedev/ostree, OSTree}.")
+@url{https://github.com/ostreedev/ostree, OSTree}.")
     (license license:isc)))
 
 (define-public go-github-com-otiai10-copy
@@ -36199,7 +36199,7 @@ written in Go, as well as some other related libraries like whatsmeow.")
     (synopsis "WebP decoder and encoder for Golang")
     (description
      "Package webp implements a decoder and encoder for
-@code{https://en.wikipedia.org/wiki/WebP, WebP} images.  It's a maintained
+@url{https://en.wikipedia.org/wiki/WebP, WebP} images.  It's a maintained
 fork of @code{github.com/chai2010/webp}.")
     (license license:bsd-3)))
 

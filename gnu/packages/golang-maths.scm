@@ -146,7 +146,7 @@ functions for arbitrary-precision floating-point numbers.")
 for astronomy programs using the AT-HYG (Augmented Tycho-HYG) catalog.  The
 base file (brahe.go) defines the most widely used types in these utility
 functions. @code{brahe} uses the
-@code{https://pkg.go.dev/gonum.org/v1/gonum/floats, Gonum floating point
+@url{https://pkg.go.dev/gonum.org/v1/gonum/floats, Gonum floating point
 library} for vector math.")
     (license license:expat)))
 

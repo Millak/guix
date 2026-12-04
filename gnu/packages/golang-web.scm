@@ -1431,7 +1431,7 @@ backwards-compatibility is mostly given.")
     (synopsis "Netlify's _redirects file format parser")
     (description
      "This package provides a Go redirect format parser to match Netlify's
-@code{https://www.netlify.com/docs/redirects/, format} plus a compatible
+@url{https://www.netlify.com/docs/redirects/, format} plus a compatible
 unparser.")
     (license license:bsd-0)))
 
@@ -9832,7 +9832,7 @@ protocol as specified in @url{https://rfc-editor.org/rfc/rfc6455.html, RFC
     (home-page "https://github.com/gofiber/fiber")
     (synopsis "Express inspired web framework written in Golang")
     (description
-     "Package fiber is an @code{https://github.com/expressjs/express, Express}
+     "Package fiber is an @url{https://github.com/expressjs/express, Express}
 inspired web framework built on top of Fasthttp, the fastest HTTP engine for
 Go.  Designed to ease things up for fast development with zero memory
 allocation and performance in mind.")
@@ -18913,7 +18913,7 @@ specification document.
 Features:
 @itemize
 @item implementation of @url{https://w3c.github.io/webrtc-pc/,webrtc-pc} and
-@code{https://www.w3.org/TR/webrtc-stats/,webrtc-stats}
+@url{https://www.w3.org/TR/webrtc-stats/,webrtc-stats}
 @item DataChannels
 @item Send/Receive audio and video
 @item Renegotiation
@@ -22680,7 +22680,7 @@ AWS SDK.")
     (synopsis "Netlify's _redirects file format parser")
     (description
      "This package provides a Go redirect format parser to match Netlify's
-@code{https://www.netlify.com/docs/redirects/, format}.")
+@url{https://www.netlify.com/docs/redirects/, format}.")
     (license license:expat)))
 
 (define-public go-github-com-tmc-grpc-websocket-proxy
@@ -26330,7 +26330,7 @@ OpenTelemetry API.")))
     (description
      "This package provides Go code follows the stability guarantees as
 defined in
-@code{https://github.com/open-telemetry/opentelemetry-proto?tab=readme-ov-file#maturity-level,
+@url{https://github.com/open-telemetry/opentelemetry-proto?tab=readme-ov-file#maturity-level,
 maturity level}.")
     (license license:asl2.0)))
 
