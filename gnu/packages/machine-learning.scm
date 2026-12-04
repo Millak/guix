@@ -1052,21 +1052,42 @@ generation, etc.")
     (license license:expat)))
 
 (define-public llama-cpp-for-whisper
-  (package
-    (inherit llama-cpp)
-    (name "llama-cpp-for-whisper")
-    (version "0.6.0")                  ;sync whisper.cpp
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-              (url "https://github.com/ggml-org/llama.cpp")
-              (commit (string-append "v" version))))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32 "0pk435vmhls3nshfnhhyrig6swa43z7f8qdc1fakcma8i4j7macp"))))
-    (inputs
-     (list ggml-for-whisper openssl))))
+  (let ((ui-build "11429"))
+    (package
+      (inherit llama-cpp)
+      (name "llama-cpp-for-whisper")
+      (version "0.6.0")                  ;sync whisper.cpp
+      (source
+       (origin
+         (method git-fetch)
+         (uri (git-reference
+                (url "https://github.com/ggml-org/llama.cpp")
+                (commit (string-append "v" version))))
+         (file-name (git-file-name name version))
+         (sha256
+          (base32 "0pk435vmhls3nshfnhhyrig6swa43z7f8qdc1fakcma8i4j7macp"))))
+      (arguments
+       (substitute-keyword-arguments arguments
+         ((#:phases phases)
+          #~(modify-phases #$phases
+              (replace 'get-ui
+                (lambda _
+                  (with-directory-excursion "tools/ui"
+                    (copy-file #$(this-package-input "ui.tar.gz") "ui.tar.gz")
+                    (invoke "tar" "xvf" "ui.tar.gz")
+                    (rename-file #$(string-append "llama-b" ui-build) "dist"))))))))
+      (inputs
+       (list ggml-for-whisper openssl
+             (origin
+               (method url-fetch)
+               (uri
+                (format #f "~a/releases/download/b~a/llama-b~a-ui.tar.gz"
+                        "https://github.com/ggml-org/llama.cpp"
+                        ui-build ui-build))
+               (file-name "ui.tar.gz")
+               (sha256
+                (base32
+                 "0qz1gc50ryz8gyddl368insi97jklc7hgwwj5d7kg1525l7mn36y"))))))))
 
 (define-public whisper-cpp
   (package
