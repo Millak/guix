@@ -237,13 +237,12 @@ invalid.")
                        "../fragments")
               (setenv "AVOGADRO_DATA_ROOT"
                       (search-input-directory %build-inputs "avogadrodata"))))
-          (add-before 'check 'chdir-to-tests
-            (lambda _
-              (chdir "tests")
-              (setenv "XDG_CACHE_HOME" "/tmp")))
-          (add-after 'check 'chdir-out-of-tests
-            (lambda _
-              (chdir "..")))
+          (replace 'check
+            (lambda* (#:key tests? #:allow-other-keys #:rest args)
+              (when tests?
+                (setenv "XDG_CACHE_HOME" "/tmp")
+                (with-directory-excursion "tests"
+                  (apply (assoc-ref %standard-phases 'check) args)))))
           (add-before 'install 'patch-python-install-path
             (lambda _
               (substitute* "python/cmake_install.cmake"
