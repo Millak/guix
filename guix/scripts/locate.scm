@@ -163,6 +163,13 @@ add column output text;
                ;; fallback to bootstrap the schema.
                (initialize)))))))
 
+;; XXX Remove when Guix uses guile-sqlite3 >= 0.2.0 as it provides
+;; sqlite-step-and-reset
+(define (sqlite-step-and-reset statement)
+  (let ((val (sqlite-step statement)))
+    (sqlite-reset statement)
+    val))
+
 (define (last-insert-row-id db)        ;XXX: copied from (guix store database)
   ;; XXX: (sqlite3) currently lacks bindings for 'sqlite3_last_insert_rowid'.
   ;; Work around that.
@@ -184,18 +191,19 @@ VALUES (:version, CURRENT_TIMESTAMP, :store);"
   (sqlite-bind-arguments stmt-insert-version
                          #:version version
                          #:store (%store-prefix))
-  (sqlite-fold (const #t) #t stmt-insert-version)
+  (sqlite-step-and-reset stmt-insert-version)
   (sqlite-exec db "commit;"))
 
 (define (read-version db)
   "Read the current application version from the DB."
 
-  (define stmt-select-version (sqlite-prepare db "\
+  ;; TODO Consider using the PRAGMA schema.user_version; for this
+  (let ((stmt-select-version
+         (sqlite-prepare db "\
 SELECT version FROM SchemaVersion ORDER BY version DESC LIMIT 1;"
-                                              #:cache? #f))
-  (match (sqlite-fold cons '() stmt-select-version)
-    ((#(version))
-     version)))
+                         #:cache? #t)))
+    (match (sqlite-step-and-reset stmt-select-version)
+      (#(version) version))))
 
 (define user-database-file
   ;; Default user database file name.
@@ -248,8 +256,10 @@ AGE-UPDATE-THRESHOLD seconds."
       (sqlite-prepare
        db (string-append "SELECT COUNT(*) FROM " table ";")))
 
-    (match (sqlite-fold cons '() stmt)
-      ((#(number)) number)))
+    (match (sqlite-step stmt)
+      (#(number)
+       (sqlite-finalize stmt)
+       number)))
 
   (call-with-database file
     (lambda (db)
@@ -302,18 +312,17 @@ VALUES (:name, :basename, :directory);"
   (sqlite-exec db "begin immediate;")
   ;; 1 record per output
   (for-each (lambda (output)
-              (sqlite-reset stmt-insert-package)
               (sqlite-bind-arguments stmt-insert-package
                                      #:name package
                                      #:version version
                                      #:output output)
-              (sqlite-fold (const #t) #t stmt-insert-package))
+              (sqlite-step-and-reset stmt-insert-package))
             outputs)
   (sqlite-bind-arguments stmt-select-package
                          #:name package
                          #:version version)
-  (match (sqlite-fold cons '() stmt-select-package)
-    ((#(package-id))
+  (match (sqlite-step-and-reset stmt-select-package)
+    (#(package-id)
      (for-each (lambda (directory)
                  (define (strip file)
                    (string-drop file (+ (string-length directory) 1)))
@@ -323,30 +332,27 @@ VALUES (:name, :basename, :directory);"
                  ;; the database slimmer at the expense of not recording
                  ;; variants of the same package; it also makes indexing
                  ;; faster.
-                 (sqlite-reset stmt-select-directory)
                  (sqlite-bind-arguments stmt-select-directory
                                         #:package package-id)
-                 (when (null? (sqlite-fold cons '() stmt-select-directory))
+                 (unless (sqlite-step-and-reset stmt-select-directory)
                    ;; DIRECTORY is missing so insert it and traverse it.
-                   (sqlite-reset stmt-insert-directory)
                    (sqlite-bind-arguments stmt-insert-directory
                                           #:name (store-path-base directory)
                                           #:package package-id)
-                   (sqlite-fold (const #t) #t stmt-insert-directory)
+                   (sqlite-step-and-reset stmt-insert-directory)
 
                    (let ((directory-id (last-insert-row-id db)))
                      (for-each (lambda (file)
                                  ;; If DIRECTORY is a symlink, (find-files
                                  ;; DIRECTORY) returns the DIRECTORY singleton.
                                  (unless (string=? file directory)
-                                   (sqlite-reset stmt-insert-file)
                                    (sqlite-bind-arguments stmt-insert-file
                                                           #:name (strip file)
                                                           #:basename
                                                           (basename file)
                                                           #:directory
                                                           directory-id)
-                                   (sqlite-fold (const #t) #t stmt-insert-file)))
+                                   (sqlite-step-and-reset stmt-insert-file)))
                                (find-files directory)))))
                directories)))
   (sqlite-exec db "commit;"))
@@ -363,9 +369,14 @@ SELECT output FROM Packages WHERE name = :name AND version = :version"
     (sqlite-bind-arguments stmt-select-package-output
                            #:name (package-name package)
                            #:version (package-version package))
-    (match (sqlite-fold cons '() stmt-select-package-output)
-      ((#(outputs ...)) outputs)
-      (() '())))
+    (let ((outputs
+           (sqlite-fold
+            (match-lambda
+              (#(output) output))
+            '()
+            stmt-select-package-output)))
+      (sqlite-reset stmt-select-package-output)
+      outputs))
 
   (with-monad %store-monad
     ;; Since calling 'package->derivation' is expensive, do not call it if the
@@ -497,23 +508,31 @@ FROM Packages p
 INNER JOIN Files f, Directories d
 ON " match-stmt "
   AND d.id = f.directory
-  AND p.id = d.package;")))
+  AND p.id = d.package;")
+                    #:cache? #t))
 
   (define prefix
-    (match (sqlite-fold (lambda (value _) value)
-                        #f
-                        (sqlite-prepare db "SELECT store FROM SchemaVersion;"))
-      (#(prefix) prefix)))
+    (let ((stmt
+           (sqlite-prepare
+            db
+            "SELECT store FROM SchemaVersion;"
+            #:cache? #t)))
+      (match (sqlite-step-and-reset stmt)
+        (#(prefix) prefix))))
 
   (sqlite-bind-arguments lookup-stmt #:file file)
-  (sqlite-fold (lambda (result lst)
-                 (match result
-                   (#(package version output directory file)
-                    (cons (package-match package version output
-                                         (string-append prefix "/"
-                                                        directory "/" file))
-                          lst))))
-               '() lookup-stmt))
+
+  (let ((result
+         (sqlite-fold (lambda (result lst)
+                        (match result
+                          (#(package version output directory file)
+                           (cons (package-match package version output
+                                                (string-append prefix "/"
+                                                               directory "/" file))
+                                 lst))))
+                      '() lookup-stmt)))
+    (sqlite-reset lookup-stmt)
+    result))
 
 (define (print-matching-results matches)
   "Print the MATCHES matching results."
