@@ -623,7 +623,7 @@ one.")
 (define-public miniflux
   (package
     (name "miniflux")
-    (version "2.3.5")
+    (version "2.3.6")
     (source
      (origin
        (method git-fetch)
@@ -632,7 +632,7 @@ one.")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0lwry07z07zl44bsf039zlbrqy00mw97y5b5lcx4rfx4g5gbj9ma"))))
+        (base32 "1vacqi7mbxqk1bbacl3wycf10h97m34gy9miim0n4kcc380vdp3c"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -659,6 +659,11 @@ one.")
               (substitute* "src/miniflux.app/v2/internal/urllib/url_test.go"
                 (("\\{\"example.org\", \"example.org\", false\\},")
                  "// {\"example.org\", \"example.org\", false},"))))
+          ;; Tests also starts webserver, so we also need to set GODEBUG
+          ;; for disabling the legacy ServeMux behaviour.
+          (add-before 'check 'set-godebug
+            (lambda _
+              (setenv "GODEBUG" "httpmuxgo121=0")))
           (add-after 'install 'install-manpage
             (lambda* (#:key import-path #:allow-other-keys)
               (let ((man1 (string-append #$output "/share/man/man1/"))
