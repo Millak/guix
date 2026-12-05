@@ -257,9 +257,9 @@ in the case of Firefox, it is browser/locales/all-locales."
     "zh-TW"))
 
 ;;; Please keep these versions in sync with icedove.
-(define %icecat-base-version "153.8.0")
+(define %icecat-base-version "153.9.0")
 (define %icecat-version (string-append %icecat-base-version "-gnu1"))
-(define %icecat-build-id "20261124000000") ;must be of the form YYYYMMDDhhmmss
+(define %icecat-build-id "20261208000000") ;must be of the form YYYYMMDDhhmmss
 
 ;; 'icecat-source' is a "computed" origin that generates an IceCat tarball
 ;; from the corresponding upstream Firefox ESR tarball, using the 'makeicecat'
@@ -279,9 +279,9 @@ in the case of Firefox, it is browser/locales/all-locales."
                   "firefox-" upstream-firefox-version ".source.tar.xz"))
             (sha256
              (base32
-              "11gcsi9i3i78bl351nigmhrivc0q2396fcpcwig84c5fph5mwkc2"))))
+              "0mpx0ixkkig0avfl5vp37pnglp9jfc99x81h0vvimvn1lgk6xz6x"))))
 
-         (gnuzilla-commit "65f2436c426d829bf72c5f2fe51a13c7cff5c219")
+         (gnuzilla-commit "1498da0b69b52de94de3ae4e13570bde357edf73")
          (gnuzilla-source
           (origin
             (method git-fetch)
@@ -292,7 +292,7 @@ in the case of Firefox, it is browser/locales/all-locales."
                                       (string-take gnuzilla-commit 8)))
             (sha256
              (base32
-              "0gkbp18ndmlsmq57gkrz5zn3xnxrgfvah0wl2fs8y2hpipblf2wn"))))
+              "0g887k9nvn6zdw4i82ng4bdvqx02bvsnynyaxm1pmi8lpzmcm9ng"))))
 
          ;; 'search-patch' returns either a valid file name or #f, so wrap it
          ;; in 'assume-valid-file-name' to avoid 'local-file' warnings.
