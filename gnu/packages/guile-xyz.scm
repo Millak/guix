@@ -8291,8 +8291,8 @@ of data.")
     (license license:gpl3+)))
 
 (define-public lokke
-  (let ((commit "10dfebe0d7e601760802114abb274a3dc889305a")
-        (revision "2"))
+  (let ((commit "396a7c39c42512ea5562b0b52bc40f720713944f")
+        (revision "3"))
     (package
       (name "lokke")
       (version (git-version "0.0.0" revision commit))
@@ -8303,7 +8303,7 @@ of data.")
                 (file-name (git-file-name name version))
                 (sha256
                  (base32
-                  "0vd90ir7ypqhzh5swqmixvnm9napk87hp53ipxla6jiqdrlzbd5q"))))
+                  "1fx9ivdcg8dqk5jhnxpci1ahdv3ywsimgih0s74inqlkbn5rcqj9"))))
       (build-system gnu-build-system)
       (arguments
        '(#:phases
