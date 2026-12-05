@@ -3949,6 +3949,37 @@ std::function:
     (home-page "https://naios.github.io/function2/")
     (license license:boost1.0)))
 
+(define-public cpp-mmaplib
+  ;; No tags.
+  (let ((commit "8cc85510a86294288115f0412d3e2862aa4e857c")
+        (revision "0"))
+    (package
+      (name "cpp-mmaplib")
+      (version (git-version "0.0.0" revision commit))
+      (source (origin
+                (method git-fetch)
+                (uri (git-reference
+                       (url "https://github.com/yhirose/cpp-mmaplib")
+                       (commit commit)))
+                (file-name (git-file-name name version))
+                (sha256
+                 (base32
+                  "0qh4j02kqijy57z1s6sw8v9fzbswqn0bzfsgcr2lsl84a29irpkx"))))
+      (arguments
+       (list
+        #:phases #~(modify-phases %standard-phases
+                     (replace 'install
+                       (lambda _
+                         (install-file "mmaplib.h"
+                                       (string-append #$output
+                                                      "/include/")))))))
+      (build-system copy-build-system)
+      (home-page "https://github.com/yhirose/cpp-mmaplib")
+      (synopsis "Single file header-only memory mapped file library")
+      (description "@code{cpp-mmaplib} is a single file C++11 header-only
+memory mapped file library.")
+      (license license:expat))))
+
 (define-public cpp-mustache
   (package
     (name "cpp-mustache")
