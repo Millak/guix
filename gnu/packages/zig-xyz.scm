@@ -72,7 +72,7 @@ performance of multiple commands with a colorful terminal user interface.")
 (define-public river
   (package
     (name "river")
-    (version "0.5.0")
+    (version "0.5.1")
     (source
      (origin
        (method git-fetch)
@@ -81,7 +81,7 @@ performance of multiple commands with a colorful terminal user interface.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0xkcs76s81kqwvhh51zrp1y0846w3lpbnmc7az4f6kyc8dbkwzb2"))
+        (base32 "0f9xxk7bn8iq8zn14bf9sasd8imnm9yhb84arvm29i8nk5jiqynj"))
        (snippet
         (rename-zig-dependencies
          '(("wlroots" . "zig-wlroots")
