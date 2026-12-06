@@ -5221,20 +5221,23 @@ files or Python scripts that define a list of migration steps.")
 (define-public python-mysqlclient
   (package
     (name "python-mysqlclient")
-    (version "2.2.7")
+    (version "2.3.2")
     (source
      (origin
-       (method url-fetch)
-       (uri (pypi-uri "mysqlclient" version))
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/PyMySQL/mysqlclient")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
        (sha256
-        (base32 "0i9q2vj6rb4w2iggk0mcp9jla2rm91sx7jcrgv7grm8njjsj5bi4"))))
+        (base32 "0752xgw3fxsq2k05f7359zslflgsbvvxhmx76kramfmbf8jkdr6p"))))
     (build-system pyproject-build-system)
     (arguments
      (list #:test-flags
            #~'("tests/test__mysql.py"   ;tests not needing a live db
                "tests/test_MySQLdb_times.py")))
     (native-inputs
-     (list pkg-config python-pytest python-setuptools python-wheel))
+     (list pkg-config python-pytest python-setuptools))
     (inputs (list mariadb-connector-c))
     (home-page "https://github.com/PyMySQL/mysqlclient")
     (synopsis "MySQLdb is an interface to the popular MySQL database server for Python")
