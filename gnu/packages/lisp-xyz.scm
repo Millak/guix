@@ -13139,8 +13139,8 @@ score.  When evaluated, the musical score is rendered to an image.")
   (sbcl-package->ecl-package sbcl-cmn))
 
 (define-public sbcl-coalton
-  (let ((commit "0b5c10fa14058a9460ee38e69634afa5c5bd10db")
-        (revision "7"))
+  (let ((commit "285da224e01b957c527c5832156705134724be60")
+        (revision "8"))
     (package
       (name "sbcl-coalton")
       (version (git-version "0.0.1" revision commit))
@@ -13152,7 +13152,7 @@ score.  When evaluated, the musical score is rendered to an image.")
                (commit commit)))
          (file-name (git-file-name "cl-coalton" version))
          (sha256
-          (base32 "1zasyxz74n32iildpccg11b6xzn9py212v82185vihwv7kg2cl76"))))
+          (base32 "1as940m33ympb7gad09spl5jirk4nxjna17b7phd8lc2vikir01x"))))
       (build-system asdf-build-system/sbcl)
       (arguments
        '(#:phases
