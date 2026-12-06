@@ -39751,11 +39751,10 @@ metadata and/or configuration.")))
   (package/inherit go-github-com-olekukonko-tablewriter
     (name "go-csv2table")
     (arguments
-     (substitute-keyword-arguments
-         (package-arguments go-github-com-olekukonko-tablewriter)
-       ((#:tests? _ #t) #f)
+     (substitute-keyword-arguments arguments
+       ((#:import-path _) "github.com/olekukonko/tablewriter/...")
        ((#:install-source? _ #t) #f)
-       ((#:import-path _) "github.com/olekukonko/tablewriter/cmd/csv2table")
+       ((#:tests? _ #t) #f)
        ((#:unpack-path _ "") "github.com/olekukonko/tablewriter")))
     (native-inputs
      (append (package-native-inputs go-github-com-olekukonko-tablewriter)
