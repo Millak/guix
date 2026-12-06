@@ -16205,6 +16205,37 @@ It converts raw time durations into a more readable format, such as
            go-golang-org-x-sync
            go-golang-org-x-sys))))
 
+(define-public go-github-com-hashicorp-cli
+  (package
+    (name "go-github-com-hashicorp-cli")
+    (version "1.1.7")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/hashicorp/cli")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0zbxmbdc6pj8c7ni8l78qxnrkbbqz2wc4rf7qw78c1fc6kfcs4ff"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:import-path "github.com/hashicorp/cli"))
+    (propagated-inputs
+     (list go-github-com-armon-go-radix
+           go-github-com-bgentry-speakeasy
+           go-github-com-fatih-color
+           go-github-com-masterminds-sprig-v3
+           go-github-com-mattn-go-isatty
+           go-github-com-posener-complete))
+    (home-page "https://github.com/hashicorp/cli")
+    (synopsis "Go library for implementing command-line interfaces")
+    (description
+     "This package provides a Go library @code{cli} implementing command-line
+interfaces.")
+    (license license:mpl2.0)))
+
 (define-public go-github-com-hashicorp-errwrap
   (package
     (name "go-github-com-hashicorp-errwrap")
