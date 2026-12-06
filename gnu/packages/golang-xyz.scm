@@ -39778,12 +39778,11 @@ metadata and/or configuration.")))
   (package/inherit go-github-com-adhocore-gronx
     (name "go-gronx-tasker")
     (arguments
-     (substitute-keyword-arguments
-         (package-arguments go-github-com-adhocore-gronx)
-       ((#:tests? _ #t) #f)
+     (substitute-keyword-arguments arguments
+       ((#:import-path _) "github.com/adhocore/gronx/...")
        ((#:install-source? _ #t) #f)
        ((#:skip-build? _ #t) #f)
-       ((#:import-path _) "github.com/adhocore/gronx/cmd/tasker")
+       ((#:tests? _ #t) #f)
        ((#:unpack-path _ "") "github.com/adhocore/gronx")))
     (native-inputs
      (package-propagated-inputs go-github-com-adhocore-gronx))
