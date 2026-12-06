@@ -1559,7 +1559,7 @@ Guile.")
   (package
     (inherit lilypond)
     (name "lilypond-next")
-    (version "2.27.1")
+    (version "2.27.5")
     (source
      (origin
        (method url-fetch)
@@ -1567,7 +1567,7 @@ Guile.")
                            "v" (version-major+minor version) "/"
                            "lilypond-" version ".tar.gz"))
        (sha256
-        (base32 "14ykhp9bzw9hhzcy215dj3ylfil3hxnyy2wqy0xdniz23r2sr0db"))))))
+        (base32 "0mfinzaiz65qlbydm4pdgafkmlkkvnwaldxqadb728yv32fql1rx"))))))
 
 (define-public emacs-lilypond-mode
   (package
