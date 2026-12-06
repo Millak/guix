@@ -405,58 +405,59 @@ stored."
                                 #t
                                 #'(define binding stub))))))
 
-                     (define-stub-if-needed (@ (shepherd support) latent)
-                       identity)
+                     (let ()
+                       (define-stub-if-needed (@ (shepherd support) latent)
+                         identity)
 
-                     (define-stub-if-needed (@ (shepherd service)
-                                               service-setting-value)
-                       (let ((values
-                              (list #$@(map (lambda (setting)
-                                              #~(cons
-                                                 '#$(shepherd-setting-name
-                                                     setting)
-                                                 #$(shepherd-setting-default-value
-                                                    setting)))
-                                            (shepherd-service-settings
-                                             service)))))
-                         (lambda (name)
-                           ;; Always return the default value.
-                           (assoc-ref values name))))
+                       (define-stub-if-needed (@ (shepherd service)
+                                                 service-setting-value)
+                         (let ((values
+                                (list #$@(map (lambda (setting)
+                                                #~(cons
+                                                   '#$(shepherd-setting-name
+                                                       setting)
+                                                   #$(shepherd-setting-default-value
+                                                      setting)))
+                                              (shepherd-service-settings
+                                               service)))))
+                           (lambda (name)
+                             ;; Always return the default value.
+                             (assoc-ref values name))))
 
-                     (apply
-                      service
-                      '#$(shepherd-service-provision service)
-                      #:documentation '#$(shepherd-service-documentation service)
-                      #:requirement '#$(shepherd-service-requirement service)
-                      #:one-shot? '#$(shepherd-service-one-shot? service)
-                      #:respawn? '#$(shepherd-service-respawn? service)
-                      #$@(if (shepherd-service-respawn-limit service)
-                             `(#:respawn-limit
-                               ,(shepherd-service-respawn-limit service))
-                             '())
-                      #$@(if (shepherd-service-respawn-delay service)
-                             `(#:respawn-delay
-                               ,(shepherd-service-respawn-delay service))
-                             '())
-                      #:start #$(shepherd-service-start service)
-                      #:stop #$(shepherd-service-stop service)
-                      #:actions
-                      (append (list
-                               #$@(map (match-lambda
-                                         (($ <shepherd-action> name proc doc)
-                                          #~(action '#$name #$proc #$doc)))
-                                       (shepherd-service-actions service)))
+                       (apply
+                        service
+                        '#$(shepherd-service-provision service)
+                        #:documentation '#$(shepherd-service-documentation service)
+                        #:requirement '#$(shepherd-service-requirement service)
+                        #:one-shot? '#$(shepherd-service-one-shot? service)
+                        #:respawn? '#$(shepherd-service-respawn? service)
+                        #$@(if (shepherd-service-respawn-limit service)
+                               `(#:respawn-limit
+                                 ,(shepherd-service-respawn-limit service))
+                               '())
+                        #$@(if (shepherd-service-respawn-delay service)
+                               `(#:respawn-delay
+                                 ,(shepherd-service-respawn-delay service))
+                               '())
+                        #:start #$(shepherd-service-start service)
+                        #:stop #$(shepherd-service-stop service)
+                        #:actions
+                        (append (list
+                                 #$@(map (match-lambda
+                                           (($ <shepherd-action> name proc doc)
+                                            #~(action '#$name #$proc #$doc)))
+                                         (shepherd-service-actions service)))
 
-                              (if install-settings?
-                                  setting-actions
-                                  '()))
+                                (if install-settings?
+                                    setting-actions
+                                    '()))
 
-                      (if install-settings?
-                          `(#:settings
-                            ,(list #$@(map shepherd-setting-gexp
-                                           (shepherd-service-settings
-                                            service))))
-                          '()))))))
+                        (if install-settings?
+                            `(#:settings
+                              ,(list #$@(map shepherd-setting-gexp
+                                             (shepherd-service-settings
+                                              service))))
+                            '())))))))
 
 (define (shepherd-service-file/free-form service)
   "Return a file defining SERVICE, a service whose 'free-form' field is set."

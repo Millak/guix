@@ -137,6 +137,21 @@ Shepherd (PID 1) by unloading obsolete services and loading new services."
                       (stop #~(const #t))
                       (respawn? #f)))
 
+  (define (setting-service name greeting)
+    ;; Shepherd service whose running value is that of its 'greeting'
+    ;; setting, to check that the 'service-setting-value' stub of a service
+    ;; file does not replace that of another one.
+    (shepherd-service (provision (list name))
+                      (settings
+                       (list (shepherd-setting
+                              (name 'greeting)
+                              (type #~&string)
+                              (default-value greeting))))
+                      (start #~(lambda _
+                                 (service-setting-value 'greeting)))
+                      (stop #~(const #f))
+                      (respawn? #f)))
+
   (define (test enable-dummy disable-dummy)
     (with-imported-modules '((gnu build marionette))
       #~(begin
@@ -175,6 +190,14 @@ Shepherd (PID 1) by unloading obsolete services and loading new services."
                   (wait-for-service 'dummy))
                marionette))
 
+            (test-equal "services read their own settings"
+              '("a" "b")
+              (marionette-eval
+               '(begin
+                  (use-modules (gnu services herd))
+                  (map wait-for-service '(dummy-a dummy-b)))
+               marionette))
+
             (test-assert "script successfully evaluated"
               (marionette-eval
                '(primitive-load #$disable-dummy)
@@ -187,9 +210,13 @@ Shepherd (PID 1) by unloading obsolete services and loading new services."
 
   (gexp->derivation
    "upgrade-services"
-   (let* ((file (shepherd-service-file dummy-service))
-          (enable (upgrade-services-program (list file) '(dummy) '() '()))
-          (disable (upgrade-services-program '() '() '(dummy) '())))
+   (let* ((names '(dummy dummy-a dummy-b))
+          (files (map shepherd-service-file
+                      (list dummy-service
+                            (setting-service 'dummy-a "a")
+                            (setting-service 'dummy-b "b"))))
+          (enable (upgrade-services-program files names '() '()))
+          (disable (upgrade-services-program '() '() names '())))
      (test enable disable))))
 
 (define (run-kexec-test)
