@@ -35267,13 +35267,13 @@ development, testing, production]};
   ;; TODO: Rename to pudb as it's a final program.
   (package
     (name "python-pudb")
-    (version "2025.1.3")
+    (version "2026.1")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "pudb" version))
        (sha256
-        (base32 "1x210l6wxpn7k8jbca7ahzgsld938cnb6jlg3nrq8vr6xza75zb9"))))
+        (base32 "0g57zi90ik1q18gif3mrhy0sp5g13wdi0zqr92ank1vhlkn8wb73"))))
     (build-system pyproject-build-system)
     (arguments
      (list
