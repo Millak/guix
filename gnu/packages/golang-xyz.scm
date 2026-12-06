@@ -39793,12 +39793,11 @@ metadata and/or configuration.")))
   (package/inherit go-github-com-hashicorp-go-hclog
     (name "go-hclogvet")
     (arguments
-     (substitute-keyword-arguments
-         (package-arguments go-github-com-hashicorp-go-hclog)
-       ((#:tests? _ #t) #f)
-       ((#:install-source? _ #t) #f)
+     (substitute-keyword-arguments arguments
        ((#:import-path _) "github.com/hashicorp/go-hclog/hclogvet")
-        ((#:unpack-path _ "") "github.com/hashicorp/go-hclog")))
+       ((#:install-source? _ #t) #f)
+       ((#:tests? _ #t) #f)
+       ((#:unpack-path _ "") "github.com/hashicorp/go-hclog")))
     (native-inputs
      (package-propagated-inputs go-github-com-hashicorp-go-hclog))
     (propagated-inputs '())
