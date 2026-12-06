@@ -28466,6 +28466,33 @@ the current user.")
 parser and job runner.")
     (license license:expat)))
 
+(define-public go-github-com-rockorager-go-uucode
+  (package
+    (name "go-github-com-rockorager-go-uucode")
+    (version "1.2.2")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/rockorager/go-uucode")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0ny82xlh9pn358gj0kvgrxagzkvjxmkddj5l8ljadxsvax48agwx"))
+       (snippet
+        #~(begin (use-modules (guix build utils))
+                 (delete-file-recursively "bench")))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:import-path "github.com/rockorager/go-uucode"))
+    (home-page "https://github.com/rockorager/go-uucode")
+    (synopsis "Unicode operations in Go")
+    (description
+     "Package uucode is a Go port of @code{jacobsandlund/uucode}'s core
+Unicode APIs.")
+    (license license:expat)))
+
 (define-public go-github-com-rodaine-table
   (package
     (name "go-github-com-rodaine-table")
