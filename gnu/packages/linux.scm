@@ -661,17 +661,17 @@ GEXP)."
                             (%upstream-linux-source version hash)
                             deblob-scripts-6.12)))
 
-(define-public linux-libre-6.6-version "6.6.160")
+(define-public linux-libre-6.6-version "6.6.164")
 (define-public linux-libre-6.6-gnu-revision "gnu")
 (define deblob-scripts-6.6
   (linux-libre-deblob-scripts
    linux-libre-6.6-version
    linux-libre-6.6-gnu-revision
-   (base32 "1b31lslg8xzhmas5jsxzxfph02l0b5cxskn4d9nai7x4ally8bwd")
-   (base32 "0yh39ky4rgdikg5qvjw5sfy6xpbgqhkbqkncvnlv8yp6dxi7hkl9")))
+   (base32 "139wswpasz10l6d709fh3alvcr7cq91pkyv8z622alk2f6vyv2hd")
+   (base32 "0gxi2wkh928gdzacjb04655zwh0h8la9q5pawh6rdh9mhmfinnnk")))
 (define-public linux-libre-6.6-pristine-source
   (let ((version linux-libre-6.6-version)
-        (hash (base32 "09f29v25lpm4zjz7v994chbq0h0wlpfpwmjq6f09b1hqwall0k5j")))
+        (hash (base32 "1a8s268m0bqfqyjhz6p9ngnb2d7sqjrgg07qdqxmcmza7gx6yczc")))
    (make-linux-libre-source version
                             (%upstream-linux-source version hash)
                             deblob-scripts-6.6)))
