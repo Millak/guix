@@ -801,14 +801,14 @@ GEXP)."
     (description "Debian patches")
     (license license:gpl2)))
 
-(define-public linux-debian-6.12-version "6.12.118")
+(define-public linux-debian-6.12-version "6.12.121")
 (define debian-patches-6.12
   (linux-debian-patches
    (string-append linux-debian-6.12-version "-1")
-   (base32 "1i303g1cbs4w1smd6fg1zj6228j9ssvq3hrfzav7pip1yvi0hl2f")))
+   (base32 "0a1vxswjn77d91sh87pm2j9la57pi3q3yv6m9fwpmf1bl8nmvyif")))
 (define-public linux-debian-6.12-pristine-source
   (let ((version linux-debian-6.12-version)
-        (hash (base32 "19d5w74ixfhpv3bnwl0kszd1pn0wmv3y6asvfk02m18f69h88c08")))
+        (hash (base32 "0216ss2ix8p8zmx6ijjj73h8xi0b24710qj7bkfi8h7cwq920bbv")))
     (make-linux-source
      version (%upstream-linux-source version hash)
      (delay
