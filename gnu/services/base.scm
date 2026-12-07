@@ -3082,7 +3082,9 @@ NAME-udev-hardware."
                      (and device
                           (begin
                             #$(if (target-hurd?)
-                                  #~(system* "swapon" device)
+                                  #~(system*
+                                     "/run/current-system/profile/sbin/swapon"
+                                     device)
                                   #~(restart-on-EINTR
                                      (swapon device
                                              #$(if (swap-space? swap)
@@ -3094,7 +3096,9 @@ NAME-udev-hardware."
                   (let ((device #$device-lookup))
                     (when device
                       #$(if (target-hurd?)
-                            #~(system* "swapoff" device)
+                            #~(system*
+                               "/run/current-system/profile/sbin/swapoff"
+                               device)
                             #~(restart-on-EINTR (swapoff device))))
                     #f)))
         (respawn? #f))))
