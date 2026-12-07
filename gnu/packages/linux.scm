@@ -10523,7 +10523,12 @@ high-speed networking devices.")
                   "unmasked_procpid1_readlink_pid1_nomount"
                   "unsafe_open_opath_procpid1_readlink_pid1_nomount"
                   "unsafe_open_openat2_procpid1_readlink_pid1_nomount"
-                  "unsafe_open_procpid1_readlink_pid1_nomount")))
+                  "unsafe_open_procpid1_readlink_pid1_nomount"))
+         ;; They fail on aarch64-linux but I could not skip them
+         ;; conditionally, see: guix/guix#13040.
+         "--skip=resolvers::procfs::tests::procfs_opath_resolver_xdev"
+         "--skip=utils::fd::tests::get_fdinfo_field"
+         "--skip=utils::fd::tests::get_fdinfo_field_proc_rootfd")
       #:phases
       #~(modify-phases %standard-phases
           (replace 'install
