@@ -1172,7 +1172,7 @@ original @url{https://github.com/kumina/postfix_exporter} project.")
     (arguments
      (list
       #:install-source? #f
-      #:import-path "github.com/prometheus-community/postgres_exporter/cmd/postgres_exporter"
+      #:import-path "github.com/prometheus-community/postgres_exporter/..."
       #:unpack-path "github.com/prometheus-community/postgres_exporter"
       #:build-flags
       #~(list (string-append
@@ -1191,9 +1191,7 @@ original @url{https://github.com/kumina/postfix_exporter} project.")
                              "TestPGSettingMetric/integer_seconds"
                              "TestPGSettingMetric/sanitized_name"
                              "TestPGSettingsCollectorUpdate")
-                       "|"))
-      ;; Step away from cmd/postgres_exporte to test the whole project.
-      #:test-subdirs #~(list "../../...")))
+                       "|"))))
     (native-inputs
      (list go-github-com-alecthomas-kingpin-v2
            go-github-com-blang-semver-v4
