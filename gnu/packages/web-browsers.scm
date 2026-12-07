@@ -892,7 +892,7 @@ saved to a file for further viewing in another window.")
 (define-public chawan
   (package
     (name "chawan")
-    (version "0.5.1")
+    (version "0.5.4")
     (source
      (origin
        (method git-fetch)
@@ -900,7 +900,7 @@ saved to a file for further viewing in another window.")
              (url "https://git.sr.ht/~bptato/chawan")
              (commit (string-append "v" version))))
        (sha256
-        (base32 "0yha58x3phvjxvlrp791did2sd2iaqbg1yk4pmhqfwrarz0p4wwa"))
+        (base32 "0j5nz0lmrap7kcqdadizrahjdp5qwwy7nkmx4hmd16gxfgfclqy4"))
        (file-name (git-file-name name version))))
     (build-system gnu-build-system)
     (arguments
