@@ -195,8 +195,8 @@
   ;; Note: the 'update-guix-package.scm' script expects this definition to
   ;; start precisely like this.
   (let ((version "1.5.0")
-        (commit "5ceffb60e55b86920fd720817dd24b0e1f900ac1")
-        (revision 7))
+        (commit "da72b1c1c9d2f3eae955bb0e4b3edfa400da66bb")
+        (revision 8))
     (package
       (name "guix")
 
@@ -212,7 +212,7 @@
                        (commit commit)))
                 (sha256
                  (base32
-                  "0nb0xhd2jlg613d3z3br6yl3xj75b4vlyw9y45pwg8zrq02kjajd"))
+                  "0lshf44r5qrakbanfps9p54x8x9sqglc4ggmh59c304pwjnvj89m"))
                 (file-name (string-append "guix-" version "-checkout"))))
       (build-system gnu-build-system)
       (arguments
