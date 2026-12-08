@@ -33506,38 +33506,47 @@ fn main() {
                 "163pn25nd2g0n28ksm0bwdx79vp6pbf20nln8vkhcgl5ygazyp8i"))
 
 (define rust-serde-json-1.0.105
+  ;; Affected by: RUSTSEC-2026-0650, RUSTSEC-2026-0659
   (crate-source "serde_json" "1.0.105"
                 "0q73miix7rmja8vss57s42dm7a2xpngyx7gcpinksmi7mkhm2cb9"))
 
 (define rust-serde-json-1.0.133
+  ;; Affected by: RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659
   (crate-source "serde_json" "1.0.133"
                 "0xz3bswa527wln3fy0qb7y081nx3cp5yy1ggjhi6n5mrfcjfpz67"))
 
 (define rust-serde-json-1.0.139
+  ;; Affected by: RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659
   (crate-source "serde_json" "1.0.139"
                 "19kj3irpa22a7djz1jaf4wambzh7psiqa6zyafqnb76crhx6ry24"))
 
 (define rust-serde-json-1.0.140
+  ;; Affected by: RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659
   (crate-source "serde_json" "1.0.140"
                 "0wwkp4vc20r87081ihj3vpyz5qf7wqkqipq17v99nv6wjrp8n1i0"))
 
 (define rust-serde-json-1.0.145
+  ;; Affected by: RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659
   (crate-source "serde_json" "1.0.145"
                 "1767y6kxjf7gwpbv8bkhgwc50nhg46mqwm9gy9n122f7v1k6yaj0"))
 
 (define rust-serde-json-1.0.149
+  ;; Affected by: RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659
   (crate-source "serde_json" "1.0.149"
                 "11jdx4vilzrjjd1dpgy67x5lgzr0laplz30dhv75lnf5ffa07z43"))
 
 (define rust-serde-json-1.0.150
+  ;; Affected by: RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659
   (crate-source "serde_json" "1.0.150"
                 "1ffgfhy9kndjnrz8lmy95pr758p2zk8dxv6yi99x0vkkni24w0g8"))
 
 (define rust-serde-json-1.0.151
+  ;; Affected by: RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659
   (crate-source "serde_json" "1.0.151"
                 "051zww7lvpw147vvwss1ng6w587qyrkzg75fvj08q2dfrmgbahf8"))
 
 (define rust-serde-json-1.0.154
+  ;; Affected by: RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659
   (crate-source "serde_json" "1.0.154"
                 "1mjby21g8fxhrsfp73yz8wg6n2f4h23ah0nczds409l53f5wrsg7"))
 
@@ -33546,6 +33555,7 @@ fn main() {
                 "1k5rgrb1glikgq6gqn0lb9zgmj6v6gc1wp5px74xyn2bhpbhgg6y"))
 
 (define rust-serde-json-1.0.99
+  ;; Affected by: RUSTSEC-2026-0650
   (crate-source "serde_json" "1.0.99"
                 "1qzal5a1wlfw587xqfwngly0nhrkzqi7d1rva27hp820q9qnh9j6"))
 
@@ -36469,6 +36479,10 @@ fn main() {
   (crate-source "target-triple" "1.0.0"
                 "0yvp9fn2854wzj8rnyi3xr5r8wc7rfag8b733rvs935pvy7g67jr"))
 
+(define rust-target-tuple-1.0.2
+  (crate-source "target-tuple" "1.0.2"
+                "0zqys0p3nrq9dickhrp82kiijrdqqy9bmfswmk4dvjyvgqafyvw7"))
+
 (define rust-taskchampion-3.1.0
   (crate-source "taskchampion" "3.1.0"
                 "1dnps1pp9iw858h3nps6acy74ybrmx6hvwybl6m8wmi2v5dvxww2"))
@@ -39166,6 +39180,10 @@ fn main() {
 (define rust-trybuild-1.0.116
   (crate-source "trybuild" "1.0.116"
                 "0vk1fdfjcxzr2iy7ikg9qkw6j28hcwk0dr8k22aa5lqv37q3bij7"))
+
+(define rust-trybuild-1.0.126
+  (crate-source "trybuild" "1.0.126"
+                "1521m3v9hwflvqykl9p5mcx91iyar566yxyj13ximmrvsl8zccnr"))
 
 (define rust-trycmd-0.15.11
   (crate-source "trycmd" "0.15.11"
@@ -46089,6 +46107,58 @@ vulnerabilities in crates."
                          rust-base64-0.23.1
                          rust-x509-parser-0.18.1
                          rust-rustls-webpki-0.103.16 results)
+                  (cons* crate results)))
+
+             (("serde-json" (? string? ver) _ _)
+              (if (and (string=? (version-major ver) "1")
+                       (version>? "1.0.157" ver))
+                  (cons* rust-ar-archive-writer-0.5.5
+                         rust-automod-1.0.17
+                         rust-cc-1.13.0
+                         rust-cfg-if-1.0.5
+                         rust-dissimilar-1.0.11
+                         rust-equivalent-1.0.3
+                         rust-find-msvc-tools-0.1.17
+                         rust-foldhash-0.2.0
+                         rust-glob-0.3.4
+                         rust-hashbrown-0.17.2
+                         rust-indexmap-2.14.2
+                         rust-indoc-2.0.8
+                         rust-itoa-1.0.19
+                         rust-libc-0.2.191
+                         rust-memchr-2.8.3
+                         rust-object-0.39.1
+                         rust-proc-macro2-1.0.107
+                         rust-psm-0.1.32
+                         rust-quote-1.0.47
+                         rust-ref-cast-1.0.27
+                         rust-ref-cast-impl-1.0.27
+                         rust-rustversion-1.0.23
+                         rust-serde-1.0.229
+                         rust-serde-bytes-0.11.19
+                         rust-serde-core-1.0.229
+                         rust-serde-derive-1.0.229
+                         rust-serde-json-1.0.154
+                         rust-serde-spanned-1.1.3
+                         rust-serde-stacker-0.1.14
+                         rust-shlex-2.0.1
+                         rust-stacker-0.1.25
+                         rust-syn-2.0.119
+                         rust-syn-3.0.10
+                         rust-target-tuple-1.0.2
+                         rust-termcolor-1.4.1
+                         rust-toml-1.2.3+spec-1.1.0
+                         rust-toml-datetime-1.1.3+spec-1.1.0
+                         rust-toml-parser-1.1.7+spec-1.1.0
+                         rust-toml-writer-1.2.0+spec-1.1.0
+                         rust-trybuild-1.0.126
+                         rust-unicode-ident-1.0.27
+                         rust-winapi-util-0.1.11
+                         rust-windows-link-0.2.1
+                         rust-windows-sys-0.61.2
+                         rust-winnow-1.0.5
+                         rust-zmij-1.0.23
+                         rust-serde-json-1.0.157 results)
                   (cons* crate results)))
 
              (("slab" (? string? ver) _ _)
