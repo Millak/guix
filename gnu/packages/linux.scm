@@ -2217,7 +2217,8 @@ DFSDG}.")
                              "0038-math.h-add-DIV_ROUND_UP_NO_OVERFLOW.patch"
                              "0039-clk-divider-Fix-divisor-masking-on-64-bit-platforms.patch"
                              "0040-clk-composite-replace-open-coded-abs_diff.patch"
-                             "0041-mfd-rk8xx-Fix-shutdown-handler.patch"
+                             ;; Applied upstream in 6.18.67
+                             ;; "0041-mfd-rk8xx-Fix-shutdown-handler.patch"
                              "0042-dt-bindings-display-vop2-Add-VP-clock-resets.patch"
                              "0043-drm-rockchip-vop2-Add-clock-resets-support.patch"
                              "0044-arm64-dts-rockchip-Add-VOP-clock-resets-for-rk3588s.patch"
