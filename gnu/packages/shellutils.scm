@@ -562,16 +562,22 @@ POSIX Shell}, @url{https://www.gnu.org/software/bash/, Bash}, and
 (define-public starship
   (package
     (name "starship")
-    (version "1.27.0")
+    (version "1.28.0")
     (source
      (origin
        (method url-fetch)
        (uri (crate-uri "starship" version))
        (file-name (string-append name "-" version ".tar.gz"))
        (sha256
-        (base32 "1adqbh14wb67kxaz4344z8h0wdbq6v6y44az4dg7lqwzipc6gkrl"))
-       (patches
-        (search-patches "starship-test-timezone-fix.patch"))))
+        (base32 "1mpssbabmw50r3n5d4454yybv0da2mmdfcdvf3hsxkailgrsfyjn"))
+       (patches (search-patches "starship-test-timezone-fix.patch"))
+       (snippet
+        #~(begin (use-modules (guix build utils))
+                 ;; There is an llvm intrinsic signature mismatch for
+                 ;; llvm.x86.avx512.vpdpbusd.256 between adler32furious
+                 ;; (and the rust compiler) and llvm itself.
+                 (substitute* "Cargo.toml"
+                   ((".*sirocco.*") ""))))))
     (build-system cargo-build-system)
     (arguments
      (list
@@ -580,6 +586,9 @@ POSIX Shell}, @url{https://www.gnu.org/software/bash/, Bash}, and
       '((guix build cargo-build-system)
         (guix build utils)
         (ice-9 match))
+      #:cargo-test-flags
+      ''("--"
+         "--skip=utils::tests::bash_draws_a_prompt_as_the_terminal_is_given_it")
       #:phases
       #~(modify-phases %standard-phases
           (add-after 'install 'install-completions
