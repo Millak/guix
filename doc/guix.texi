@@ -25248,6 +25248,10 @@ cases, you should move the contents of
 @file{$XDG_CONFIG_HOME/syncthing/} into
 @file{~/.local/state/syncthing/}.
 
+@item @code{shepherd-requirement} (default: @code{'()})
+This option can be used to provide a list of symbols naming Shepherd services
+that this service will depend on.
+
 @end table
 @end deftp
 

@@ -35,6 +35,7 @@
   #:use-module (sxml simple)
   #:export (syncthing-configuration
             syncthing-configuration?
+            syncthing-configuration-shepherd-requirement
             syncthing-device
             syncthing-device?
             syncthing-config-file
@@ -490,11 +491,15 @@
   (config-file syncthing-configuration-config-file
                          (default #f))         ; syncthing-config-file or file-like
   (home-service? syncthing-configuration-home-service?
-                 (default for-home?) (innate)))
+                 (default for-home?) (innate))
+  (shepherd-requirement
+   syncthing-configuration-shepherd-requirement ; list of symbols
+   (default '())))
 
 (define syncthing-shepherd-service
   (match-record-lambda <syncthing-configuration>
-      (syncthing arguments logflags user group home home-service? config-file)
+      (syncthing arguments logflags user group home home-service?
+       config-file shepherd-requirement)
     (list
      (shepherd-service
       (provision (if home-service?
@@ -502,7 +507,8 @@
                      (list (string->symbol
                             (string-append "syncthing-" user)))))
       (documentation "Run syncthing.")
-      (requirement (if home-service? '() '(loopback user-processes)))
+      (requirement (append (if home-service? '() '(loopback user-processes))
+                           shepherd-requirement))
       (start #~(lambda _
                  ;; If we are managing the config, and it's not a home
                  ;; service, then exepect the config file at
