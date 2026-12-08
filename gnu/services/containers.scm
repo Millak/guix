@@ -1296,14 +1296,6 @@ for the Shepherd service that will run INVOCATION."
               (format #t "No pre script to run..."))
             #$@pre-script))))))
 
-(define (oci-container-pid-file shepherd-name config)
-  "Returns the value of the pid-file field of CONFIG, if it is set.  Otherwise,
-it returns the default value."
-  (define maybe-pid-file (oci-container-configuration-pid-file config))
-  (if (maybe-value-set? maybe-pid-file)
-      maybe-pid-file
-      (string-append "/run/" shepherd-name "/" shepherd-name ".pid")))
-
 (define* (oci-container-shepherd-service state runtime-state config
                                          #:key verbose?
                                          networks?
@@ -1312,12 +1304,11 @@ it returns the default value."
 by CONFIG through RUNTIME-CLI."
   (match-record config <oci-container-configuration>
                 (shepherd-actions auto-start? user group host-environment
-                 log-file requirement respawn? image)
+                 log-file requirement respawn? pid-file image)
     (define runtime (oci-runtime-state-runtime runtime-state))
     (define runtime-cli (oci-runtime-state-runtime-cli runtime-state))
     (define shepherd-name (oci-container-shepherd-name runtime config))
     (define image-loader-name (oci-image-loader-shepherd-name runtime config))
-    (define pid-file (oci-container-pid-file shepherd-name config))
     (define oci-container-user
       (if (maybe-value-set? user)
           user
@@ -1410,7 +1401,8 @@ by CONFIG through RUNTIME-CLI."
                          #~(make-forkexec-constructor
                             (list #$start-entrypoint)
                             #$@command-keywords
-                            #$@(if (eq? runtime 'podman)
+                            #$@(if (and (eq? runtime 'podman)
+                                        (maybe-value-set? pid-file))
                                    (list #:pid-file pid-file)
                                    '())))
                         (stop
