@@ -2902,6 +2902,10 @@
   (crate-source "bel7-cli" "0.8.0"
                 "1ji6vl20lzwccj79q4hn6did8awjbssi2dwplpwnsdk6x896z7g1"))
 
+(define rust-bencher-0.1.5
+  (crate-source "bencher" "0.1.5"
+                "1x8p2xblgqssay8cdykp5pkfc0np0jk5bs5cx4f5av097aav9zbx"))
+
 (define rust-benchmarking-0.4.13
   (crate-source "benchmarking" "0.4.13"
                 "0jpy0fgh1wmqqa8i2psp4aafpm6wr5ipgzh784z6mfirwsfmlcvc"))
@@ -46688,11 +46692,79 @@ vulnerabilities in crates."
              (("url" (? string? ver) _ _)
               (if (and (string=? (version-major ver) "2")
                        (version>? "2.5.9" ver))
-                  (cons* rust-form-urlencoded-1.2.3
+                  (cons* rust-autocfg-1.5.1
+                         rust-bencher-0.1.5
+                         rust-bumpalo-3.20.4
+                         rust-cast-0.3.0
+                         rust-cc-1.13.0
+                         rust-cfg-if-1.0.5
+                         rust-displaydoc-0.2.7
+                         rust-find-msvc-tools-0.1.17
+                         rust-form-urlencoded-1.2.3
+                         rust-futures-core-0.3.34
+                         rust-futures-task-0.3.34
+                         rust-futures-util-0.3.34
+                         rust-icu-collections-2.4.0
+                         rust-icu-locale-core-2.4.0
+                         rust-icu-normalizer-2.4.0
+                         rust-icu-normalizer-data-2.4.0
+                         rust-icu-properties-2.4.0
+                         rust-icu-properties-data-2.4.0
+                         rust-icu-provider-2.4.0
                          rust-idna-1.1.0
+                         rust-idna-adapter-1.2.2
+                         rust-itoa-1.0.19
+                         rust-js-sys-0.3.107
+                         rust-libm-0.2.16
+                         rust-litemap-0.8.3
+                         rust-memchr-2.8.3
+                         rust-minicov-0.3.8
+                         rust-nu-ansi-term-0.50.3
+                         rust-num-traits-0.2.19
+                         rust-oorandom-11.1.5
                          rust-percent-encoding-2.3.2
-                         rust-serde-derive-1.0.228
-                         rust-serde-json-1.0.149
+                         rust-pin-project-lite-0.2.19
+                         rust-potential-utf-0.1.6
+                         rust-proc-macro2-1.0.107
+                         rust-quote-1.0.47
+                         rust-rustversion-1.0.23
+                         rust-same-file-1.0.6
+                         rust-serde-1.0.229
+                         rust-serde-core-1.0.229
+                         rust-serde-derive-1.0.229
+                         rust-serde-json-1.0.157
+                         rust-shlex-2.0.1
+                         rust-slab-0.4.12
+                         rust-smallvec-1.16.6
+                         rust-stable-deref-trait-1.2.1
+                         rust-syn-3.0.10
+                         rust-synstructure-0.14.0
+                         rust-tinystr-0.8.5
+                         rust-tokio-1.54.1
+                         rust-unicode-ident-1.0.27
+                         rust-utf8-iter-1.1.0
+                         rust-utf-types-1.0.0
+                         rust-walkdir-2.5.1
+                         rust-wasm-bindgen-0.2.130
+                         rust-wasm-bindgen-futures-0.4.80
+                         rust-wasm-bindgen-macro-0.2.130
+                         rust-wasm-bindgen-macro-support-0.2.130
+                         rust-wasm-bindgen-shared-0.2.130
+                         rust-wasm-bindgen-test-0.3.80
+                         rust-wasm-bindgen-test-macro-0.3.80
+                         rust-wasm-bindgen-test-shared-0.2.130
+                         rust-winapi-util-0.1.11
+                         rust-windows-link-0.2.1
+                         rust-windows-sys-0.61.2
+                         rust-writeable-0.6.4
+                         rust-yoke-0.8.4
+                         rust-yoke-derive-0.8.4
+                         rust-zerofrom-0.1.8
+                         rust-zerofrom-derive-0.1.8
+                         rust-zerotrie-0.2.5
+                         rust-zerovec-0.11.9
+                         rust-zerovec-derive-0.11.7
+                         rust-zmij-1.0.23
                          rust-url-2.5.9 results)
                   (cons* crate results)))
 
