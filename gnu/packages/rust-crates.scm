@@ -2418,6 +2418,10 @@
   (crate-source "aws-smithy-async" "1.3.0"
                 "05mkpsracm2pz4dgl015aigx7zbiiangzf9489rr2j5mndzl0bph"))
 
+(define rust-aws-smithy-async-1.3.1
+  (crate-source "aws-smithy-async" "1.3.1"
+                "0klnyv4qjg99wkn2iym8c76lkh3f0xhp1qcyflxq4ygzyyfils6y"))
+
 (define rust-aws-smithy-checksums-0.63.11
   (crate-source "aws-smithy-checksums" "0.63.11"
                 "14a53282c0b745225mmbl8j27669i09jxdn79n75jqrmgf7i1gcm"))
@@ -2469,16 +2473,23 @@
                 "0b0xpf11bi604smc9dc6l0friy252qwb5rvfargm7zcd7rr58ck2"))
 
 (define rust-aws-smithy-json-0.61.7
+  ;; Affected by: RUSTSEC-2026-0661
   (crate-source "aws-smithy-json" "0.61.7"
                 "0m0cgqjvmvwlwvn6348a6gn3jxl472s3g2xfxv367z1mg5r1zcrd"))
 
 (define rust-aws-smithy-json-0.61.9
+  ;; Affected by: RUSTSEC-2026-0661
   (crate-source "aws-smithy-json" "0.61.9"
                 "0lb55yq5ph1c8zrws8ix6nqcpn85ipvpc54qill9bb1ivc9i5yj9"))
 
 (define rust-aws-smithy-json-0.62.5
+  ;; Affected by: RUSTSEC-2026-0661
   (crate-source "aws-smithy-json" "0.62.5"
                 "0sl553j1frrnd3vgprfy7a71ybc238mavijj822dvvm2haxv0j4n"))
+
+(define rust-aws-smithy-json-0.62.7
+  (crate-source "aws-smithy-json" "0.62.7"
+                "1yigf0gp5cypmg8vnrx4xsgw6in7cy38jjhi3s8jmrcp8xzr86kh"))
 
 (define rust-aws-smithy-json-0.63.0
   (crate-source "aws-smithy-json" "0.63.0"
@@ -2548,6 +2559,10 @@
   (crate-source "aws-smithy-runtime-api" "1.15.0"
                 "1j9a2741ya6h40q52bc7ndk6970vs8spmw3r4qnp41s5x0y5ck4m"))
 
+(define rust-aws-smithy-runtime-api-1.22.2
+  (crate-source "aws-smithy-runtime-api" "1.22.2"
+                "0fmz53ldf5jg1qgda9111mkgdsf9afjxy0bjm5jcp54vp9ff6a9r"))
+
 (define rust-aws-smithy-runtime-api-1.9.2
   (crate-source "aws-smithy-runtime-api" "1.9.2"
                 "14y1yva7k7xh9fwy1w8f0yzkdb5lc6ws2vdjady9lx4lzpwh8wpc"))
@@ -2560,9 +2575,21 @@
   (crate-source "aws-smithy-runtime-api-macros" "1.1.0"
                 "1cvpvhkx0qccvacm1kmkll79qzz4fynjldyic2dsf76zglisl7i2"))
 
+(define rust-aws-smithy-runtime-api-macros-1.2.0
+  (crate-source "aws-smithy-runtime-api-macros" "1.2.0"
+                "1rn6zd3741506v6yqv6bl5kbzmfj304knp4m52rwk0r21a4py8yf"))
+
+(define rust-aws-smithy-schema-0.1.0
+  (crate-source "aws-smithy-schema" "0.1.0"
+                "1xclkkh4mlr8jvlzb3ix140slmk70iy102hlg21fpw1qhckcnhkl"))
+
 (define rust-aws-smithy-schema-0.2.0
   (crate-source "aws-smithy-schema" "0.2.0"
                 "047r0ghia48ghfwniz1w3sgglig01wxn6hsf48rac9riwnjf0mkx"))
+
+(define rust-aws-smithy-types-1.10.0
+  (crate-source "aws-smithy-types" "1.10.0"
+                "0ng7xpshxnaidpbwni0rwv98wmyg05hy83xpglry5m47q1l5mwgl"))
 
 (define rust-aws-smithy-types-1.3.4
   (crate-source "aws-smithy-types" "1.3.4"
@@ -3535,6 +3562,10 @@ fn main() {
   (crate-source "borsh" "1.8.1"
                 "02p2lhz49944wc6j5dzr42y1mkrv0znbicg3cl61b9bbda25sg2m"))
 
+(define rust-borsh-1.9.0
+  (crate-source "borsh" "1.9.0"
+                "01k79j9rlczbrvdpkk9nlz8svjjjbp7alxrhgkgzrn3n5544l7wa"))
+
 (define rust-borsh-derive-1.5.7
   (crate-source "borsh-derive" "1.5.7"
                 "1hwsznww7d01bh1fzpndzmcpyp00xpl2y9bg70i3z0zmqb0d7lgx"))
@@ -3546,6 +3577,10 @@ fn main() {
 (define rust-borsh-derive-1.8.1
   (crate-source "borsh-derive" "1.8.1"
                 "0mlzrbwzcr7qaky1iap09m0nrzp6crjd79sinj4iz808cxjzxk8j"))
+
+(define rust-borsh-derive-1.9.0
+  (crate-source "borsh-derive" "1.9.0"
+                "1ia45yi36jcyjlzkickc6n3sz2m7w3x0g4difnmdg7pl0219x9mi"))
 
 (define rust-bosion-2.0.0
   (crate-source "bosion" "2.0.0"
@@ -29825,6 +29860,10 @@ fn main() {
   (crate-source "rand" "0.10.4"
                 "04cv998yj3apwm1hcizych49yl6bhbzc613g8s8aavkyqrvs4vwg"))
 
+(define rust-rand-0.10.5
+  (crate-source "rand" "0.10.5"
+                "1mwp4smjw8j1pznn36aafghybqn5d8k6d8a72qvjyml9b94rxhy3"))
+
 (define rust-rand-0.3.23
   (crate-source "rand" "0.3.23"
                 "0v679h38pjjqj5h4md7v2slsvj6686qgcn7p9fbw3h43iwnk1b34"))
@@ -45913,6 +45952,94 @@ vulnerabilities in crates."
               (if (and (string=? (version-major+minor ver) "0.6")
                        (version>? "0.6.2" ver))
                   (cons* rust-astral-tokio-tar-0.6.2 results)
+                  (cons* crate results)))
+
+             (("aws-smithy-json" (? string? ver) _ _)
+              (if (and (string=? (version-major+minor ver) "0.62")
+                       (version>? "0.62.7" ver))
+                  (cons* rust-autocfg-1.5.1
+                         rust-aws-smithy-async-1.3.1
+                         rust-aws-smithy-runtime-api-1.22.2
+                         rust-aws-smithy-runtime-api-macros-1.2.0
+                         rust-aws-smithy-schema-0.1.0
+                         rust-aws-smithy-types-1.10.0
+                         rust-base64-simd-0.8.0
+                         rust-bit-set-0.11.1
+                         rust-bit-vec-0.10.2
+                         rust-bitflags-2.13.2
+                         rust-borsh-1.9.0
+                         rust-borsh-derive-1.9.0
+                         rust-bytes-1.12.2
+                         rust-bytes-utils-0.1.4
+                         rust-cfg-if-1.0.5
+                         rust-cfg-aliases-0.2.2
+                         rust-chacha20-0.10.2
+                         rust-core-detect-1.0.0
+                         rust-cpufeatures-0.3.1
+                         rust-deranged-0.5.9
+                         rust-either-1.19.0
+                         rust-equivalent-1.0.3
+                         rust-errno-0.3.15
+                         rust-fastrand-2.5.0
+                         rust-fnv-1.0.7
+                         rust-futures-core-0.3.34
+                         rust-futures-task-0.3.34
+                         rust-futures-util-0.3.34
+                         rust-getrandom-0.4.4
+                         rust-hashbrown-0.17.2
+                         rust-http-1.6.0
+                         rust-http-body-1.1.0
+                         rust-http-body-util-0.1.5
+                         rust-indexmap-2.14.2
+                         rust-itoa-1.0.19
+                         rust-libc-0.2.191
+                         rust-linux-raw-sys-0.12.1
+                         rust-memchr-2.8.3
+                         rust-num-conv-0.2.2
+                         rust-num-traits-0.2.19
+                         rust-once-cell-1.21.4
+                         rust-outref-0.5.2
+                         rust-pin-project-lite-0.2.19
+                         rust-powerfmt-0.2.1
+                         rust-proc-macro-crate-3.5.0
+                         rust-proc-macro2-1.0.107
+                         rust-proptest-1.12.0
+                         rust-quick-error-1.2.3
+                         rust-quote-1.0.47
+                         rust-r-efi-7.2.0
+                         rust-rand-0.10.5
+                         rust-rand-core-0.10.1
+                         rust-rand-xorshift-0.5.0
+                         rust-regex-syntax-0.8.12
+                         rust-rustix-1.1.6
+                         rust-rusty-fork-0.3.1
+                         rust-ryu-1.0.23
+                         rust-serde-1.0.229
+                         rust-serde-core-1.0.229
+                         rust-serde-derive-1.0.229
+                         rust-serde-json-1.0.157
+                         rust-syn-2.0.119
+                         rust-syn-3.0.10
+                         rust-tempfile-3.27.0
+                         rust-time-0.3.55
+                         rust-time-core-0.1.9
+                         rust-time-macros-0.2.32
+                         rust-tokio-1.54.1
+                         rust-toml-datetime-1.1.3+spec-1.1.0
+                         rust-toml-edit-0.25.21+spec-1.1.0
+                         rust-toml-parser-1.1.7+spec-1.1.0
+                         rust-tracing-0.1.44
+                         rust-tracing-attributes-0.1.31
+                         rust-tracing-core-0.1.36
+                         rust-unarray-0.1.4
+                         rust-unicode-ident-1.0.27
+                         rust-vsimd-0.8.0
+                         rust-wait-timeout-0.2.1
+                         rust-windows-link-0.2.1
+                         rust-windows-sys-0.61.2
+                         rust-winnow-1.0.5
+                         rust-zmij-1.0.23
+                         rust-aws-smithy-json-0.62.7 results)
                   (cons* crate results)))
 
              (("bytes" (? string? ver) _ _)
