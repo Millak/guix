@@ -817,9 +817,9 @@ If FILES is not set, all blobs from the tree pointed by OID will be tested."
                    missing-blob?))
           files*)))
 
-(define* (missing-blobs-in-range? repository start end #:key files)
-  "Return true if FILE blobs are missing from START to commit END, both OIDs, in
-REPOSITORY.
+(define* (missing-blobs-in-history? repository start #:key files)
+  "Return true if the blobs of any one of FILES is missing from START, an OID,
+to the root commit in REPOSITORY.
 
 If FILES is not set, all blobs from the tree pointed by a reference will be
 tested."
@@ -832,8 +832,7 @@ tested."
                  return)))
       '()
       repository
-      #:start start
-      #:end end))))
+      #:start start))))
 
 (define* (update-cached-checkout url
                                  #:key
@@ -920,7 +919,6 @@ be pressent accross the checkout history."
                                                  #:full? full?
                                                  #:verify-certificate?
                                                  verify-certificate?)))
-          (old-head-target (reference-target (repository-head repository)))
           (config (repository-config repository)))
      ;; Override 'core.autocrlf' as set in ~/.gitconfig to ensure files are
      ;; left unchanged when cloning and pulling.
@@ -994,11 +992,10 @@ be pressent accross the checkout history."
            ;; 'update-cached-checkout' is invoked.  If all the blobs are
            ;; already present locally, there is no need for querying the
            ;; network with a backfill.
-           (when (missing-blobs-in-range? repository
-                                          (reference-target
-                                           (repository-head repository))
-                                          (or starting-oid old-head-target)
-                                          #:files files-with-history)
+           (when (missing-blobs-in-history? repository
+                                            (reference-target
+                                             (repository-head repository))
+                                            #:files files-with-history)
              (backfill repository))))
 
        ;; Reclaim file descriptors and memory mappings associated with
