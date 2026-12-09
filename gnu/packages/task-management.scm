@@ -462,7 +462,7 @@ to finish tasks, not organize them.")
      (cons* corrosion
             rust
             `(,rust "cargo")
-            (cargo-inputs 'taskwarrior)))
+            (cargo-inputs/adjusted 'taskwarrior)))
     (home-page "https://taskwarrior.org")
     (synopsis "Command line task manager")
     (description
